@@ -1,0 +1,1495 @@
+/* ==========================================
+   GLOBAL BASE STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Albert Sans', sans-serif;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #ffffff;
+}
+
+/* Base Display Controls */
+.desktop-item {
+    display: none !important;
+}
+
+.mobile-item {
+    display: flex;
+}
+
+/* Header Navbar */
+#header-nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+}
+
+#header-nav aside#tagline {
+    background-color: #D3B300;
+    padding: 6px 0;
+    display: flex;
+    font-size: 0.75rem;
+    font-weight: 500;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    gap: 8px;
+    width: 100%;
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#logo {
+    height: 35px;
+    width: auto;
+    object-fit: contain;
+}
+
+.brand-container h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #111;
+}
+
+/* Search Bar */
+#search-bar {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 220px;
+    background-color: #f4f4f4;
+    border-radius: 20px;
+    padding: 4px 8px;
+    border: 1px solid #D3B300;
+}
+
+#search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.75rem;
+    font-style: italic;
+    margin-left: 4px;
+}
+
+#search-bar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+#search-bar img {
+    max-height: 14px;
+    width: auto;
+}
+
+.nav-actions,
+.nav-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.icon-btn img {
+    max-height: 20px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Hero Section */
+#hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    min-height: 380px;
+    width: 100%;
+    padding: 40px 20px;
+    background-image: url('../images/header.png');
+    background-size: cover;
+    background-position: center;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+#hero h1 {
+    font-size: 1.50rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+#hero p {
+    font-size: 0.85rem;
+    color: #f1f1f1;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+#view-more {
+    background-color: #ffffff;
+    color: #000;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background-color 0.2s;
+}
+
+#view-more:hover {
+    background-color: #D3B300;
+}
+
+/* Category Filter Bar */
+#categories {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+}
+
+#filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #D3B300;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+#filter img {
+    max-height: 12px;
+}
+
+/* --- TAB HEADERS & INDICATOR FIX --- */
+.category-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tab-item {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.tab-item p, 
+.tab-item button {
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    color: #888;
+    transition: color 0.2s ease;
+}
+
+.active-indicator {
+    width: 32px;
+    height: 3px;
+    background-color: #D3B300;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Active tab state */
+.tab-item.active-tab p,
+.tab-item.active-tab button {
+    color: #000;
+}
+
+.tab-item.active-tab .active-indicator {
+    opacity: 1;
+}
+
+/* Tab & View content visibility */
+.tab-content-hidden {
+    display: none !important;
+}
+
+/* --- PRODUCT & CATALOG SECTIONS --- */
+#products-wrapper,
+#collections-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background-color: #fafafa;
+    width: 100%;
+}
+
+.products-carousel-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+#products,
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+/* Arrow Navigation Button */
+.arrow-btn {
+    display: none;
+}
+
+/* Collections specific styling */
+#collections-catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+}
+
+.collection-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.collection-title {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #222;
+    border-left: 3px solid #D3B300;
+    padding-left: 8px;
+}
+
+/* Product Cards */
+article {
+    border: 1px solid rgba(0,0,0,0.15);
+    padding: 8px;
+    border-radius: 8px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+article img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 6px;
+}
+
+/* Styling for empty image placeholders */
+article img.image-placeholder:not([src]), 
+article img.image-placeholder[src=""] {
+    background-color: #e9e9e9;
+    position: relative;
+}
+
+.product-info h6 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.product-info p {
+    font-size: 0.75rem;
+    color: #555;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.product-footer .fprice {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #8B7500;
+}
+
+.product-footer .frentals {
+    font-size: 0.75rem;
+    color: #444;
+}
+
+/* ==========================================
+   PRODUCT DETAILS VIEW (Mobile-First Figma Match)
+   ========================================== */
+#product-details-view {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 12px 16px 32px 16px;
+}
+
+.pd-wrapper {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pd-back-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.pd-back-btn:hover {
+    color: #8B7500;
+}
+
+/* Main Image Showcase */
+.pd-showcase {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+.pd-showcase img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+}
+
+.pd-carousel-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pd-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pd-dot.active {
+    background-color: #26241C;
+    transform: scale(1.15);
+}
+
+/* Title, Price & Action Buttons Row */
+.pd-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 2px;
+}
+
+.pd-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pd-title-block h1 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.pd-subtitle {
+    font-size: 0.78rem;
+    color: #333;
+}
+
+.pd-price-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.pd-price {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #8B7500;
+}
+
+.pd-rentals {
+    font-size: 0.72rem;
+    color: #444;
+}
+
+.pd-cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 112px;
+}
+
+.pd-rent-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #8A7A28;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pd-rent-btn:hover {
+    background-color: #72641E;
+}
+
+.pd-btn-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.pd-wishlist-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #d4d4d4;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pd-wishlist-btn:hover {
+    border-color: #8A7A28;
+}
+
+.pd-wishlist-btn.wishlisted {
+    border-color: #8A7A28;
+    background-color: #FFFBE6;
+}
+
+.pd-wishlist-btn.wishlisted .heart-icon {
+    color: #c92a2a;
+}
+
+/* Product Description Banner & Specs */
+.pd-description-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.pd-description-banner {
+    background-color: #8A7A28;
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 4px;
+}
+
+.pd-description-banner h2 {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pd-description-content {
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: #222;
+    line-height: 1.45;
+}
+
+.pd-extra-hidden {
+    display: none;
+}
+
+.pd-read-more-btn {
+    align-self: center;
+    background: none;
+    border: none;
+    color: #8A7A28;
+    font-size: 0.78rem;
+    font-style: italic;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.pd-divider {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 4px 0;
+}
+
+/* Browse More Section */
+.pd-browse-more {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pd-browse-more h3 {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #222;
+}
+
+/* Mobile Navigation Bar */
+#btm-navbar {
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #26241C;
+    padding: 8px 0;
+    z-index: 1000;
+}
+
+#btm-navbar .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    font-size: 0.7rem;
+    gap: 3px;
+}
+
+#btm-navbar img {
+    max-height: 22px;
+    width: auto;
+}
+
+/* Footer Section */
+footer {
+    background-color: #26241C;
+    color: #fff;
+    padding: 40px 20px 80px 20px;
+    width: 100%;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+footer h6 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ccc;
+    margin-bottom: 12px;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer li {
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+footer a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.payment-methods ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.payment-methods img {
+    max-height: 35px;
+    width: auto;
+    background-color: #D9D9D9;
+    border-radius: 4px;
+}
+
+.socials ul li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.socials img {
+    max-height: 16px;
+    width: auto;
+}
+
+.footer-copyright {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid #444;
+}
+
+.footer-copyright img {
+    height: 14px;
+}
+
+.footer-copyright p {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+/* ==========================================
+   RENT AVAILABILITY & COSTS POP-UP MODAL
+   ========================================== */
+.rent-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Mobile: sits cleanly above bottom navbar */
+    padding: 16px 0 58px 0;
+}
+
+.rent-popup-box {
+    position: relative;
+    width: 100%;
+    max-height: calc(100vh - 74px);
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-radius: 12px 12px 0 0;
+    padding: 36px 16px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.rent-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #8A7A28;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+}
+
+.rent-close-btn:hover {
+    color: #5c5119;
+}
+
+/* Top Dress Summary Card */
+.rent-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background-color: #ffffff;
+}
+
+.rent-summary-card img {
+    width: 68px;
+    height: 48px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.rent-summary-details {
+    display: flex;
+    flex-direction: column; /* Mobile: price sits below subtitle */
+    gap: 2px;
+    width: 100%;
+}
+
+.rent-summary-text h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.rent-summary-text p {
+    font-size: 0.72rem;
+    color: #444;
+}
+
+.rent-summary-price {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #9A8412;
+}
+
+/* Middle Grid (Mobile: 1 Column Stacked) */
+.rent-middle-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rent-card {
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background-color: #ffffff;
+}
+
+/* Calendar Styling */
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.cal-nav-btn {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: #444;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+.cal-nav-btn:hover {
+    color: #8A7A28;
+}
+
+.cal-title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+}
+
+.cal-month {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0.3px;
+}
+
+.cal-sub {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    align-items: center;
+}
+
+.calendar-weekdays {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.calendar-days {
+    row-gap: 6px;
+}
+
+.cal-day {
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    color: #888;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cal-day:hover:not(.empty):not(.booked) {
+    background-color: #f3eed1;
+    color: #111;
+}
+
+/* Highlighted gold text dates (e.g., 13, 15, 21, 22 in Figma) */
+.cal-day.booked {
+    color: #D3B300;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+/* Selected active date pill (e.g., 2 in Figma) */
+.cal-day.selected {
+    background-color: #F5E8A3;
+    color: #8A7A28;
+    font-weight: 700;
+}
+
+.cal-day.empty {
+    cursor: default;
+}
+
+/* Costs Card Styling */
+.costs-heading {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+}
+
+.costs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: #222;
+    padding: 0 12px;
+}
+
+.cost-total-row {
+    margin-top: 2px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Bottom Rent CTA Button */
+.rent-footer-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.rent-confirm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #7D6D16;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 44px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.rent-confirm-btn:hover {
+    background-color: #665911;
+}
+
+/* ==========================================
+   DESKTOP RENT POP-UP OVERRIDES (≥768px)
+   ========================================== */
+@media (min-width: 768px) {
+    .rent-modal-overlay {
+        align-items: center; /* Desktop: centered dialog */
+        padding: 24px;
+    }
+
+    .rent-popup-box {
+        max-width: 680px;
+        border-radius: 6px;
+        padding: 38px 28px 24px 28px;
+        gap: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .rent-close-btn {
+        top: 12px;
+        right: 18px;
+        font-size: 1.15rem;
+    }
+
+    .rent-summary-card {
+        padding: 12px 18px;
+    }
+
+    .rent-summary-card img {
+        width: 76px;
+        height: 52px;
+    }
+
+    .rent-summary-details {
+        flex-direction: row; /* Desktop: title on left, price on right */
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .rent-summary-text h3 {
+        font-size: 0.95rem;
+    }
+
+    .rent-summary-text p {
+        font-size: 0.78rem;
+    }
+
+    .rent-summary-price {
+        font-size: 1.05rem;
+    }
+
+    /* Desktop: 2-Column Side-by-Side Calendar & Costs */
+    .rent-middle-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 14px;
+    }
+
+    .rent-card {
+        padding: 18px 20px;
+    }
+
+    .cost-row {
+        padding: 0 6px;
+        font-size: 0.76rem;
+    }
+
+    .rent-confirm-btn {
+        padding: 9px 56px;
+        border-radius: 6px;
+    }
+}
+
+/* ==========================================
+   DESKTOP MEDIA QUERIES (≥768px)
+   ========================================== */
+@media (min-width: 768px) {
+    .desktop-item {
+        display: flex !important;
+    }
+    
+    .mobile-item {
+        display: none !important;
+    }
+
+    .nav-container {
+        padding: 10px 40px;
+    }
+
+    #logo {
+        height: 45px;
+    }
+
+    .brand-container h4 {
+        font-size: 1.1rem;
+    }
+
+    #search-bar {
+        max-width: 450px;
+        padding: 6px 14px;
+    }
+
+    #hero {
+        align-items: flex-start;
+        text-align: left;
+        min-height: 480px;
+        padding: 60px 80px;
+    }
+
+    #hero h1 {
+        font-size: 2.3rem;
+        line-height: 1.2;
+    }
+
+    #hero p {
+        font-size: 1rem;
+    }
+
+    #categories {
+        padding: 16px 80px;
+    }
+
+    #products-wrapper,
+    #collections-wrapper {
+        padding: 40px 80px;
+        gap: 20px;
+    }
+
+    .products-carousel-container {
+        gap: 24px;
+    }
+
+    #products,
+    .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .collection-title {
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+    }
+
+    article img {
+        height: 300px;
+    }
+
+    .arrow-btn.desktop-item {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        background-color: #D3B300;
+        color: #000;
+        border: none;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .arrow-btn.desktop-item:hover {
+        background-color: #b89c00;
+        transform: scale(1.05);
+    }
+
+    /* Product Details Desktop Adjustments */
+    #product-details-view {
+        padding: 24px 80px 60px 80px;
+    }
+
+    .pd-wrapper {
+        gap: 20px;
+    }
+
+    .pd-showcase {
+        height: 540px;
+        border-radius: 12px;
+    }
+
+    .pd-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .pd-title-block h1 {
+        font-size: 1.45rem;
+    }
+
+    .pd-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .pd-price-meta {
+        gap: 18px;
+        margin-top: 10px;
+    }
+
+    .pd-price {
+        font-size: 1.2rem;
+    }
+
+    .pd-rentals {
+        font-size: 0.9rem;
+    }
+
+    .pd-cta-block {
+        min-width: 165px;
+        gap: 10px;
+    }
+
+    .pd-rent-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        border-radius: 8px;
+    }
+
+    .pd-wishlist-btn {
+        padding: 9px 16px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+    }
+
+    .pd-description-banner {
+        padding: 10px 20px;
+        border-radius: 6px;
+    }
+
+    .pd-description-banner h2 {
+        font-size: 1.05rem;
+    }
+
+    .pd-description-content {
+        padding: 4px 20px;
+        font-size: 0.92rem;
+        gap: 6px;
+    }
+
+    .pd-read-more-btn {
+        font-size: 0.9rem;
+    }
+
+    .pd-browse-more h3 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+    }
+
+    aside[aria-label="Customer Support Chat"] {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+    }
+
+    #chatbox {
+        background: #D3B300;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+    }
+
+    #chatbox img {
+        width: 48px;
+        height: 48px;
+    }
+
+    footer {
+        padding: 50px 80px 30px 80px;
+        background-color: #1a1a1a;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+
+/* ==========================================
+   CHAT MODAL STYLES (Figma Matching)
+   ========================================== */
+.chat-modal-hidden {
+    display: none !important;
+}
+
+#chat-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 380px;
+    height: 480px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.chat-header {
+    background-color: #E2B900;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #111;
+}
+
+.chat-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #000;
+}
+
+.icon-placeholder-expand::before {
+    content: "⤢";
+}
+
+.icon-placeholder-close::before {
+    content: "✕";
+}
+
+.icon-placeholder-arrow::before {
+    content: "→";
+}
+
+.chat-body {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    background-color: #ffffff;
+}
+
+.message-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.chat-avatar-small {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat-bubble {
+    background-color: #f1f1f1;
+    color: #222;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    max-width: 80%;
+}
+
+.suggested-prompts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+.prompt-chip {
+    background-color: #FFFBE6;
+    border: 1px solid #E2B900;
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.prompt-chip:hover {
+    background-color: #E2B900;
+}
+
+.chat-footer {
+    padding: 10px 14px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+}
+
+.chat-footer input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 0.8rem;
+    color: #333;
+}
+
+.chat-footer input::placeholder {
+    color: #aaa;
+}
+
+.send-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #333;
+    display: flex;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    #chat-modal {
+        inset: auto;
+        bottom: 90px;
+        right: 30px;
+        background-color: transparent;
+        padding: 0;
+    }
+
+    .chat-container {
+        width: 360px;
+        height: 460px;
+        box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    }
+}

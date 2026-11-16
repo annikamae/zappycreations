@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./stylesheet/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>ZappyCreations | Home</title>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header-nav">
+        <aside aria-label="Announcement" id="tagline">
+            <p>NEW COLLECTION JUST ARRIVED!</p>
+        </aside>
+        
+        <div class="nav-container">
+            <div class="brand-container" id="brand-home-trigger" style="cursor: pointer;">
+                <img id="logo" src="./images/logo.png" alt="ZappyCreations Logo">
+                <h4>ZappyCreations</h4>
+            </div>
+
+            <div role="search" aria-label="Product Search" id="search-bar">
+                <button type="submit" aria-label="Submit Search">
+                    <img src="./images/search-logo.png" alt="Search Icon">
+                </button>
+                <input type="text" aria-label="Search for red evening gowns" placeholder="Red evening gowns...">
+            </div>
+
+            <div class="nav-actions">
+                <button aria-label="Notifications" class="icon-btn desktop-item"><img src="./images/notification-bell.png" alt="Notifications"></button>
+                <button aria-label="Change Language" class="icon-btn desktop-item"><img src="./images/language.png" alt="Language"></button>
+                <button aria-label="Help and Support" class="icon-btn desktop-item"><img src="./images/help-circle.png" alt="Help"></button>
+                <button aria-label="Messages" id="mobile-chat-trigger" class="icon-btn mobile-item"><img src="./images/message.png" alt="Messages"></button>
+            </div>
+
+            <div class="nav-actions-right">
+                <button aria-label="Shopping Cart" class="icon-btn"><img src="./images/shopping-cart.png" alt="Cart"></button>
+                <button aria-label="User Profile" class="icon-btn desktop-item"><img src="./images/user.png" alt="Profile"></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HOME CATALOG VIEW
+         ========================================== -->
+    <main id="home-catalog-view">
+        <!-- Hero Section -->
+        <section aria-labelledby="hero-title" id="hero">
+            <div class="hero-content">
+                <h1 id="hero-title">DISCOVER OUR NEW COLLECTION</h1>
+                <p>Explore the newest additions designed to make you the star of the spotlight for your event!</p>
+                <button id="view-more" aria-label="View more products in our collection">View more</button>
+            </div>
+        </section>
+
+        <!-- Category Headers -->
+        <section aria-label="Catalog Filters and Categories" id="categories">
+            <button aria-label="Open filter options" id="filter">
+                <img src="./images/filter.png" alt="Filter Icon">
+                <span>FILTER</span>
+            </button>
+
+            <div class="category-tabs">
+                <div id="featured" class="tab-item active-tab">
+                    <p>FEATURED</p>
+                    <div class="active-indicator"></div>
+                </div>
+                <div id="collections" class="tab-item">
+                    <button aria-label="Switch to Collections category">COLLECTIONS</button>
+                    <div class="active-indicator"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Product Catalog -->
+        <section aria-label="Featured Product Catalog" id="products-wrapper">
+            <div class="products-carousel-container">
+                <div id="products">
+                    <article class="product-card"
+                        data-title="Ice Empress"
+                        data-subtitle="Silver Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="50+ Rentals"
+                        data-img="./images/iceempress.png"
+                        data-color="Silver"
+                        data-material="Satin, silk, fine mesh, heavy beads"
+                        data-size="One size fits all"
+                        data-extra="Features an intricate hand-beaded crystal bodice, off-shoulder draped sleeves, and a sweeping silver satin train."
+                        aria-label="Ice Empress Silver Couture Evening Gown">
+                        <img src="./images/iceempress.png" alt="Ice Empress Silver Couture Evening Gown">            
+                        <div class="product-info">
+                            <h6>Ice Empress</h6>
+                            <p>Silver Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>                    
+                                <p class="frentals">50+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Midnight Royalty"
+                        data-subtitle="Midnight Blue Couture Evening Gown"
+                        data-price="₱4,000"
+                        data-rentals="100+ Rentals"
+                        data-img="./images/midnightroyalty.png"
+                        data-color="Midnight Blue"
+                        data-material="Velvet, tulle, sequin appliqués"
+                        data-size="Small to Large (Adjustable corset)"
+                        data-extra="Deep midnight blue evening gown accented with starlight silver embroidery and a structured sweetheart neckline."
+                        aria-label="Midnight Royalty Couture Evening Gown">            
+                        <img src="./images/midnightroyalty.png" alt="Midnight Royalty Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Midnight Royalty</h6>
+                            <p>Midnight Blue Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,000</p>
+                                <p class="frentals">100+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Teal Mermaid"
+                        data-subtitle="Teal and Silver Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="75+ Rentals"
+                        data-img="./images/tealmermaid.png"
+                        data-color="Teal & Silver"
+                        data-material="Stretch satin, organza, glass beads"
+                        data-size="Small to Medium"
+                        data-extra="Form-fitting mermaid silhouette with cascading teal organza ruffles and hand-sewn silver beadwork."
+                        aria-label="Teal Mermaid Couture Evening Gown">
+                        <img src="./images/tealmermaid.png" alt="Teal Mermaid Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Teal Mermaid</h6>
+                            <p>Teal and Silver Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">75+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Crimson Royalty"
+                        data-subtitle="Red Crystals Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="50+ Rentals"
+                        data-img="./images/crimsonroyalty.png"
+                        data-color="Crimson Red"
+                        data-material="Silk mikado, fine tulle, ruby crystals"
+                        data-size="One size fits all"
+                        data-extra="Statement crimson couture gown encrusted with ruby-toned crystals and a dramatic layered ballroom skirt."
+                        aria-label="Crimson Royalty Red Crystals Couture Evening Gown">
+                        <img src="./images/crimsonroyalty.png" alt="Crimson Royalty Red Crystals Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Crimson Royalty</h6>
+                            <p>Red Crystals Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">50+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <button aria-label="Next page of products" class="arrow-btn desktop-item">
+                    <span aria-hidden="true">&gt;</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Collections Product Catalog -->
+        <section id="collections-wrapper" class="tab-content-hidden" aria-label="Collections Catalog">
+            <div id="collections-catalog">
+                
+                <!-- October Collection Row -->
+                <div class="collection-group">
+                    <h3 class="collection-title">OCTOBER COLLECTION</h3>
+                    <div class="products-grid">
+                        <article class="product-card">
+                            <img src="" alt="October Dress 1 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,200</p>
+                                    <p class="frentals">30+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="October Dress 2 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,800</p>
+                                    <p class="frentals">45+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="October Dress 3 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱3,900</p>
+                                    <p class="frentals">60+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="October Dress 4 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱5,000</p>
+                                    <p class="frentals">25+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Winter Collection Row -->
+                <div class="collection-group">
+                    <h3 class="collection-title">WINTER COLLECTION</h3>
+                    <div class="products-grid">
+                        <article class="product-card">
+                            <img src="" alt="Winter Dress 1 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,600</p>
+                                    <p class="frentals">40+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="Winter Dress 2 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱5,200</p>
+                                    <p class="frentals">85+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="Winter Dress 3 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,100</p>
+                                    <p class="frentals">55+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="Winter Dress 4 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,700</p>
+                                    <p class="frentals">70+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- September Collection Row -->
+                <div class="collection-group">
+                    <h3 class="collection-title">SEPTEMBER COLLECTION</h3>
+                    <div class="products-grid">
+                        <article class="product-card">
+                            <img src="" alt="September Dress 1 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱3,800</p>
+                                    <p class="frentals">90+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="September Dress 2 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,300</p>
+                                    <p class="frentals">65+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="September Dress 3 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,500</p>
+                                    <p class="frentals">50+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <img src="" alt="September Dress 4 Placeholder" class="image-placeholder">
+                            <div class="product-info">
+                                <h6>Dress Title Here</h6>
+                                <p>Dress Description Placeholder</p>
+                                <div class="product-footer">
+                                    <p class="fprice">₱4,000</p>
+                                    <p class="frentals">80+ Rentals</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         PRODUCT DETAILS VIEW (Matches Figma Frame)
+         ========================================== -->
+    <section id="product-details-view" class="tab-content-hidden" aria-label="Product Details">
+        <div class="pd-wrapper">
+            <!-- Back Navigation -->
+            <button type="button" id="pd-back-btn" class="pd-back-btn" aria-label="Back to catalog">
+                <span>&larr;</span> Back to Catalog
+            </button>
+
+            <!-- Hero Product Image Carousel -->
+            <div class="pd-showcase">
+                <img id="pd-main-image" src="./images/iceempress.png" alt="Ice Empress Silver Couture Evening Gown">
+                <div class="pd-carousel-dots" role="tablist" aria-label="Product image slides">
+                    <button type="button" class="pd-dot active" data-slide="0" aria-label="Image 1"></button>
+                    <button type="button" class="pd-dot" data-slide="1" aria-label="Image 2"></button>
+                    <button type="button" class="pd-dot" data-slide="2" aria-label="Image 3"></button>
+                </div>
+            </div>
+
+            <!-- Title, Price & Action Buttons Row -->
+            <div class="pd-summary-row">
+                <div class="pd-title-block">
+                    <h1 id="pd-title">Ice Empress</h1>
+                    <p id="pd-subtitle" class="pd-subtitle">Silver Couture Evening Gown</p>
+                    <div class="pd-price-meta">
+                        <span id="pd-price" class="pd-price">₱4,500</span>
+                        <span id="pd-rentals" class="pd-rentals">50+ Rentals</span>
+                    </div>
+                </div>
+
+                <div class="pd-cta-block">
+                    <button type="button" id="pd-rent-btn" class="pd-rent-btn">
+                        <img src="./images/shopping-cart.png" alt="" class="pd-btn-icon">
+                        <span>Rent</span>
+                    </button>
+                    <button type="button" id="pd-wishlist-btn" class="pd-wishlist-btn">
+                        <span class="heart-icon" aria-hidden="true">&#9825;</span>
+                        <span>Add to wishlist</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Description Section -->
+            <div class="pd-description-section">
+                <div class="pd-description-banner">
+                    <h2>Product Description</h2>
+                </div>
+                <div class="pd-description-content">
+                    <p>Color: <span id="pd-color">Silver</span></p>
+                    <p>Material: <span id="pd-material">Satin, silk, fine mesh, heavy beads</span></p>
+                    <p>Size: <span id="pd-size">One size fits all</span></p>
+                    <p id="pd-extra-details" class="pd-extra-hidden">
+                        Features an intricate hand-beaded crystal bodice, off-shoulder draped sleeves, and a sweeping silver satin train.
+                    </p>
+                </div>
+                <button type="button" id="pd-read-more-btn" class="pd-read-more-btn" aria-expanded="false">
+                    Read more <span class="chevron">&or;</span>
+                </button>
+            </div>
+
+            <hr class="pd-divider">
+
+            <!-- Browse More Section -->
+            <div class="pd-browse-more">
+                <h3>BROWSE MORE</h3>
+                <div class="products-grid" id="pd-browse-grid">
+                    <article class="product-card"
+                        data-title="Teal Mermaid"
+                        data-subtitle="Teal and Silver Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="75+ Rentals"
+                        data-img="./images/tealmermaid.png"
+                        data-color="Teal & Silver"
+                        data-material="Stretch satin, organza, glass beads"
+                        data-size="Small to Medium"
+                        data-extra="Form-fitting mermaid silhouette with cascading teal organza ruffles and hand-sewn silver beadwork.">
+                        <img src="./images/tealmermaid.png" alt="Teal Mermaid Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Teal Mermaid</h6>
+                            <p>Teal and Silver Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">75+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Midnight Royalty"
+                        data-subtitle="Midnight Blue Couture Evening Gown"
+                        data-price="₱4,000"
+                        data-rentals="100+ Rentals"
+                        data-img="./images/midnightroyalty.png"
+                        data-color="Midnight Blue"
+                        data-material="Velvet, tulle, sequin appliqués"
+                        data-size="Small to Large (Adjustable corset)"
+                        data-extra="Deep midnight blue evening gown accented with starlight silver embroidery and a structured sweetheart neckline.">
+                        <img src="./images/midnightroyalty.png" alt="Midnight Royalty Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Midnight Royalty</h6>
+                            <p>Midnight Blue Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,000</p>
+                                <p class="frentals">100+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Crimson Royalty"
+                        data-subtitle="Red Crystals Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="50+ Rentals"
+                        data-img="./images/crimsonroyalty.png"
+                        data-color="Crimson Red"
+                        data-material="Silk mikado, fine tulle, ruby crystals"
+                        data-size="One size fits all"
+                        data-extra="Statement crimson couture gown encrusted with ruby-toned crystals and a dramatic layered ballroom skirt.">
+                        <img src="./images/crimsonroyalty.png" alt="Crimson Royalty Red Crystals Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Crimson Royalty</h6>
+                            <p>Red Crystals Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">50+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Ice Empress"
+                        data-subtitle="Silver Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="50+ Rentals"
+                        data-img="./images/iceempress.png"
+                        data-color="Silver"
+                        data-material="Satin, silk, fine mesh, heavy beads"
+                        data-size="One size fits all"
+                        data-extra="Features an intricate hand-beaded crystal bodice, off-shoulder draped sleeves, and a sweeping silver satin train.">
+                        <img src="./images/iceempress.png" alt="Ice Empress Silver Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Ice Empress</h6>
+                            <p>Silver Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">50+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         RENT AVAILABILITY & COSTS POP-UP MODAL
+         ========================================== -->
+    <div id="rent-popup-modal" class="rent-modal-overlay tab-content-hidden" aria-hidden="true" role="dialog" aria-labelledby="rent-modal-dress-title">
+        <div class="rent-popup-box">
+            <!-- Top Right Olive-Gold Close Button -->
+            <button type="button" id="rent-modal-close" class="rent-close-btn" aria-label="Close rental modal">X</button>
+
+            <!-- Top Item Summary Card -->
+            <div class="rent-summary-card">
+                <img id="rent-modal-img" src="./images/iceempress.png" alt="Selected Gown Thumbnail">
+                <div class="rent-summary-details">
+                    <div class="rent-summary-text">
+                        <h3 id="rent-modal-dress-title">Ice Empress</h3>
+                        <p id="rent-modal-dress-subtitle">Silver Couture Evening Gown</p>
+                    </div>
+                    <span id="rent-modal-top-price" class="rent-summary-price">₱4,350</span>
+                </div>
+            </div>
+
+            <!-- Middle Split Section: Calendar (Left) + Costs (Right) -->
+            <div class="rent-middle-grid">
+                <!-- Availability Calendar Card -->
+                <div class="rent-card rent-calendar-card">
+                    <div class="calendar-header">
+                        <button type="button" id="cal-prev-btn" class="cal-nav-btn" aria-label="Previous Month">&lt;</button>
+                        <div class="cal-title-group">
+                            <span id="cal-month-year" class="cal-month">OCTOBER 2026</span>
+                            <span class="cal-sub">AVAILABILITY</span>
+                        </div>
+                        <button type="button" id="cal-next-btn" class="cal-nav-btn" aria-label="Next Month">&gt;</button>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tues</span>
+                        <span>Wed</span>
+                        <span>Thurs</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <div id="calendar-days-grid" class="calendar-days">
+                        <!-- Days dynamically rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Costs Breakdown Card -->
+                <div class="rent-card rent-costs-card">
+                    <h4 class="costs-heading">COSTS</h4>
+                    <div class="costs-list">
+                        <div class="cost-row">
+                            <span>Standard Rental Fee</span>
+                            <span id="cost-standard-fee">₱2,500</span>
+                        </div>
+                        <div class="cost-row">
+                            <span>Refundable Security Deposit</span>
+                            <span id="cost-deposit-fee">₱1,500</span>
+                        </div>
+                        <div class="cost-row">
+                            <span>Maintenance Fee</span>
+                            <span id="cost-maintenance-fee">₱350</span>
+                        </div>
+                        <div class="cost-row cost-total-row">
+                            <span>Total Cost</span>
+                            <span id="cost-total-amount">₱4,350</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Centered Rent Button -->
+            <div class="rent-footer-action">
+                <button type="button" id="confirm-rent-btn" class="rent-confirm-btn">
+                    <img src="./images/shopping-cart.png" alt="" class="pd-btn-icon">
+                    <span>Rent</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Chat Widget (Desktop Launcher Button) -->
+    <aside aria-label="Customer Support Chat" class="desktop-item">
+        <button aria-label="Open chat assistant" id="chatbox">
+            <img src="./images/chatbox.png" alt="Chat icon">
+        </button>
+    </aside>
+
+    <!-- Chat Modal Overlay (Shared for Desktop & Mobile views) -->
+    <div id="chat-modal" class="chat-modal-hidden" aria-hidden="true">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-brand">
+                    <img src="./images/logo.png" alt="ZappyCreations Logo" class="chat-avatar">
+                    <span class="chat-title">ZappyCreations</span>
+                </div>
+                <div class="chat-header-actions">
+                    <button aria-label="Expand Chat" class="chat-icon-btn icon-placeholder-expand"></button>
+                    <button aria-label="Close Chat" id="chat-close-btn" class="chat-icon-btn icon-placeholder-close"></button>
+                </div>
+            </div>
+
+            <div class="chat-body">
+                <div class="message-row bot-row">
+                    <img src="./images/logo.png" alt="Bot Avatar" class="chat-avatar-small">
+                    <div class="chat-bubble bot-bubble">
+                        Hello! How may I help you?
+                    </div>
+                </div>
+
+                <div class="suggested-prompts">
+                    <button class="prompt-chip">What is your newest collection?</button>
+                    <button class="prompt-chip">Which costume is available now?</button>
+                    <button class="prompt-chip">What's my rental progress?</button>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <input type="text" placeholder="Ask something..." aria-label="Type your message">
+                <button aria-label="Send message" class="send-btn icon-placeholder-arrow"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="btm-navbar" class="mobile-item" aria-label="Mobile Navigation">
+        <a href="#" id="mobile-home-btn" class="nav-item">
+            <img src="./images/home.png" alt="Home Icon">
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <img src="./images/notification-mobile.png" alt="Notification Icon">
+            <span>Notifications</span>
+        </a>
+        <a href="#" class="nav-item">
+            <img src="./images/user-mobile.png" alt="User Icon">
+            <span>Me</span>
+        </a>
+    </nav>
+
+    <!-- Footer Container -->
+    <footer>
+        <div class="footer-container">
+            <nav aria-label="Footer About Navigation" class="about-zappy">
+                <h6>ABOUT ZAPPYCREATIONS</h6>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">Profile</a></li>
+                    <li><a href="#">About us</a></li>
+                </ul>
+            </nav>
+
+            <nav aria-label="Footer Support Navigation" class="help-support">
+                <h6>HELP & SUPPORT</h6>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Copyright Notice</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </nav>
+
+            <div class="payment-methods">
+                <h6>PAYMENT METHODS</h6>
+                <ul aria-label="Accepted payment methods">
+                    <li><img src="./images/bpi.png" alt="BPI Logo"></li>
+                    <li><img src="./images/visa.png" alt="Visa Logo"></li>
+                    <li><img src="./images/paymaya.png" alt="Paymaya Logo"></li>
+                    <li><img src="./images/gcash.png" alt="GCash Logo"></li>
+                    <li><img src="./images/mastercard.png" alt="Mastercard Logo"></li>
+                    <li><img src="./images/dragonpay.png" alt="Dragonpay Logo"></li>
+                </ul>
+            </div>
+
+            <nav aria-label="Contact Information" class="socials">
+                <h6>CONTACTS</h6>
+                <ul>
+                    <li>
+                        <a href="https://www.instagram.com/alfie_sheme/" aria-label="Instagram Profile"><img src="./images/instagram.svg" alt="Instagram Logo"></a>
+                        <p>alfie_sheme</p>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/profile.php?id=100063832659195" aria-label="Facebook Page"><img src="./images/facebook.svg" alt="Facebook Logo"></a>
+                        <p>Zappycreation</p>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/zappycreation" aria-label="Messenger Account"><img src="./images/messenger.svg" alt="Messenger Logo"></a>
+                        <p>Alfie Alfonso Orongan</p>
+                    </li>
+                    <li>
+                        <img src="./images/telephone.png" alt="Telephone icon">
+                        <p>0961745501</p>
+                    </li>
+                    <li>
+                        <img src="./images/location.png" alt="Location icon">
+                        <p>Phase 7 Doña Asuncion Hizon Road Pampanga Davao City</p>
+                    </li>
+                </ul>
+            </nav>   
+        </div>
+
+        <div class="footer-copyright">
+            <img src="./images/copyright.png" alt="Copyright Icon">
+            <p>2026 ZappyCreations. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const featuredTab = document.getElementById("featured");
+        const collectionsTab = document.getElementById("collections");
+        const featuredWrapper = document.getElementById("products-wrapper");
+        const collectionsWrapper = document.getElementById("collections-wrapper");
+
+        // Tab Switching
+        featuredTab.addEventListener("click", () => {
+            featuredTab.classList.add("active-tab");
+            collectionsTab.classList.remove("active-tab");
+            
+            featuredWrapper.classList.remove("tab-content-hidden");
+            if (collectionsWrapper) {
+                collectionsWrapper.classList.add("tab-content-hidden");
+            }
+        });
+
+        collectionsTab.addEventListener("click", () => {
+            collectionsTab.classList.add("active-tab");
+            featuredTab.classList.remove("active-tab");
+
+            featuredWrapper.classList.add("tab-content-hidden");
+            if (collectionsWrapper) {
+                collectionsWrapper.classList.remove("tab-content-hidden");
+            }
+        });
+
+        // Chat Box Toggling Logic
+        const chatModal = document.getElementById("chat-modal");
+        const desktopChatTrigger = document.getElementById("chatbox");
+        const mobileChatTrigger = document.getElementById("mobile-chat-trigger");
+        const chatCloseBtn = document.getElementById("chat-close-btn");
+
+        function openChat() {
+            chatModal.classList.remove("chat-modal-hidden");
+            chatModal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeChat() {
+            chatModal.classList.add("chat-modal-hidden");
+            chatModal.setAttribute("aria-hidden", "true");
+        }
+
+        if (desktopChatTrigger) desktopChatTrigger.addEventListener("click", openChat);
+        if (mobileChatTrigger) mobileChatTrigger.addEventListener("click", openChat);
+        if (chatCloseBtn) chatCloseBtn.addEventListener("click", closeChat);
+
+        // ==========================================
+        // PRODUCT DETAILS VIEW LOGIC
+        // ==========================================
+        const homeCatalogView = document.getElementById("home-catalog-view");
+        const productDetailsView = document.getElementById("product-details-view");
+        const pdBackBtn = document.getElementById("pd-back-btn");
+        const brandHomeTrigger = document.getElementById("brand-home-trigger");
+        const mobileHomeBtn = document.getElementById("mobile-home-btn");
+
+        const pdMainImage = document.getElementById("pd-main-image");
+        const pdTitle = document.getElementById("pd-title");
+        const pdSubtitle = document.getElementById("pd-subtitle");
+        const pdPrice = document.getElementById("pd-price");
+        const pdRentals = document.getElementById("pd-rentals");
+        const pdColor = document.getElementById("pd-color");
+        const pdMaterial = document.getElementById("pd-material");
+        const pdSize = document.getElementById("pd-size");
+        const pdExtraDetails = document.getElementById("pd-extra-details");
+        const pdReadMoreBtn = document.getElementById("pd-read-more-btn");
+        const pdWishlistBtn = document.getElementById("pd-wishlist-btn");
+        const pdDots = document.querySelectorAll(".pd-dot");
+
+        function openProductDetails(card) {
+            const title = card.dataset.title || card.querySelector("h6")?.textContent.trim() || "Couture Gown";
+            const subtitle = card.dataset.subtitle || card.querySelector(".product-info > p")?.textContent.trim() || "Evening Gown";
+            const price = card.dataset.price || card.querySelector(".fprice")?.textContent.trim() || "₱4,500";
+            const rentals = card.dataset.rentals || card.querySelector(".frentals")?.textContent.trim() || "50+ Rentals";
+            const imgSrc = card.dataset.img || card.querySelector("img")?.getAttribute("src") || "./images/iceempress.png";
+
+            pdMainImage.src = imgSrc;
+            pdMainImage.alt = `${title} - ${subtitle}`;
+            pdTitle.textContent = title;
+            pdSubtitle.textContent = subtitle;
+            pdPrice.textContent = price;
+            pdRentals.textContent = rentals;
+            pdColor.textContent = card.dataset.color || "Assorted";
+            pdMaterial.textContent = card.dataset.material || "Satin, silk, fine mesh, heavy beads";
+            pdSize.textContent = card.dataset.size || "One size fits all";
+            pdExtraDetails.textContent = card.dataset.extra || "Crafted with premium couture fabrics and hand-finished details for formal occasions.";
+
+            // Reset Read More & Dots state
+            pdExtraDetails.classList.add("pd-extra-hidden");
+            pdReadMoreBtn.setAttribute("aria-expanded", "false");
+            pdReadMoreBtn.innerHTML = 'Read more <span class="chevron">&or;</span>';
+            pdDots.forEach((dot, idx) => dot.classList.toggle("active", idx === 0));
+
+            // Switch views & scroll to top
+            homeCatalogView.classList.add("tab-content-hidden");
+            productDetailsView.classList.remove("tab-content-hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function returnToCatalog() {
+            productDetailsView.classList.add("tab-content-hidden");
+            homeCatalogView.classList.remove("tab-content-hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Attach click listeners to all product cards (Catalog + Browse More)
+        document.querySelectorAll(".product-card").forEach((card) => {
+            card.addEventListener("click", () => openProductDetails(card));
+        });
+
+        // Back to Catalog triggers
+        pdBackBtn.addEventListener("click", returnToCatalog);
+        brandHomeTrigger.addEventListener("click", returnToCatalog);
+        if (mobileHomeBtn) {
+            mobileHomeBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                returnToCatalog();
+            });
+        }
+
+        // Carousel Pagination Dots
+        pdDots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+                pdDots.forEach((d) => d.classList.remove("active"));
+                dot.classList.add("active");
+            });
+        });
+
+        // Read More Toggle
+        pdReadMoreBtn.addEventListener("click", () => {
+            const isHidden = pdExtraDetails.classList.toggle("pd-extra-hidden");
+            pdReadMoreBtn.setAttribute("aria-expanded", String(!isHidden));
+            pdReadMoreBtn.innerHTML = isHidden
+                ? 'Read more <span class="chevron">&or;</span>'
+                : 'Read less <span class="chevron">&and;</span>';
+        });
+
+        // Wishlist Toggle
+        pdWishlistBtn.addEventListener("click", () => {
+            const isSaved = pdWishlistBtn.classList.toggle("wishlisted");
+            const heartSpan = pdWishlistBtn.querySelector(".heart-icon");
+            heartSpan.innerHTML = isSaved ? "&#9829;" : "&#9825;";
+        });
+
+        // ==========================================
+        // RENT AVAILABILITY & COSTS POP-UP LOGIC
+        // ==========================================
+        const pdRentBtn = document.getElementById("pd-rent-btn");
+        const rentPopupModal = document.getElementById("rent-popup-modal");
+        const rentModalClose = document.getElementById("rent-modal-close");
+        const confirmRentBtn = document.getElementById("confirm-rent-btn");
+
+        const calMonthYear = document.getElementById("cal-month-year");
+        const calendarDaysGrid = document.getElementById("calendar-days-grid");
+        const calPrevBtn = document.getElementById("cal-prev-btn");
+        const calNextBtn = document.getElementById("cal-next-btn");
+
+        // Calendar State (Defaults to October 2026 matching Figma)
+        let currentYear = 2026;
+        let currentMonth = 9; // 0-indexed: 9 = October
+        let selectedDateKey = "2026-10-2";
+
+        // Sample booked dates matching your Figma highlights (13, 15, 21, 22)
+        const bookedDates = new Set([
+            "2026-10-13",
+            "2026-10-15",
+            "2026-10-21",
+            "2026-10-22"
+        ]);
+
+        const monthNames = [
+            "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+            "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+        ];
+
+        function renderCalendar(year, month) {
+            calMonthYear.textContent = `${monthNames[month]} ${year}`;
+            calendarDaysGrid.innerHTML = "";
+
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Leading blank cells
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyCell = document.createElement("span");
+                emptyCell.className = "cal-day empty";
+                calendarDaysGrid.appendChild(emptyCell);
+            }
+
+            // Month day buttons
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateKey = `${year}-${month + 1}-${day}`;
+                const dayBtn = document.createElement("button");
+                dayBtn.type = "button";
+                dayBtn.className = "cal-day";
+                dayBtn.textContent = day;
+
+                if (bookedDates.has(dateKey)) {
+                    dayBtn.classList.add("booked");
+                    dayBtn.title = "Unavailable / Already Booked";
+                } else {
+                    if (selectedDateKey === dateKey) {
+                        dayBtn.classList.add("selected");
+                    }
+                    dayBtn.addEventListener("click", () => {
+                        selectedDateKey = dateKey;
+                        renderCalendar(currentYear, currentMonth);
+                    });
+                }
+
+                calendarDaysGrid.appendChild(dayBtn);
+            }
+        }
+
+        calPrevBtn.addEventListener("click", () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar(currentYear, currentMonth);
+        });
+
+        calNextBtn.addEventListener("click", () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar(currentYear, currentMonth);
+        });
+
+        function openRentPopup() {
+            const title = pdTitle.textContent.trim();
+            const subtitle = pdSubtitle.textContent.trim();
+            const imgSrc = pdMainImage.getAttribute("src");
+
+            // Match the exact listed dress price as the Total Cost
+            const totalCost = parseInt(pdPrice.textContent.replace(/[^\d]/g, ""), 10) || 4500;
+            const depositFee = 1500;
+            const maintenanceFee = 350;
+            // Adjust Standard Rental Fee so Standard + Deposit + Maintenance = Total Cost
+            const standardFee = Math.max(0, totalCost - (depositFee + maintenanceFee));
+
+            document.getElementById("rent-modal-img").src = imgSrc;
+            document.getElementById("rent-modal-dress-title").textContent = title;
+            document.getElementById("rent-modal-dress-subtitle").textContent = subtitle;
+            document.getElementById("rent-modal-top-price").textContent = `₱${totalCost.toLocaleString()}`;
+
+            document.getElementById("cost-standard-fee").textContent = `₱${standardFee.toLocaleString()}`;
+            document.getElementById("cost-deposit-fee").textContent = `₱${depositFee.toLocaleString()}`;
+            document.getElementById("cost-maintenance-fee").textContent = `₱${maintenanceFee.toLocaleString()}`;
+            document.getElementById("cost-total-amount").textContent = `₱${totalCost.toLocaleString()}`;
+
+            renderCalendar(currentYear, currentMonth);
+            rentPopupModal.classList.remove("tab-content-hidden");
+            rentPopupModal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeRentPopup() {
+            rentPopupModal.classList.add("tab-content-hidden");
+            rentPopupModal.setAttribute("aria-hidden", "true");
+        }
+
+        pdRentBtn.addEventListener("click", openRentPopup);
+        rentModalClose.addEventListener("click", closeRentPopup);
+        rentPopupModal.addEventListener("click", (e) => {
+            if (e.target === rentPopupModal) closeRentPopup();
+        });
+
+        confirmRentBtn.addEventListener("click", () => {
+            const dressName = document.getElementById("rent-modal-dress-title").textContent;
+            alert(`${dressName} added to your cart for ${selectedDateKey}!`);
+            closeRentPopup();
+        });
+    });
+    </script>
+</body>
+</html>
