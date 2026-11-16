@@ -1,6 +1,6 @@
-# ZappyCreations
+# ZappyRentalCo.
 
-ZappyCreations is a CMSC 3 final-project prototype for a local Davao City business that rents formal and couture gowns. The website is designed to make browsing rental pieces and exploring the rental process easier for customers.
+ZappyRentalCo. is a CMSC 3 final-project prototype for a local Davao City business (ZappyCreations) that rents formal and couture gowns. The website is designed to make browsing rental pieces and exploring the rental process easier for customers. 
 
 > **Project status:** Front-end prototype. The site currently uses sample product, price, and availability data; it is not connected to a booking service or payment provider.
 
