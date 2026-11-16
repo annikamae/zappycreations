@@ -38,7 +38,7 @@
             </div>
 
             <div class="nav-actions-right">
-                <button aria-label="Shopping Cart" class="icon-btn"><img src="./images/shopping-cart.png" alt="Cart"></button>
+                <button id="nav-cart-btn" aria-label="Shopping Cart" class="icon-btn"><img src="./images/shopping-cart.png" alt="Cart"></button>
                 <button aria-label="User Profile" class="icon-btn desktop-item"><img src="./images/user.png" alt="Profile"></button>
             </div>
         </div>
@@ -492,6 +492,281 @@
     </section>
 
     <!-- ==========================================
+         SHOPPING CART VIEW (Step 1: Cart View)
+         ========================================== -->
+    <section id="cart-view" class="tab-content-hidden" aria-label="Shopping Cart">
+        <div class="cart-wrapper">
+            
+            <!-- Stepper Progress Bar -->
+            <div class="cart-stepper">
+                <span class="step active">Cart View</span>
+                <span class="step-arrow">&rsaquo;</span>
+                <span class="step">Details Review</span>
+                <span class="step-arrow">&rsaquo;</span>
+                <span class="step">Payment &amp; Confirmation</span>
+            </div>
+
+            <!-- Cart Main Table Card -->
+            <div class="cart-table-card">
+                <!-- Desktop Column Headers -->
+                <div class="cart-table-header desktop-only-grid">
+                    <span>Product</span>
+                    <span>Date of Retrieval</span>
+                    <span>Total Price</span>
+                    <span>Actions</span>
+                </div>
+
+                <!-- Dynamic Cart Items Container -->
+                <div id="cart-items-container" class="cart-items-list">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Cart Summary & Bulk Actions Footer (Desktop + Mobile Sticky) -->
+                <div class="cart-actions-bar">
+                    <div class="cart-bulk-left">
+                        <label class="custom-checkbox-label">
+                            <input type="checkbox" id="cart-select-all" checked>
+                            <span class="checkmark"></span>
+                            <span>Select All (<span id="cart-total-count">1</span>)</span>
+                        </label>
+                        <button type="button" id="cart-delete-selected" class="cart-text-btn">Delete</button>
+                        <button type="button" id="cart-move-likes" class="cart-text-btn gold-text">Move to my likes</button>
+                    </div>
+
+                    <div class="cart-bulk-right">
+                        <span class="cart-total-label">
+                            Total (<span id="cart-selected-count">1</span> item): 
+                            <strong id="cart-grand-total" class="gold-price">₱4,350</strong>
+                        </span>
+                        <button type="button" id="cart-checkout-btn" class="cart-rent-btn">
+                            <img src="./images/shopping-cart.png" alt="" class="pd-btn-icon">
+                            <span>Rent <span class="mobile-count">(<span id="cart-mobile-btn-count">1</span>)</span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- "MORE LIKE THIS" Recommendations -->
+            <div class="cart-recommendations">
+                <h3>MORE LIKE THIS</h3>
+                <div class="products-grid cart-rec-grid">
+                    <article class="product-card"
+                        data-title="Crimson Royalty"
+                        data-subtitle="Red Crystals Couture Evening Gown"
+                        data-price="₱3,500"
+                        data-rentals="50+ Rentals"
+                        data-img="./images/crimsonroyalty.png"
+                        data-color="Crimson Red"
+                        data-material="Silk mikado, fine tulle, ruby crystals"
+                        data-size="One size fits all">
+                        <img src="./images/crimsonroyalty.png" alt="Crimson Royalty">
+                        <div class="product-info">
+                            <h6>Crimson Royalty</h6>
+                            <p>Red Crystals Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱3,500</p>
+                                <p class="frentals">50+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Midnight Royalty"
+                        data-subtitle="Midnight Blue Couture Evening Gown"
+                        data-price="₱4,000"
+                        data-rentals="100+ Rentals"
+                        data-img="./images/midnightroyalty.png"
+                        data-color="Midnight Blue"
+                        data-material="Velvet, tulle, sequin appliqués"
+                        data-size="Small to Large">
+                        <img src="./images/midnightroyalty.png" alt="Midnight Royalty">
+                        <div class="product-info">
+                            <h6>Midnight Royalty</h6>
+                            <p>Midnight Blue Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,000</p>
+                                <p class="frentals">100+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Teal Mermaid"
+                        data-subtitle="Teal and Silver Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="100+ Rentals"
+                        data-img="./images/tealmermaid.png"
+                        data-color="Teal & Silver"
+                        data-material="Stretch satin, organza, glass beads"
+                        data-size="Small to Medium">
+                        <img src="./images/tealmermaid.png" alt="Teal Mermaid">
+                        <div class="product-info">
+                            <h6>Teal Mermaid</h6>
+                            <p>Teal and Silver Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">100+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CART DETAILS REVIEW VIEW (Step 2: Details Review)
+         ========================================== -->
+    <section id="cart-details-view" class="tab-content-hidden" aria-label="Rental Details Review">
+        <div class="cart-wrapper">
+            
+            <!-- Stepper Progress Bar -->
+            <div class="cart-stepper">
+                <button type="button" id="back-to-cart-step" class="step step-link">Cart View</button>
+                <span class="step-arrow">&rsaquo;</span>
+                <span class="step active">Details Review</span>
+                <span class="step-arrow">&rsaquo;</span>
+                <span class="step">Payment &amp; Confirmation</span>
+            </div>
+
+            <!-- Address Bar Card -->
+            <div class="dr-card dr-address-bar" id="dr-address-trigger" role="button" tabindex="0">
+                <div class="dr-address-left">
+                    <span class="dr-pin-icon" aria-hidden="true">&#9678;</span>
+                    <span id="dr-address-text">Block 8, Lot 3, Great Street, Beverly Hills Subdivision, Bajada, Davao City</span>
+                </div>
+                <span class="dr-chevron">&rsaquo;</span>
+            </div>
+
+            <!-- Selected Products Summary Card -->
+            <div class="dr-card dr-products-card">
+                <div class="dr-table-header desktop-only-dr-grid">
+                    <span>Product</span>
+                    <span>Date of Retrieval</span>
+                    <span>Total Price</span>
+                </div>
+                <div id="dr-items-list" class="dr-items-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Retrieval Method Card -->
+            <div class="dr-card dr-section-card">
+                <div class="dr-section-header">
+                    <h4>Retrieval Method</h4>
+                    <span class="dr-sub-col-label">Additional Costs</span>
+                </div>
+                <div class="dr-option-list">
+                    <label class="dr-option-row">
+                        <span class="dr-opt-name">Delivery</span>
+                        <span class="dr-opt-cost">₱30</span>
+                        <input type="radio" name="retrieval-method" value="delivery" data-fee="30">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="dr-option-row">
+                        <span class="dr-opt-name">Pick-Up</span>
+                        <span class="dr-opt-cost">Free</span>
+                        <input type="radio" name="retrieval-method" value="pickup" data-fee="0" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Payment Method Card -->
+            <div class="dr-card dr-section-card">
+                <div class="dr-section-header">
+                    <h4>Payment Method</h4>
+                </div>
+                <div class="dr-option-list">
+                    <label class="dr-option-row payment-row">
+                        <span class="dr-pay-label">
+                            <span class="dr-pay-icon">&#128181;</span> Cash
+                        </span>
+                        <input type="radio" name="payment-method" value="Cash" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="dr-option-row payment-row">
+                        <span class="dr-pay-label">
+                            <span class="dr-pay-icon">&#128179;</span> Credit/Debit
+                        </span>
+                        <input type="radio" name="payment-method" value="Credit/Debit">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="dr-option-row payment-row">
+                        <span class="dr-pay-label">
+                            <span class="dr-pay-icon">&#128241;</span> PayMaya
+                        </span>
+                        <input type="radio" name="payment-method" value="PayMaya">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="dr-option-row payment-row">
+                        <span class="dr-pay-label">
+                            <span class="dr-pay-icon">&#128176;</span> Gcash
+                        </span>
+                        <input type="radio" name="payment-method" value="Gcash">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Costs Breakdown Card -->
+            <div class="dr-card dr-costs-card">
+                <h4 class="costs-heading">COSTS</h4>
+                <div class="dr-costs-list">
+                    <div class="dr-cost-row">
+                        <span>Standard Rental Fee</span>
+                        <span id="dr-cost-standard">₱2,500</span>
+                    </div>
+                    <div class="dr-cost-row">
+                        <span>Refundable Security Deposit</span>
+                        <span id="dr-cost-deposit">₱1,500</span>
+                    </div>
+                    <div class="dr-cost-row">
+                        <span>Maintenance Fee</span>
+                        <span id="dr-cost-maintenance">₱350</span>
+                    </div>
+                    <div class="dr-cost-row tab-content-hidden" id="dr-delivery-fee-row">
+                        <span>Delivery Fee</span>
+                        <span id="dr-cost-delivery">₱30</span>
+                    </div>
+                    <div class="dr-cost-row dr-cost-total">
+                        <span>Total Cost</span>
+                        <span id="dr-cost-total">₱4,350</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message for Seller Bar -->
+            <div class="dr-card dr-message-card">
+                <div class="dr-message-header" id="dr-message-toggle">
+                    <span class="dr-msg-title">Message for Seller</span>
+                    <div class="dr-msg-right">
+                        <span id="dr-msg-preview" class="dr-msg-placeholder">Please leave a message</span>
+                        <span class="dr-chevron">&rsaquo;</span>
+                    </div>
+                </div>
+                <div id="dr-message-input-wrap" class="dr-message-input-wrap tab-content-hidden">
+                    <input type="text" id="dr-seller-message-input" placeholder="Type any special fitting notes or delivery instructions...">
+                </div>
+            </div>
+
+            <!-- Bottom Confirm Booking Bar (Desktop Inline + Mobile Sticky) -->
+            <div class="dr-confirm-bar">
+                <span class="cart-total-label">
+                    Total (<span id="dr-footer-count">1</span> item): 
+                    <strong id="dr-footer-total" class="gold-price">₱4,350</strong>
+                </span>
+                <button type="button" id="dr-confirm-booking-btn" class="cart-rent-btn">
+                    <img src="./images/shopping-cart.png" alt="" class="pd-btn-icon">
+                    <span>Confirm Booking</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
          RENT AVAILABILITY & COSTS POP-UP MODAL
          ========================================== -->
     <div id="rent-popup-modal" class="rent-modal-overlay tab-content-hidden" aria-hidden="true" role="dialog" aria-labelledby="rent-modal-dress-title">
@@ -750,10 +1025,13 @@
         if (chatCloseBtn) chatCloseBtn.addEventListener("click", closeChat);
 
         // ==========================================
-        // PRODUCT DETAILS VIEW LOGIC
+        // VIEW MANAGEMENT & PRODUCT DETAILS LOGIC
         // ==========================================
         const homeCatalogView = document.getElementById("home-catalog-view");
         const productDetailsView = document.getElementById("product-details-view");
+        const cartView = document.getElementById("cart-view");
+        const cartDetailsView = document.getElementById("cart-details-view");
+
         const pdBackBtn = document.getElementById("pd-back-btn");
         const brandHomeTrigger = document.getElementById("brand-home-trigger");
         const mobileHomeBtn = document.getElementById("mobile-home-btn");
@@ -770,6 +1048,13 @@
         const pdReadMoreBtn = document.getElementById("pd-read-more-btn");
         const pdWishlistBtn = document.getElementById("pd-wishlist-btn");
         const pdDots = document.querySelectorAll(".pd-dot");
+
+        function hideAllMainViews() {
+            homeCatalogView.classList.add("tab-content-hidden");
+            productDetailsView.classList.add("tab-content-hidden");
+            cartView.classList.add("tab-content-hidden");
+            cartDetailsView.classList.add("tab-content-hidden");
+        }
 
         function openProductDetails(card) {
             const title = card.dataset.title || card.querySelector("h6")?.textContent.trim() || "Couture Gown";
@@ -795,19 +1080,18 @@
             pdReadMoreBtn.innerHTML = 'Read more <span class="chevron">&or;</span>';
             pdDots.forEach((dot, idx) => dot.classList.toggle("active", idx === 0));
 
-            // Switch views & scroll to top
-            homeCatalogView.classList.add("tab-content-hidden");
+            hideAllMainViews();
             productDetailsView.classList.remove("tab-content-hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function returnToCatalog() {
-            productDetailsView.classList.add("tab-content-hidden");
+            hideAllMainViews();
             homeCatalogView.classList.remove("tab-content-hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        // Attach click listeners to all product cards (Catalog + Browse More)
+        // Attach click listeners to all product cards
         document.querySelectorAll(".product-card").forEach((card) => {
             card.addEventListener("click", () => openProductDetails(card));
         });
@@ -864,7 +1148,6 @@
         let currentMonth = 9; // 0-indexed: 9 = October
         let selectedDateKey = "2026-10-2";
 
-        // Sample booked dates matching your Figma highlights (13, 15, 21, 22)
         const bookedDates = new Set([
             "2026-10-13",
             "2026-10-15",
@@ -884,14 +1167,12 @@
             const firstDayIndex = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-            // Leading blank cells
             for (let i = 0; i < firstDayIndex; i++) {
                 const emptyCell = document.createElement("span");
                 emptyCell.className = "cal-day empty";
                 calendarDaysGrid.appendChild(emptyCell);
             }
 
-            // Month day buttons
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateKey = `${year}-${month + 1}-${day}`;
                 const dayBtn = document.createElement("button");
@@ -939,11 +1220,9 @@
             const subtitle = pdSubtitle.textContent.trim();
             const imgSrc = pdMainImage.getAttribute("src");
 
-            // Match the exact listed dress price as the Total Cost
             const totalCost = parseInt(pdPrice.textContent.replace(/[^\d]/g, ""), 10) || 4500;
             const depositFee = 1500;
             const maintenanceFee = 350;
-            // Adjust Standard Rental Fee so Standard + Deposit + Maintenance = Total Cost
             const standardFee = Math.max(0, totalCost - (depositFee + maintenanceFee));
 
             document.getElementById("rent-modal-img").src = imgSrc;
@@ -972,11 +1251,278 @@
             if (e.target === rentPopupModal) closeRentPopup();
         });
 
-        confirmRentBtn.addEventListener("click", () => {
-            const dressName = document.getElementById("rent-modal-dress-title").textContent;
-            alert(`${dressName} added to your cart for ${selectedDateKey}!`);
-            closeRentPopup();
+        // ==========================================
+        // SHOPPING CART VIEW LOGIC (STEP 1)
+        // ==========================================
+        const navCartBtn = document.getElementById("nav-cart-btn");
+        const cartItemsContainer = document.getElementById("cart-items-container");
+        const cartSelectAll = document.getElementById("cart-select-all");
+        const cartDeleteSelected = document.getElementById("cart-delete-selected");
+        const cartCheckoutBtn = document.getElementById("cart-checkout-btn");
+
+        let cartItems = [
+            {
+                id: 1,
+                title: "Ice Empress",
+                subtitle: "Silver Couture Evening Gown",
+                date: "October 2, 2026",
+                price: 4350,
+                img: "./images/iceempress.png",
+                selected: true
+            }
+        ];
+
+        function formatDateKey(key) {
+            const [y, m, d] = key.split("-");
+            const months = [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            return `${months[parseInt(m, 10) - 1]} ${d}, ${y}`;
+        }
+
+        function openCartView() {
+            hideAllMainViews();
+            cartView.classList.remove("tab-content-hidden");
+            renderCart();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderCart() {
+            cartItemsContainer.innerHTML = "";
+
+            if (cartItems.length === 0) {
+                cartItemsContainer.innerHTML = `<div class="cart-empty-state">Your rental cart is currently empty.</div>`;
+                updateCartTotals();
+                return;
+            }
+
+            cartItems.forEach((item) => {
+                const row = document.createElement("div");
+                row.className = "cart-item-row";
+                row.innerHTML = `
+                    <div class="cart-item-product">
+                        <label class="custom-checkbox-label" aria-label="Select ${item.title}">
+                            <input type="checkbox" class="cart-item-checkbox" data-id="${item.id}" ${item.selected ? "checked" : ""}>
+                            <span class="checkmark"></span>
+                        </label>
+                        <img src="${item.img}" alt="${item.title}" class="cart-item-thumb">
+                        <div class="cart-item-info">
+                            <h4>${item.title}</h4>
+                            <p>${item.subtitle}</p>
+                        </div>
+                    </div>
+                    <span class="cart-item-date">${item.date}</span>
+                    <span class="cart-item-price">₱${item.price.toLocaleString()}</span>
+                    <div class="cart-item-actions">
+                        <button type="button" class="cart-item-delete" data-id="${item.id}">Delete</button>
+                        <button type="button" class="cart-find-similar">Find similar &#8964;</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(row);
+            });
+
+            document.querySelectorAll(".cart-item-checkbox").forEach((cb) => {
+                cb.addEventListener("change", (e) => {
+                    const id = Number(e.target.dataset.id);
+                    const targetItem = cartItems.find((i) => i.id === id);
+                    if (targetItem) targetItem.selected = e.target.checked;
+                    updateCartTotals();
+                });
+            });
+
+            document.querySelectorAll(".cart-item-delete").forEach((btn) => {
+                btn.addEventListener("click", (e) => {
+                    const id = Number(e.target.dataset.id);
+                    cartItems = cartItems.filter((i) => i.id !== id);
+                    renderCart();
+                });
+            });
+
+            updateCartTotals();
+        }
+
+        function updateCartTotals() {
+            const selectedItems = cartItems.filter((i) => i.selected);
+            const totalAmount = selectedItems.reduce((sum, i) => sum + i.price, 0);
+
+            document.getElementById("cart-total-count").textContent = cartItems.length;
+            document.getElementById("cart-selected-count").textContent = selectedItems.length;
+            document.getElementById("cart-mobile-btn-count").textContent = selectedItems.length;
+            document.getElementById("cart-grand-total").textContent = `₱${totalAmount.toLocaleString()}`;
+
+            cartSelectAll.checked = cartItems.length > 0 && selectedItems.length === cartItems.length;
+        }
+
+        if (navCartBtn) {
+            navCartBtn.addEventListener("click", openCartView);
+        }
+
+        cartSelectAll.addEventListener("change", (e) => {
+            const isChecked = e.target.checked;
+            cartItems.forEach((i) => (i.selected = isChecked));
+            renderCart();
         });
+
+        cartDeleteSelected.addEventListener("click", () => {
+            cartItems = cartItems.filter((i) => !i.selected);
+            renderCart();
+        });
+
+        // Confirm Rent in Pop-up Modal -> Adds to Cart and opens Cart View
+        confirmRentBtn.addEventListener("click", () => {
+            const title = document.getElementById("rent-modal-dress-title").textContent.trim();
+            const subtitle = document.getElementById("rent-modal-dress-subtitle").textContent.trim();
+            const img = document.getElementById("rent-modal-img").getAttribute("src");
+            const price = parseInt(
+                document.getElementById("cost-total-amount").textContent.replace(/[^\d]/g, ""),
+                10
+            ) || 4350;
+
+            cartItems.push({
+                id: Date.now(),
+                title,
+                subtitle,
+                date: formatDateKey(selectedDateKey),
+                price,
+                img,
+                selected: true
+            });
+
+            closeRentPopup();
+            openCartView();
+        });
+
+        // ==========================================
+        // CART DETAILS REVIEW VIEW LOGIC (STEP 2)
+        // ==========================================
+        const backToCartStepBtn = document.getElementById("back-to-cart-step");
+        const drItemsList = document.getElementById("dr-items-list");
+        const retrievalRadios = document.querySelectorAll('input[name="retrieval-method"]');
+        const drMessageToggle = document.getElementById("dr-message-toggle");
+        const drMessageInputWrap = document.getElementById("dr-message-input-wrap");
+        const drSellerMessageInput = document.getElementById("dr-seller-message-input");
+        const drMsgPreview = document.getElementById("dr-msg-preview");
+        const drAddressTrigger = document.getElementById("dr-address-trigger");
+        const drConfirmBookingBtn = document.getElementById("dr-confirm-booking-btn");
+
+        function openDetailsReview() {
+            const selectedItems = cartItems.filter((i) => i.selected);
+            if (selectedItems.length === 0) {
+                alert("Please select at least one gown to rent.");
+                return;
+            }
+
+            renderDetailsReview(selectedItems);
+            hideAllMainViews();
+            cartDetailsView.classList.remove("tab-content-hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderDetailsReview(selectedItems) {
+            drItemsList.innerHTML = "";
+
+            selectedItems.forEach((item) => {
+                const row = document.createElement("div");
+                row.className = "dr-item-row";
+                row.innerHTML = `
+                    <div class="dr-item-product">
+                        <img src="${item.img}" alt="${item.title}" class="dr-item-thumb">
+                        <div class="dr-item-info">
+                            <h4>${item.title}</h4>
+                            <p>${item.subtitle}</p>
+                        </div>
+                    </div>
+                    <span class="dr-item-date">${item.date}</span>
+                    <span class="dr-item-price">₱${item.price.toLocaleString()}</span>
+                `;
+                drItemsList.appendChild(row);
+            });
+
+            updateDetailsReviewCosts();
+        }
+
+        function updateDetailsReviewCosts() {
+            const selectedItems = cartItems.filter((i) => i.selected);
+            const itemCount = selectedItems.length;
+            const baseItemsTotal = selectedItems.reduce((sum, i) => sum + i.price, 0);
+
+            const depositPerItem = 1500 * itemCount;
+            const maintenancePerItem = 350 * itemCount;
+            const standardFee = Math.max(0, baseItemsTotal - (depositPerItem + maintenancePerItem));
+
+            // Check selected retrieval fee (Delivery = ₱30, Pick-Up = ₱0)
+            const checkedRetrieval = document.querySelector('input[name="retrieval-method"]:checked');
+            const deliveryFee = checkedRetrieval ? Number(checkedRetrieval.dataset.fee) : 0;
+
+            const deliveryRow = document.getElementById("dr-delivery-fee-row");
+            if (deliveryFee > 0) {
+                deliveryRow.classList.remove("tab-content-hidden");
+            } else {
+                deliveryRow.classList.add("tab-content-hidden");
+            }
+
+            const grandTotal = baseItemsTotal + deliveryFee;
+
+            document.getElementById("dr-cost-standard").textContent = `₱${standardFee.toLocaleString()}`;
+            document.getElementById("dr-cost-deposit").textContent = `₱${depositPerItem.toLocaleString()}`;
+            document.getElementById("dr-cost-maintenance").textContent = `₱${maintenancePerItem.toLocaleString()}`;
+            document.getElementById("dr-cost-total").textContent = `₱${grandTotal.toLocaleString()}`;
+
+            document.getElementById("dr-footer-count").textContent = itemCount;
+            document.getElementById("dr-footer-total").textContent = `₱${grandTotal.toLocaleString()}`;
+        }
+
+        // Proceed from Cart View -> Details Review
+        cartCheckoutBtn.addEventListener("click", openDetailsReview);
+
+        // Stepper back to Cart View
+        if (backToCartStepBtn) {
+            backToCartStepBtn.addEventListener("click", openCartView);
+        }
+
+        // Update costs when toggling Delivery vs Pick-Up
+        retrievalRadios.forEach((radio) => {
+            radio.addEventListener("change", updateDetailsReviewCosts);
+        });
+
+        // Toggle inline Message for Seller input
+        if (drMessageToggle) {
+            drMessageToggle.addEventListener("click", () => {
+                drMessageInputWrap.classList.toggle("tab-content-hidden");
+                if (!drMessageInputWrap.classList.contains("tab-content-hidden")) {
+                    drSellerMessageInput.focus();
+                }
+            });
+        }
+
+        if (drSellerMessageInput) {
+            drSellerMessageInput.addEventListener("input", (e) => {
+                const val = e.target.value.trim();
+                drMsgPreview.textContent = val || "Please leave a message";
+            });
+        }
+
+        // Address edit prompt
+        if (drAddressTrigger) {
+            drAddressTrigger.addEventListener("click", () => {
+                const currentAddr = document.getElementById("dr-address-text").textContent.trim();
+                const updatedAddr = prompt("Update your delivery/billing address:", currentAddr);
+                if (updatedAddr && updatedAddr.trim()) {
+                    document.getElementById("dr-address-text").textContent = updatedAddr.trim();
+                }
+            });
+        }
+
+        // Confirm Booking action
+        if (drConfirmBookingBtn) {
+            drConfirmBookingBtn.addEventListener("click", () => {
+                const paymentMethod = document.querySelector('input[name="payment-method"]:checked')?.value || "Cash";
+                const retrievalMethod = document.querySelector('input[name="retrieval-method"]:checked')?.value === "delivery" ? "Delivery" : "Pick-Up";
+                const totalText = document.getElementById("dr-footer-total").textContent;
+                alert(`Booking confirmed!\nRetrieval: ${retrievalMethod}\nPayment: ${paymentMethod}\nTotal: ${totalText}`);
+            });
+        }
     });
     </script>
 </body>
