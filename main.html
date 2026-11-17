@@ -767,6 +767,50 @@
     </section>
 
     <!-- ==========================================
+         CART CONFIRMATION VIEW (Step 3: Payment & Confirmation)
+         ========================================== -->
+    <section id="cart-confirmation-view" class="tab-content-hidden" aria-label="Booking Confirmation">
+        <div class="cart-wrapper">
+            
+            <!-- Stepper Progress Bar -->
+            <div class="cart-stepper">
+                <span class="step">Cart View</span>
+                <span class="step-arrow">&rsaquo;</span>
+                <span class="step">Details Review</span>
+                <span class="step-arrow">&rsaquo;</span>
+                <span class="step active">Payment &amp; Confirmation</span>
+            </div>
+
+            <!-- Booked Items Summary Card -->
+            <div class="dr-card dr-products-card">
+                <div class="dr-table-header desktop-only-dr-grid">
+                    <span>Product</span>
+                    <span>Date of Retrieval</span>
+                    <span>Total Price</span>
+                </div>
+                <div id="cc-items-list" class="dr-items-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Booking Complete Centerpiece -->
+            <div class="cc-status-container">
+                <svg class="cc-status-icon" viewBox="0 0 88 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Document / Tray Outline -->
+                    <path d="M36 28H20C14.4772 28 10 32.4772 10 38V60C10 65.5228 14.4772 70 20 70H68C73.5228 70 78 65.5228 78 60V38C78 33.8 75.4 30.2 71.8 28.7" stroke="#555555" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Bottom Signature / Tray Line -->
+                    <line x1="30" y1="58" x2="58" y2="58" stroke="#555555" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Angled Pen -->
+                    <path d="M58.5 9.5C61.5 6.5 66.5 6.5 69.5 9.5C72.5 12.5 72.5 17.5 69.5 20.5L46 44L33 47L36 34L58.5 9.5Z" fill="#FAFAFA" stroke="#555555" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <h2 class="cc-title">Booking Complete!</h2>
+                <p class="cc-subtitle">Waiting for approval from ZappyCreations</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
          RENT AVAILABILITY & COSTS POP-UP MODAL
          ========================================== -->
     <div id="rent-popup-modal" class="rent-modal-overlay tab-content-hidden" aria-hidden="true" role="dialog" aria-labelledby="rent-modal-dress-title">
@@ -1031,6 +1075,7 @@
         const productDetailsView = document.getElementById("product-details-view");
         const cartView = document.getElementById("cart-view");
         const cartDetailsView = document.getElementById("cart-details-view");
+        const cartConfirmationView = document.getElementById("cart-confirmation-view");
 
         const pdBackBtn = document.getElementById("pd-back-btn");
         const brandHomeTrigger = document.getElementById("brand-home-trigger");
@@ -1054,6 +1099,7 @@
             productDetailsView.classList.add("tab-content-hidden");
             cartView.classList.add("tab-content-hidden");
             cartDetailsView.classList.add("tab-content-hidden");
+            cartConfirmationView.classList.add("tab-content-hidden");
         }
 
         function openProductDetails(card) {
@@ -1413,16 +1459,17 @@
                 return;
             }
 
-            renderDetailsReview(selectedItems);
+            renderSummaryRows(drItemsList, selectedItems);
+            updateDetailsReviewCosts();
             hideAllMainViews();
             cartDetailsView.classList.remove("tab-content-hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        function renderDetailsReview(selectedItems) {
-            drItemsList.innerHTML = "";
+        function renderSummaryRows(container, items) {
+            container.innerHTML = "";
 
-            selectedItems.forEach((item) => {
+            items.forEach((item) => {
                 const row = document.createElement("div");
                 row.className = "dr-item-row";
                 row.innerHTML = `
@@ -1436,10 +1483,8 @@
                     <span class="dr-item-date">${item.date}</span>
                     <span class="dr-item-price">₱${item.price.toLocaleString()}</span>
                 `;
-                drItemsList.appendChild(row);
+                container.appendChild(row);
             });
-
-            updateDetailsReviewCosts();
         }
 
         function updateDetailsReviewCosts() {
@@ -1451,7 +1496,6 @@
             const maintenancePerItem = 350 * itemCount;
             const standardFee = Math.max(0, baseItemsTotal - (depositPerItem + maintenancePerItem));
 
-            // Check selected retrieval fee (Delivery = ₱30, Pick-Up = ₱0)
             const checkedRetrieval = document.querySelector('input[name="retrieval-method"]:checked');
             const deliveryFee = checkedRetrieval ? Number(checkedRetrieval.dataset.fee) : 0;
 
@@ -1473,20 +1517,16 @@
             document.getElementById("dr-footer-total").textContent = `₱${grandTotal.toLocaleString()}`;
         }
 
-        // Proceed from Cart View -> Details Review
         cartCheckoutBtn.addEventListener("click", openDetailsReview);
 
-        // Stepper back to Cart View
         if (backToCartStepBtn) {
             backToCartStepBtn.addEventListener("click", openCartView);
         }
 
-        // Update costs when toggling Delivery vs Pick-Up
         retrievalRadios.forEach((radio) => {
             radio.addEventListener("change", updateDetailsReviewCosts);
         });
 
-        // Toggle inline Message for Seller input
         if (drMessageToggle) {
             drMessageToggle.addEventListener("click", () => {
                 drMessageInputWrap.classList.toggle("tab-content-hidden");
@@ -1503,7 +1543,6 @@
             });
         }
 
-        // Address edit prompt
         if (drAddressTrigger) {
             drAddressTrigger.addEventListener("click", () => {
                 const currentAddr = document.getElementById("dr-address-text").textContent.trim();
@@ -1514,14 +1553,28 @@
             });
         }
 
-        // Confirm Booking action
+        // ==========================================
+        // CART CONFIRMATION VIEW LOGIC (STEP 3)
+        // ==========================================
+        const ccItemsList = document.getElementById("cc-items-list");
+
+        function openBookingConfirmation() {
+            const bookedItems = cartItems.filter((i) => i.selected);
+            if (bookedItems.length === 0) return;
+
+            // Populate confirmed product summary table
+            renderSummaryRows(ccItemsList, bookedItems);
+
+            // Remove booked items from active shopping cart
+            cartItems = cartItems.filter((i) => !i.selected);
+
+            hideAllMainViews();
+            cartConfirmationView.classList.remove("tab-content-hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
         if (drConfirmBookingBtn) {
-            drConfirmBookingBtn.addEventListener("click", () => {
-                const paymentMethod = document.querySelector('input[name="payment-method"]:checked')?.value || "Cash";
-                const retrievalMethod = document.querySelector('input[name="retrieval-method"]:checked')?.value === "delivery" ? "Delivery" : "Pick-Up";
-                const totalText = document.getElementById("dr-footer-total").textContent;
-                alert(`Booking confirmed!\nRetrieval: ${retrievalMethod}\nPayment: ${paymentMethod}\nTotal: ${totalText}`);
-            });
+            drConfirmBookingBtn.addEventListener("click", openBookingConfirmation);
         }
     });
     </script>

@@ -648,10 +648,11 @@ article img.image-placeholder[src=""] {
 }
 
 /* ==========================================
-   SHOPPING CART VIEW & DETAILS REVIEW (Shared + Step 1)
+   SHOPPING CART FLOW (Steps 1, 2 & 3 Shared Styles)
    ========================================== */
 #cart-view,
-#cart-details-view {
+#cart-details-view,
+#cart-confirmation-view {
     background-color: #f9f9f9;
     width: 100%;
     padding: 14px 14px 100px 14px;
@@ -986,7 +987,7 @@ article img.image-placeholder[src=""] {
     flex-shrink: 0;
 }
 
-/* Selected Product Card in Details Review */
+/* Selected Product Card in Details Review & Confirmation */
 .dr-products-card {
     padding: 0;
     overflow: hidden;
@@ -1180,6 +1181,38 @@ article img.image-placeholder[src=""] {
     border-radius: 6px;
     font-size: 0.78rem;
     outline: none;
+}
+
+/* ==========================================
+   CART CONFIRMATION VIEW (Step 3 Status Display)
+   ========================================== */
+.cc-status-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 20px 120px 20px;
+    gap: 8px;
+}
+
+.cc-status-icon {
+    width: 56px;
+    height: 48px;
+    margin-bottom: 6px;
+}
+
+.cc-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111;
+}
+
+.cc-subtitle {
+    font-size: 0.75rem;
+    color: #777;
+    max-width: 240px;
+    line-height: 1.35;
 }
 
 /* Mobile Navigation Bar */
@@ -1796,9 +1829,10 @@ footer a {
         margin-bottom: 6px;
     }
 
-    /* Desktop Cart View & Details Review Overrides */
+    /* Desktop Cart Flow Overrides (Steps 1, 2 & 3) */
     #cart-view,
-    #cart-details-view {
+    #cart-details-view,
+    #cart-confirmation-view {
         padding: 28px 80px 60px 80px;
     }
 
@@ -1923,7 +1957,7 @@ footer a {
         height: 300px;
     }
 
-    /* Desktop Details Review Specifics */
+    /* Desktop Details Review & Confirmation Specifics */
     .dr-card {
         padding: 18px 28px;
     }
@@ -2011,6 +2045,27 @@ footer a {
         border-top: none;
         padding: 10px 28px;
         justify-content: space-between;
+    }
+
+    /* Desktop Confirmation Status Centerpiece */
+    .cc-status-container {
+        padding: 120px 20px 150px 20px;
+        gap: 10px;
+    }
+
+    .cc-status-icon {
+        width: 84px;
+        height: 72px;
+        margin-bottom: 10px;
+    }
+
+    .cc-title {
+        font-size: 1.35rem;
+    }
+
+    .cc-subtitle {
+        font-size: 0.92rem;
+        max-width: none;
     }
 
     aside[aria-label="Customer Support Chat"] {
