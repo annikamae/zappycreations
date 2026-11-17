@@ -31,9 +31,9 @@
             </div>
 
             <div class="nav-actions">
-                <button aria-label="Notifications" class="icon-btn desktop-item"><img src="./images/notification-bell.png" alt="Notifications"></button>
-                <button aria-label="Change Language" class="icon-btn desktop-item"><img src="./images/language.png" alt="Language"></button>
-                <button aria-label="Help and Support" class="icon-btn desktop-item"><img src="./images/help-circle.png" alt="Help"></button>
+                <button type="button" aria-label="Notifications" id="notifications-trigger" class="icon-btn desktop-item"><img src="./images/notification-bell.png" alt="Notifications"></button>
+                <button type="button" aria-label="Change Language" id="language-trigger" class="icon-btn desktop-item"><img src="./images/language.png" alt="Language"></button>
+                <button type="button" aria-label="Help and Support" id="help-trigger" class="icon-btn desktop-item"><img src="./images/help-circle.png" alt="Help"></button>
                 <button aria-label="Messages" id="mobile-chat-trigger" class="icon-btn mobile-item"><img src="./images/message.png" alt="Messages"></button>
             </div>
 
@@ -899,17 +899,89 @@
         </button>
     </aside>
 
+    <!-- Language Preferences -->
+    <div class="utility-modal utility-modal-hidden" id="language-modal" aria-hidden="true">
+        <section class="utility-panel" role="dialog" aria-modal="true" aria-labelledby="language-title">
+            <header class="utility-header">
+                <div>
+                    <p class="utility-eyebrow">PREFERENCES</p>
+                    <h2 id="language-title">Language</h2>
+                </div>
+                <button type="button" class="utility-close" data-modal-close aria-label="Close language settings">&times;</button>
+            </header>
+            <p class="utility-description">Choose your preferred language for this prototype.</p>
+            <fieldset class="language-options">
+                <legend class="visually-hidden">Preferred language</legend>
+                <label class="language-option">
+                    <input type="radio" name="site-language" value="en">
+                    <span><strong>English</strong><small>English</small></span>
+                </label>
+                <label class="language-option">
+                    <input type="radio" name="site-language" value="fil">
+                    <span><strong>Filipino</strong><small>Filipino</small></span>
+                </label>
+            </fieldset>
+            <p class="utility-note" id="language-status" role="status">The prototype's page content is currently available in English.</p>
+        </section>
+    </div>
+
+    <!-- Notifications -->
+    <div class="utility-modal utility-modal-hidden" id="notifications-modal" aria-hidden="true">
+        <section class="utility-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
+            <header class="utility-header">
+                <div>
+                    <p class="utility-eyebrow">UPDATES</p>
+                    <h2 id="notifications-title">Notifications</h2>
+                </div>
+                <button type="button" class="utility-close" data-modal-close aria-label="Close notifications">&times;</button>
+            </header>
+            <div class="notification-empty">
+                <span class="notification-empty-icon" aria-hidden="true">&#10003;</span>
+                <h3>You're all caught up</h3>
+                <p>Rental and account updates will appear here when notifications are connected.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Help and Support -->
+    <div class="utility-modal utility-modal-hidden" id="help-modal" aria-hidden="true">
+        <section class="utility-panel help-panel" role="dialog" aria-modal="true" aria-labelledby="help-title">
+            <header class="utility-header">
+                <div>
+                    <p class="utility-eyebrow">WE'RE HERE TO HELP</p>
+                    <h2 id="help-title">Help &amp; Support</h2>
+                </div>
+                <button type="button" class="utility-close" data-modal-close aria-label="Close help and support">&times;</button>
+            </header>
+            <div class="help-content">
+                <details class="help-item">
+                    <summary>How do I rent a gown?</summary>
+                    <p>Choose a gown, select a rental date, and add it to your cart. The booking flow in this prototype is a demonstration and does not submit a real reservation.</p>
+                </details>
+                <details class="help-item">
+                    <summary>Can I check live availability or rental progress?</summary>
+                    <p>Not yet. Availability and booking details are sample data and are not connected to a live inventory or booking service.</p>
+                </details>
+                <details class="help-item">
+                    <summary>How can I contact the business?</summary>
+                    <p>Call <a href="tel:0961745501">0961745501</a>, or message the business through its <a href="https://www.facebook.com/zappycreation" target="_blank" rel="noopener noreferrer">Facebook page</a>.</p>
+                </details>
+                <button type="button" id="help-chat-trigger" class="utility-primary-btn">Ask the chat assistant</button>
+            </div>
+        </section>
+    </div>
+
     <!-- Chat Modal Overlay (Shared for Desktop & Mobile views) -->
     <div id="chat-modal" class="chat-modal-hidden" aria-hidden="true">
-        <div class="chat-container">
+        <div class="chat-container" role="dialog" aria-modal="true" aria-label="ZappyCreations support chat">
             <div class="chat-header">
                 <div class="chat-brand">
                     <img src="./images/logo.png" alt="ZappyCreations Logo" class="chat-avatar">
                     <span class="chat-title">ZappyCreations</span>
                 </div>
                 <div class="chat-header-actions">
-                    <button aria-label="Expand Chat" class="chat-icon-btn icon-placeholder-expand"></button>
-                    <button aria-label="Close Chat" id="chat-close-btn" class="chat-icon-btn icon-placeholder-close"></button>
+                    <button type="button" aria-label="Expand Chat" id="chat-expand-btn" class="chat-icon-btn icon-placeholder-expand" aria-pressed="false"></button>
+                    <button type="button" aria-label="Close Chat" id="chat-close-btn" class="chat-icon-btn icon-placeholder-close"></button>
                 </div>
             </div>
 
@@ -917,21 +989,21 @@
                 <div class="message-row bot-row">
                     <img src="./images/logo.png" alt="Bot Avatar" class="chat-avatar-small">
                     <div class="chat-bubble bot-bubble">
-                        Hello! How may I help you?
+                        Hi! I'm ZappyCreations' automated assistant. Ask me about rentals, prices, or contacting the business.
                     </div>
                 </div>
 
                 <div class="suggested-prompts">
-                    <button class="prompt-chip">What is your newest collection?</button>
-                    <button class="prompt-chip">Which costume is available now?</button>
-                    <button class="prompt-chip">What's my rental progress?</button>
+                    <button type="button" class="prompt-chip">How do I rent a gown?</button>
+                    <button type="button" class="prompt-chip">Are gowns available now?</button>
+                    <button type="button" class="prompt-chip">How can I contact the owner?</button>
                 </div>
             </div>
 
-            <div class="chat-footer">
-                <input type="text" placeholder="Ask something..." aria-label="Type your message">
-                <button aria-label="Send message" class="send-btn icon-placeholder-arrow"></button>
-            </div>
+            <form class="chat-footer" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask something..." aria-label="Type your message" autocomplete="off">
+                <button type="submit" aria-label="Send message" class="send-btn icon-placeholder-arrow"></button>
+            </form>
         </div>
     </div>
 
@@ -941,10 +1013,10 @@
             <img src="./images/home.png" alt="Home Icon">
             <span>Home</span>
         </a>
-        <a href="#" class="nav-item">
+        <button type="button" id="mobile-notifications-trigger" class="nav-item">
             <img src="./images/notification-mobile.png" alt="Notification Icon">
             <span>Notifications</span>
-        </a>
+        </button>
         <a href="#" class="nav-item">
             <img src="./images/user-mobile.png" alt="User Icon">
             <span>Me</span>
@@ -971,7 +1043,7 @@
                     <li><a href="#">Privacy Policy</a></li>
                     <li><a href="#">Terms & Conditions</a></li>
                     <li><a href="#">Copyright Notice</a></li>
-                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#" id="help-footer-trigger">Contact us</a></li>
                 </ul>
             </nav>
 
@@ -1057,16 +1129,200 @@
         function openChat() {
             chatModal.classList.remove("chat-modal-hidden");
             chatModal.setAttribute("aria-hidden", "false");
+            if (chatInput) chatInput.focus();
         }
 
         function closeChat() {
             chatModal.classList.add("chat-modal-hidden");
             chatModal.setAttribute("aria-hidden", "true");
+            chatModal.classList.remove("chat-modal-expanded");
+            if (chatExpandBtn) {
+                chatExpandBtn.setAttribute("aria-pressed", "false");
+                chatExpandBtn.setAttribute("aria-label", "Expand Chat");
+            }
         }
 
         if (desktopChatTrigger) desktopChatTrigger.addEventListener("click", openChat);
         if (mobileChatTrigger) mobileChatTrigger.addEventListener("click", openChat);
         if (chatCloseBtn) chatCloseBtn.addEventListener("click", closeChat);
+        if (chatModal) {
+            chatModal.addEventListener("click", (event) => {
+                if (event.target === chatModal) closeChat();
+            });
+        }
+
+        // Header utilities
+        const utilityModals = document.querySelectorAll(".utility-modal");
+        const utilityTriggers = [
+            ["notifications-trigger", "notifications-modal"],
+            ["mobile-notifications-trigger", "notifications-modal"],
+            ["language-trigger", "language-modal"],
+            ["help-trigger", "help-modal"],
+            ["help-footer-trigger", "help-modal"]
+        ];
+
+        function openUtilityModal(modal) {
+            if (!modal) return;
+            utilityModals.forEach((item) => {
+                item.classList.add("utility-modal-hidden");
+                item.setAttribute("aria-hidden", "true");
+            });
+            modal.classList.remove("utility-modal-hidden");
+            modal.setAttribute("aria-hidden", "false");
+            const closeButton = modal.querySelector("[data-modal-close]");
+            if (closeButton) closeButton.focus();
+        }
+
+        function closeUtilityModal(modal) {
+            modal.classList.add("utility-modal-hidden");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        utilityTriggers.forEach(([triggerId, modalId]) => {
+            const trigger = document.getElementById(triggerId);
+            const modal = document.getElementById(modalId);
+            if (!trigger || !modal) return;
+            trigger.addEventListener("click", (event) => {
+                event.preventDefault();
+                openUtilityModal(modal);
+            });
+        });
+
+        utilityModals.forEach((modal) => {
+            modal.querySelectorAll("[data-modal-close]").forEach((button) => {
+                button.addEventListener("click", () => closeUtilityModal(modal));
+            });
+            modal.addEventListener("click", (event) => {
+                if (event.target === modal) closeUtilityModal(modal);
+            });
+        });
+
+        const languageStatus = document.getElementById("language-status");
+        const languageInputs = document.querySelectorAll('input[name="site-language"]');
+        const savedLanguageKey = "zappy-language-preference";
+        let savedLanguage = "en";
+        try {
+            savedLanguage = localStorage.getItem(savedLanguageKey) || "en";
+        } catch (error) {
+            languageStatus.textContent = "Language preference could not be loaded in this browser.";
+        }
+        if (savedLanguage === "fil") {
+            languageStatus.textContent = "Filipino is selected as your preference. The prototype's page content is currently available in English.";
+        }
+        languageInputs.forEach((input) => {
+            input.checked = input.value === savedLanguage;
+            input.closest(".language-option").classList.toggle("is-selected", input.checked);
+            input.addEventListener("change", () => {
+                if (!input.checked) return;
+                languageInputs.forEach((option) => {
+                    option.closest(".language-option").classList.toggle("is-selected", option.checked);
+                });
+                try {
+                    localStorage.setItem(savedLanguageKey, input.value);
+                    languageStatus.textContent = "Your language preference is saved. The prototype's page content is currently available in English.";
+                } catch (error) {
+                    languageStatus.textContent = "Your language preference could not be saved in this browser. The prototype's page content is currently available in English.";
+                }
+            });
+        });
+
+        const helpChatTrigger = document.getElementById("help-chat-trigger");
+        if (helpChatTrigger) {
+            helpChatTrigger.addEventListener("click", () => {
+                closeUtilityModal(document.getElementById("help-modal"));
+                openChat();
+            });
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape") return;
+            utilityModals.forEach((modal) => {
+                if (!modal.classList.contains("utility-modal-hidden")) closeUtilityModal(modal);
+            });
+            if (chatModal && !chatModal.classList.contains("chat-modal-hidden")) closeChat();
+        });
+
+        // Hard-coded support replies; owner-specific requests are directed to public contact details.
+        const chatBody = document.querySelector(".chat-body");
+        const chatForm = document.getElementById("chat-form");
+        const chatInput = document.getElementById("chat-input");
+        const chatExpandBtn = document.getElementById("chat-expand-btn");
+        const suggestedPrompts = document.querySelector(".suggested-prompts");
+
+        function getChatReply(message) {
+            const question = message.toLowerCase();
+            if (question.includes("owner") || question.includes("admin") || question.includes("talk to") || question.includes("business")) {
+                return "For owner-specific questions, please contact the business directly at 0961745501 or through the Zappycreation Facebook page. This prototype does not send messages or notify an admin.";
+            }
+            if (question.includes("rent") || question.includes("book") || question.includes("reservation")) {
+                return "To try the rental flow, choose a gown, select a date, and add it to your cart. This is a front-end prototype, so it will not create a real reservation.";
+            }
+            if (question.includes("available") || question.includes("availability") || question.includes("stock")) {
+                return "I can't check live availability. The gowns and dates shown on this site use sample data; please contact the business to confirm.";
+            }
+            if (question.includes("progress") || question.includes("status") || question.includes("track")) {
+                return "This prototype is not connected to booking records, so I can't look up rental progress. Please contact the business at 0961745501 for booking questions.";
+            }
+            if (question.includes("price") || question.includes("cost") || question.includes("deposit") || question.includes("fee")) {
+                return "Each gown's sample rental price and cost breakdown are shown in its details and in the rental flow. Please confirm final charges with the business.";
+            }
+            if (question.includes("delivery") || question.includes("pickup") || question.includes("pick up")) {
+                return "The checkout prototype shows sample pickup and delivery options. Please contact the business to confirm the available arrangement for your rental.";
+            }
+            if (question.includes("collection") || question.includes("newest") || question.includes("gown") || question.includes("dress")) {
+                return "Browse the Featured and Collections sections to see gowns in the prototype. Product details and inventory are sample content.";
+            }
+            return "I'm not able to answer that from the information available here. For specific questions, please call 0961745501 or message the Zappycreation Facebook page. No admin notification is sent from this prototype.";
+        }
+
+        function appendChatMessage(message, sender) {
+            const row = document.createElement("div");
+            row.className = `message-row ${sender}-row`;
+            if (sender === "bot") {
+                const avatar = document.createElement("img");
+                avatar.src = "./images/logo.png";
+                avatar.alt = "ZappyCreations";
+                avatar.className = "chat-avatar-small";
+                row.appendChild(avatar);
+            }
+            const bubble = document.createElement("div");
+            bubble.className = `chat-bubble ${sender}-bubble`;
+            bubble.textContent = message;
+            row.appendChild(bubble);
+            chatBody.appendChild(row);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function sendChatMessage(message) {
+            const trimmedMessage = message.trim();
+            if (!trimmedMessage) return;
+            appendChatMessage(trimmedMessage, "user");
+            if (suggestedPrompts) suggestedPrompts.hidden = true;
+            appendChatMessage(getChatReply(trimmedMessage), "bot");
+        }
+
+        if (chatForm) {
+            chatForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                sendChatMessage(chatInput.value);
+                chatInput.value = "";
+                chatInput.focus();
+            });
+        }
+
+        if (suggestedPrompts) {
+            suggestedPrompts.querySelectorAll(".prompt-chip").forEach((prompt) => {
+                prompt.addEventListener("click", () => sendChatMessage(prompt.textContent));
+            });
+        }
+
+        if (chatExpandBtn) {
+            chatExpandBtn.addEventListener("click", () => {
+                const expanded = chatModal.classList.toggle("chat-modal-expanded");
+                chatExpandBtn.setAttribute("aria-pressed", String(expanded));
+                chatExpandBtn.setAttribute("aria-label", expanded ? "Restore Chat Size" : "Expand Chat");
+            });
+        }
 
         // ==========================================
         // VIEW MANAGEMENT & PRODUCT DETAILS LOGIC
