@@ -1012,8 +1012,11 @@
 
                 <div class="suggested-prompts">
                     <button type="button" class="prompt-chip">How do I rent a gown?</button>
-                    <button type="button" class="prompt-chip">Are gowns available now?</button>
-                    <button type="button" class="prompt-chip">How can I contact the owner?</button>
+                    <button type="button" class="prompt-chip">Where is your store located?</button>
+                    <button type="button" class="prompt-chip">What are your payment methods?</button>
+                    <button type="button" class="prompt-chip">Do you offer gown fittings?</button>
+                    <button type="button" class="prompt-chip">How much is the deposit?</button>
+                    <button type="button" class="prompt-chip">What if a gown gets damaged?</button>
                 </div>
             </div>
 
@@ -1706,8 +1709,29 @@
             if (question.includes("delivery") || question.includes("pickup") || question.includes("pick up")) {
                 return "The checkout prototype shows sample pickup and delivery options. Please contact the business to confirm the available arrangement for your rental.";
             }
-            if (question.includes("collection") || question.includes("newest") || question.includes("gown") || question.includes("dress")) {
-                return "Browse the Featured and Collections sections to see gowns in the prototype. Product details and inventory are sample content.";
+            if (question.includes("location") || question.includes("store") || question.includes("where") || question.includes("address") || question.includes("davao")) {
+                return "ZappyCreations is based in Davao City. Please contact us at 0961745501 or message the Zappycreation Facebook page for the exact location and visiting hours.";
+            }
+            if (question.includes("payment") || question.includes("cash") || question.includes("gcash") || question.includes("maya") || question.includes("card") || question.includes("bank")) {
+                return "Accepted payment methods vary by arrangement. Common options include cash, GCash, and bank transfer. Please confirm the available payment methods with the business at 0961745501.";
+            }
+            if (question.includes("fitting") || question.includes("alter") || question.includes("alteration") || question.includes("measurement") || question.includes("fit")) {
+                return "Gown fittings and alteration arrangements can be discussed directly with ZappyCreations. Please contact the business at 0961745501 to schedule a fitting.";
+            }
+            if (question.includes("deposit") || question.includes("down payment") || question.includes("reserve")) {
+                return "A refundable security deposit is typically required for rentals. The amount depends on the gown and rental terms — please confirm with the business at 0961745501.";
+            }
+            if (question.includes("damage") || question.includes("stain") || question.includes("torn") || question.includes("broken") || question.includes("liability")) {
+                return "If a rented gown is damaged or stained, please contact ZappyCreations immediately at 0961745501. Repair or replacement charges may apply depending on the extent of damage.";
+            }
+            if (question.includes("include") || question.includes("included") || question.includes("package") || question.includes("what is included")) {
+                return "Each gown's sample rental price is shown in its details. Delivery, security deposit, and maintenance fees are itemized in the rental flow. Please confirm final inclusions with the business.";
+            }
+            if (question.includes("how long") || question.includes("duration") || question.includes("days") || question.includes("period") || question.includes("rental period")) {
+                return "Rental duration depends on your arrangement with ZappyCreations. Please discuss your needed rental period with the business at 0961745501.";
+            }
+            if (question.includes("cancel") || question.includes("refund") || question.includes("reschedule")) {
+                return "Cancellation, refund, and rescheduling policies are handled by ZappyCreations directly. Please call 0961745501 or message the Zappycreation Facebook page to discuss.";
             }
             return "I'm not able to answer that from the information available here. For specific questions, please call 0961745501 or message the Zappycreation Facebook page. No admin notification is sent from this prototype.";
         }
