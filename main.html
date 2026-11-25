@@ -14,20 +14,20 @@
     <!-- Header Navigation -->
     <header id="header-nav">
         <aside aria-label="Announcement" id="tagline">
-            <p>NEW COLLECTION JUST ARRIVED!</p>
+            <p data-t="announcement">NEW COLLECTION JUST ARRIVED!</p>
         </aside>
-        
+
         <div class="nav-container">
             <div class="brand-container" id="brand-home-trigger" style="cursor: pointer;">
                 <img id="logo" src="./images/logo.png" alt="ZappyCreations Logo">
-                <h4>ZappyCreations</h4>
+                <h4 data-t="brand_name">ZappyCreations</h4>
             </div>
 
             <div role="search" aria-label="Product Search" id="search-bar">
                 <button type="submit" aria-label="Submit Search">
                     <img src="./images/search-logo.png" alt="Search Icon">
                 </button>
-                <input type="text" aria-label="Search for red evening gowns" placeholder="Red evening gowns...">
+                <input type="text" aria-label="Search for red evening gowns" placeholder="Red evening gowns..." data-t-placeholder="search_placeholder">
             </div>
 
             <div class="nav-actions">
@@ -51,9 +51,9 @@
         <!-- Hero Section -->
         <section aria-labelledby="hero-title" id="hero">
             <div class="hero-content">
-                <h1 id="hero-title">DISCOVER OUR NEW COLLECTION</h1>
-                <p>Explore the newest additions designed to make you the star of the spotlight for your event!</p>
-                <button id="view-more" aria-label="View more products in our collection">View more</button>
+                <h1 id="hero-title" data-t="hero_title">DISCOVER OUR NEW COLLECTION</h1>
+                <p data-t="hero_desc">Explore the newest additions designed to make you the star of the spotlight for your event!</p>
+                <button id="view-more" aria-label="View more products in our collection" data-t="hero_btn">View more</button>
             </div>
         </section>
 
@@ -61,16 +61,16 @@
         <section aria-label="Catalog Filters and Categories" id="categories">
             <button aria-label="Open filter options" id="filter">
                 <img src="./images/filter.png" alt="Filter Icon">
-                <span>FILTER</span>
+                <span data-t="filter">FILTER</span>
             </button>
 
             <div class="category-tabs">
                 <div id="featured" class="tab-item active-tab">
-                    <p>FEATURED</p>
+                    <p data-t="featured">FEATURED</p>
                     <div class="active-indicator"></div>
                 </div>
                 <div id="collections" class="tab-item">
-                    <button aria-label="Switch to Collections category">COLLECTIONS</button>
+                    <button aria-label="Switch to Collections category" data-t="collections">COLLECTIONS</button>
                     <div class="active-indicator"></div>
                 </div>
             </div>
@@ -90,6 +90,7 @@
                         data-material="Satin, silk, fine mesh, heavy beads"
                         data-size="One size fits all"
                         data-extra="Features an intricate hand-beaded crystal bodice, off-shoulder draped sleeves, and a sweeping silver satin train."
+                        data-sub-key="ice"
                         aria-label="Ice Empress Silver Couture Evening Gown">
                         <img src="./images/iceempress.png" alt="Ice Empress Silver Couture Evening Gown">            
                         <div class="product-info">
@@ -112,6 +113,7 @@
                         data-material="Velvet, tulle, sequin appliqués"
                         data-size="Small to Large (Adjustable corset)"
                         data-extra="Deep midnight blue evening gown accented with starlight silver embroidery and a structured sweetheart neckline."
+                        data-sub-key="midnight"
                         aria-label="Midnight Royalty Couture Evening Gown">            
                         <img src="./images/midnightroyalty.png" alt="Midnight Royalty Couture Evening Gown">
                         <div class="product-info">
@@ -134,6 +136,7 @@
                         data-material="Stretch satin, organza, glass beads"
                         data-size="Small to Medium"
                         data-extra="Form-fitting mermaid silhouette with cascading teal organza ruffles and hand-sewn silver beadwork."
+                        data-sub-key="teal"
                         aria-label="Teal Mermaid Couture Evening Gown">
                         <img src="./images/tealmermaid.png" alt="Teal Mermaid Couture Evening Gown">
                         <div class="product-info">
@@ -156,6 +159,7 @@
                         data-material="Silk mikado, fine tulle, ruby crystals"
                         data-size="One size fits all"
                         data-extra="Statement crimson couture gown encrusted with ruby-toned crystals and a dramatic layered ballroom skirt."
+                        data-sub-key="crimson"
                         aria-label="Crimson Royalty Red Crystals Couture Evening Gown">
                         <img src="./images/crimsonroyalty.png" alt="Crimson Royalty Red Crystals Couture Evening Gown">
                         <div class="product-info">
@@ -370,11 +374,11 @@
                 <div class="pd-cta-block">
                     <button type="button" id="pd-rent-btn" class="pd-rent-btn">
                         <img src="./images/shopping-cart.png" alt="" class="pd-btn-icon">
-                        <span>Rent</span>
+                        <span data-t="rent">Rent</span>
                     </button>
                     <button type="button" id="pd-wishlist-btn" class="pd-wishlist-btn">
                         <span class="heart-icon" aria-hidden="true">&#9825;</span>
-                        <span>Add to wishlist</span>
+                        <span data-t="add_to_wishlist">Add to wishlist</span>
                     </button>
                 </div>
             </div>
@@ -382,17 +386,17 @@
             <!-- Product Description Section -->
             <div class="pd-description-section">
                 <div class="pd-description-banner">
-                    <h2>Product Description</h2>
+                    <h2 data-t="prod_desc">Product Description</h2>
                 </div>
                 <div class="pd-description-content">
-                    <p>Color: <span id="pd-color">Silver</span></p>
-                    <p>Material: <span id="pd-material">Satin, silk, fine mesh, heavy beads</span></p>
-                    <p>Size: <span id="pd-size">One size fits all</span></p>
+                    <p><span data-t="color">Color:</span> <span id="pd-color">Silver</span></p>
+                    <p><span data-t="material">Material:</span> <span id="pd-material">Satin, silk, fine mesh, heavy beads</span></p>
+                    <p><span data-t="size">Size:</span> <span id="pd-size">One size fits all</span></p>
                     <p id="pd-extra-details" class="pd-extra-hidden">
                         Features an intricate hand-beaded crystal bodice, off-shoulder draped sleeves, and a sweeping silver satin train.
                     </p>
                 </div>
-                <button type="button" id="pd-read-more-btn" class="pd-read-more-btn" aria-expanded="false">
+                <button type="button" id="pd-read-more-btn" class="pd-read-more-btn" aria-expanded="false" data-t="read_more">
                     Read more <span class="chevron">&or;</span>
                 </button>
             </div>
@@ -401,7 +405,7 @@
 
             <!-- Browse More Section -->
             <div class="pd-browse-more">
-                <h3>BROWSE MORE</h3>
+                <h3 data-t="browse_more">BROWSE MORE</h3>
                 <div class="products-grid" id="pd-browse-grid">
                     <article class="product-card"
                         data-title="Teal Mermaid"
@@ -499,21 +503,21 @@
             
             <!-- Stepper Progress Bar -->
             <div class="cart-stepper">
-                <span class="step active">Cart View</span>
+                <span class="step active" data-t="cart_view">Cart View</span>
                 <span class="step-arrow">&rsaquo;</span>
-                <span class="step">Details Review</span>
+                <span class="step" data-t="details_review">Details Review</span>
                 <span class="step-arrow">&rsaquo;</span>
-                <span class="step">Payment &amp; Confirmation</span>
+                <span class="step" data-t="pay_confirm">Payment & Confirmation</span>
             </div>
 
             <!-- Cart Main Table Card -->
             <div class="cart-table-card">
                 <!-- Desktop Column Headers -->
                 <div class="cart-table-header desktop-only-grid">
-                    <span>Product</span>
-                    <span>Date of Retrieval</span>
-                    <span>Total Price</span>
-                    <span>Actions</span>
+                    <span data-t="product">Product</span>
+                    <span data-t="date_retrieval">Date of Retrieval</span>
+                    <span data-t="total_price">Total Price</span>
+                    <span data-t="actions">Actions</span>
                 </div>
 
                 <!-- Dynamic Cart Items Container -->
@@ -527,20 +531,20 @@
                         <label class="custom-checkbox-label">
                             <input type="checkbox" id="cart-select-all" checked>
                             <span class="checkmark"></span>
-                            <span>Select All (<span id="cart-total-count">1</span>)</span>
+                            <span data-t="select_all">Select All</span> (<span id="cart-total-count">1</span>)
                         </label>
-                        <button type="button" id="cart-delete-selected" class="cart-text-btn">Delete</button>
-                        <button type="button" id="cart-move-likes" class="cart-text-btn gold-text">Move to my likes</button>
+                        <button type="button" id="cart-delete-selected" class="cart-text-btn" data-t="delete">Delete</button>
+                        <button type="button" id="cart-move-likes" class="cart-text-btn gold-text" data-t="move_likes">Move to my likes</button>
                     </div>
 
                     <div class="cart-bulk-right">
                         <span class="cart-total-label">
-                            Total (<span id="cart-selected-count">1</span> item): 
+                            <span data-t="total">Total</span> (<span id="cart-selected-count">1</span> item):
                             <strong id="cart-grand-total" class="gold-price">₱4,350</strong>
                         </span>
                         <button type="button" id="cart-checkout-btn" class="cart-rent-btn">
                             <img src="./images/shopping-cart.png" alt="" class="pd-btn-icon">
-                            <span>Rent <span class="mobile-count">(<span id="cart-mobile-btn-count">1</span>)</span></span>
+                            <span data-t="rent">Rent</span> <span class="mobile-count">(<span id="cart-mobile-btn-count">1</span>)</span>
                         </button>
                     </div>
                 </div>
@@ -654,7 +658,7 @@
             <!-- Retrieval Method Card -->
             <div class="dr-card dr-section-card">
                 <div class="dr-section-header">
-                    <h4>Retrieval Method</h4>
+                    <h4 data-t="retrieval_method">Retrieval Method</h4>
                     <span class="dr-sub-col-label">Additional Costs</span>
                 </div>
                 <div class="dr-option-list">
@@ -676,7 +680,7 @@
             <!-- Payment Method Card -->
             <div class="dr-card dr-section-card">
                 <div class="dr-section-header">
-                    <h4>Payment Method</h4>
+                    <h4 data-t="payment_method">Payment Method</h4>
                 </div>
                 <div class="dr-option-list">
                     <label class="dr-option-row payment-row">
@@ -712,26 +716,26 @@
 
             <!-- Costs Breakdown Card -->
             <div class="dr-card dr-costs-card">
-                <h4 class="costs-heading">COSTS</h4>
+                <h4 class="costs-heading" data-t="costs">COSTS</h4>
                 <div class="dr-costs-list">
                     <div class="dr-cost-row">
-                        <span>Standard Rental Fee</span>
+                        <span data-t="standard_fee">Standard Rental Fee</span>
                         <span id="dr-cost-standard">₱2,500</span>
                     </div>
                     <div class="dr-cost-row">
-                        <span>Refundable Security Deposit</span>
+                        <span data-t="security_deposit">Refundable Security Deposit</span>
                         <span id="dr-cost-deposit">₱1,500</span>
                     </div>
                     <div class="dr-cost-row">
-                        <span>Maintenance Fee</span>
+                        <span data-t="maintenance_fee">Maintenance Fee</span>
                         <span id="dr-cost-maintenance">₱350</span>
                     </div>
                     <div class="dr-cost-row tab-content-hidden" id="dr-delivery-fee-row">
-                        <span>Delivery Fee</span>
+                        <span data-t="delivery_fee">Delivery Fee</span>
                         <span id="dr-cost-delivery">₱30</span>
                     </div>
                     <div class="dr-cost-row dr-cost-total">
-                        <span>Total Cost</span>
+                        <span data-t="total_cost">Total Cost</span>
                         <span id="dr-cost-total">₱4,350</span>
                     </div>
                 </div>
@@ -740,9 +744,9 @@
             <!-- Message for Seller Bar -->
             <div class="dr-card dr-message-card">
                 <div class="dr-message-header" id="dr-message-toggle">
-                    <span class="dr-msg-title">Message for Seller</span>
+                    <span class="dr-msg-title" data-t="msg_seller">Message for Seller</span>
                     <div class="dr-msg-right">
-                        <span id="dr-msg-preview" class="dr-msg-placeholder">Please leave a message</span>
+                        <span id="dr-msg-preview" class="dr-msg-placeholder" data-t="msg_placeholder">Please leave a message</span>
                         <span class="dr-chevron">&rsaquo;</span>
                     </div>
                 </div>
@@ -750,16 +754,17 @@
                     <input type="text" id="dr-seller-message-input" placeholder="Type any special fitting notes or delivery instructions...">
                 </div>
             </div>
+            </div>
 
             <!-- Bottom Confirm Booking Bar (Desktop Inline + Mobile Sticky) -->
             <div class="dr-confirm-bar">
                 <span class="cart-total-label">
-                    Total (<span id="dr-footer-count">1</span> item): 
+                    <span data-t="total">Total</span> (<span id="dr-footer-count">1</span> item):
                     <strong id="dr-footer-total" class="gold-price">₱4,350</strong>
                 </span>
                 <button type="button" id="dr-confirm-booking-btn" class="cart-rent-btn">
                     <img src="./images/shopping-cart.png" alt="" class="pd-btn-icon">
-                    <span>Confirm Booking</span>
+                    <span data-t="confirm_booking">Confirm Booking</span>
                 </button>
             </div>
 
@@ -904,14 +909,14 @@
         <section class="utility-panel" role="dialog" aria-modal="true" aria-labelledby="language-title">
             <header class="utility-header">
                 <div>
-                    <p class="utility-eyebrow">PREFERENCES</p>
-                    <h2 id="language-title">Language</h2>
+                    <p class="utility-eyebrow" data-t="preferences">PREFERENCES</p>
+                    <h2 id="language-title" data-t="language">Language</h2>
                 </div>
                 <button type="button" class="utility-close" data-modal-close aria-label="Close language settings">&times;</button>
             </header>
-            <p class="utility-description">Choose your preferred language for this prototype.</p>
+            <p class="utility-description" data-t="language_desc">Choose your preferred language for this prototype.</p>
             <fieldset class="language-options">
-                <legend class="visually-hidden">Preferred language</legend>
+                <legend class="visually-hidden" data-t="legend_language">Preferred language</legend>
                 <label class="language-option">
                     <input type="radio" name="site-language" value="en">
                     <span><strong>English</strong><small>English</small></span>
@@ -920,8 +925,20 @@
                     <input type="radio" name="site-language" value="fil">
                     <span><strong>Filipino</strong><small>Filipino</small></span>
                 </label>
+                <label class="language-option">
+                    <input type="radio" name="site-language" value="ceb">
+                    <span><strong>Cebuano</strong><small>Bisaya</small></span>
+                </label>
+                <label class="language-option">
+                    <input type="radio" name="site-language" value="ilo">
+                    <span><strong>Ilocano</strong><small>Ilokano</small></span>
+                </label>
+                <label class="language-option">
+                    <input type="radio" name="site-language" value="hil">
+                    <span><strong>Hiligaynon</strong><small>Ilonggo</small></span>
+                </label>
             </fieldset>
-            <p class="utility-note" id="language-status" role="status">The prototype's page content is currently available in English.</p>
+            <p class="utility-note" id="language-status" role="status">Page content will update immediately.</p>
         </section>
     </div>
 
@@ -1027,28 +1044,28 @@
     <footer>
         <div class="footer-container">
             <nav aria-label="Footer About Navigation" class="about-zappy">
-                <h6>ABOUT ZAPPYCREATIONS</h6>
+                <h6 data-t="about_zappy">ABOUT ZAPPYCREATIONS</h6>
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Products</a></li>
-                    <li><a href="#">Collections</a></li>
-                    <li><a href="#">Profile</a></li>
-                    <li><a href="#">About us</a></li>
+                    <li><a href="#" data-t="home">Home</a></li>
+                    <li><a href="#" data-t="products">Products</a></li>
+                    <li><a href="#" data-t="collections">Collections</a></li>
+                    <li><a href="#" data-t="profile">Profile</a></li>
+                    <li><a href="#" data-t="about_us">About us</a></li>
                 </ul>
             </nav>
 
             <nav aria-label="Footer Support Navigation" class="help-support">
-                <h6>HELP & SUPPORT</h6>
+                <h6 data-t="help_support_title">HELP & SUPPORT</h6>
                 <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                    <li><a href="#">Copyright Notice</a></li>
-                    <li><a href="#" id="help-footer-trigger">Contact us</a></li>
+                    <li><a href="#" data-t="privacy_policy">Privacy Policy</a></li>
+                    <li><a href="#" data-t="terms_conditions">Terms & Conditions</a></li>
+                    <li><a href="#" data-t="copyright_notice">Copyright Notice</a></li>
+                    <li><a href="#" id="help-footer-trigger" data-t="contact_us">Contact us</a></li>
                 </ul>
             </nav>
 
             <div class="payment-methods">
-                <h6>PAYMENT METHODS</h6>
+                <h6 data-t="payment_methods">PAYMENT METHODS</h6>
                 <ul aria-label="Accepted payment methods">
                     <li><img src="./images/bpi.png" alt="BPI Logo"></li>
                     <li><img src="./images/visa.png" alt="Visa Logo"></li>
@@ -1060,7 +1077,7 @@
             </div>
 
             <nav aria-label="Contact Information" class="socials">
-                <h6>CONTACTS</h6>
+                <h6 data-t="contacts">CONTACTS</h6>
                 <ul>
                     <li>
                         <a href="https://www.instagram.com/alfie_sheme/" aria-label="Instagram Profile"><img src="./images/instagram.svg" alt="Instagram Logo"></a>
@@ -1093,6 +1110,418 @@
     </footer>
 
     <script>
+    const translations = {
+        en: {
+            announcement: "NEW COLLECTION JUST ARRIVED!",
+            brand_name: "ZappyCreations",
+            search_placeholder: "Red evening gowns...",
+            hero_title: "DISCOVER OUR NEW COLLECTION",
+            hero_desc: "Explore the newest additions designed to make you the star of the spotlight for your event!",
+            hero_btn: "View more",
+            filter: "FILTER",
+            featured: "FEATURED",
+            collections: "COLLECTIONS",
+            preferences: "PREFERENCES",
+            language: "Language",
+            language_desc: "Choose your preferred language for this prototype.",
+            legend_language: "Preferred language",
+            lang_status: "Page content updated to English.",
+            back_to_catalog: "Back to Catalog",
+            rent: "Rent",
+            add_to_wishlist: "Add to wishlist",
+            prod_desc: "Product Description",
+            color: "Color:",
+            material: "Material:",
+            size: "Size:",
+            read_more: "Read more",
+            read_less: "Read less",
+            browse_more: "BROWSE MORE",
+            cart_view: "Cart View",
+            details_review: "Details Review",
+            pay_confirm: "Payment & Confirmation",
+            product: "Product",
+            date_retrieval: "Date of Retrieval",
+            total_price: "Total Price",
+            actions: "Actions",
+            select_all: "Select All",
+            delete: "Delete",
+            move_likes: "Move to my likes",
+            total: "Total",
+            confirm_booking: "Confirm Booking",
+            retrieval_method: "Retrieval Method",
+            payment_method: "Payment Method",
+            costs: "COSTS",
+            standard_fee: "Standard Rental Fee",
+            security_deposit: "Refundable Security Deposit",
+            maintenance_fee: "Maintenance Fee",
+            delivery_fee: "Delivery Fee",
+            total_cost: "Total Cost",
+            msg_seller: "Message for Seller",
+            msg_placeholder: "Please leave a message",
+            booking_complete: "Booking Complete!",
+            waiting_approval: "Waiting for approval from ZappyCreations",
+            about_zappy: "ABOUT ZAPPYCREATIONS",
+            help_support_title: "HELP & SUPPORT",
+            payment_methods: "PAYMENT METHODS",
+            contacts: "CONTACTS",
+            copyright: "2026 ZappyCreations. All Rights Reserved.",
+            home: "Home",
+            products: "Products",
+            profile: "Profile",
+            about_us: "About us",
+            privacy_policy: "Privacy Policy",
+            terms_conditions: "Terms & Conditions",
+            copyright_notice: "Copyright Notice",
+            contact_us: "Contact us",
+            find_similar: "Find similar",
+            months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+            subs: {
+                ice: "Silver Couture Evening Gown",
+                midnight: "Midnight Blue Couture Evening Gown",
+                teal: "Teal and Silver Couture Evening Gown",
+                crimson: "Red Crystals Couture Evening Gown",
+                placeholder: "Dress Description Placeholder"
+            }
+        },
+        fil: {
+            announcement: "BAGONG KOLEKSYON KAKARATING LANG!",
+            brand_name: "ZappyCreations",
+            search_placeholder: "Mga pulang bestidang panggabi...",
+            hero_title: "TUKLASIN ANG ATING BAGONG KOLEKSYON",
+            hero_desc: "Galugarin ang mga pinakabagong disenyo na gagawin kang bida sa iyong kaganapan!",
+            hero_btn: "Tingnan pa",
+            filter: "PILTRA",
+            featured: "ITINAMPO",
+            collections: "MGA KOLEKSYON",
+            preferences: "MGA KAGUSTUHAN",
+            language: "Wika",
+            language_desc: "Piliin ang iyong gustong wika para sa prototype na ito.",
+            legend_language: "Piniling wika",
+            lang_status: "Nai-update na ang nilalaman sa Filipino.",
+            back_to_catalog: "Bumalik sa Katalogo",
+            rent: "Upa",
+            add_to_wishlist: "Idagdag sa wishlist",
+            prod_desc: "Paglalarawan ng Produkto",
+            color: "Kulay:",
+            material: "Materyales:",
+            size: "Sukat:",
+            read_more: "Magbasa pa",
+            read_less: "Magbasa nang mas kaunti",
+            browse_more: "MAG-BROWSE PA",
+            cart_view: "Tingnan ang Cart",
+            details_review: "Suriin ang Detalye",
+            pay_confirm: "Pagbabayad at Kumpirmasyon",
+            product: "Produkto",
+            date_retrieval: "Petsa ng Pagkuha",
+            total_price: "Kabuuang Presyo",
+            actions: "Mga Aksyon",
+            select_all: "Piliin Lahat",
+            delete: "Burahin",
+            move_likes: "Ilipat sa aking mga gusto",
+            total: "Kabuuan",
+            confirm_booking: "Kumpirmahin ang Booking",
+            retrieval_method: "Paraan ng Pagkuha",
+            payment_method: "Paraan ng Pagbabayad",
+            costs: "MGA GASTOS",
+            standard_fee: "Karaniwang Bayad sa Upa",
+            security_deposit: "Refundable na Depositong Seguridad",
+            maintenance_fee: "Bayad sa Pagpapanatili",
+            delivery_fee: "Bayad sa Delivery",
+            total_cost: "Kabuuang Gastos",
+            msg_seller: "Mensahe para sa Nagbebenta",
+            msg_placeholder: "Mangyaring mag-iwan ng mensahe",
+            booking_complete: "Kumpleto na ang Booking!",
+            waiting_approval: "Naghihintay ng pag-apruba mula sa ZappyCreations",
+            about_zappy: "TUNGKOL SA ZAPPYCREATIONS",
+            help_support_title: "TULONG AT SUPORTA",
+            payment_methods: "MGA PARAAN NG PAGBABAYAD",
+            contacts: "MGA KONTAK",
+            copyright: "2026 ZappyCreations. Lahat ng Karapatan ay Rezervado.",
+            home: "Bahay",
+            products: "Mga Produkto",
+            profile: "Profil",
+            about_us: "Tungkol sa amin",
+            privacy_policy: "Patakaran sa Pagkapribado",
+            terms_conditions: "Mga Tuntunin at Kundisyon",
+            copyright_notice: "Abiso sa Karapatang-ari",
+            contact_us: "Makipag-ugnayan sa amin",
+            find_similar: "Maghanap ng katulad",
+            months: ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setyembre", "Oktubre", "Nobyembre", "Disyembre"],
+            subs: {
+                ice: "Pilak na Couture na Bestidang Panggabi",
+                midnight: "Hatinggabing Asul na Couture na Bestidang Panggabi",
+                teal: "Teal at Pilak na Couture na Bestidang Panggabi",
+                crimson: "Mga Pulang Kristal na Couture na Bestidang Panggabi",
+                placeholder: "Paglalarawan ng Damit"
+            }
+        },
+        ceb: {
+            announcement: "BAG-ONG KOLEKSYON KARON PA NAABOT!",
+            brand_name: "ZappyCreations",
+            search_placeholder: "Pula nga mga gown panggabii...",
+            hero_title: "DISKUBRIHA ANG AMONG BAG-ONG KOLEKSYON",
+            hero_desc: "Susihon ang pinakabag-o nga mga disenyo nga gihimo aron mahimo kang bida sa imong event!",
+            hero_btn: "Tan-awa pa",
+            filter: "FILTER",
+            featured: "FEATURED",
+            collections: "MGA KOLEKSYON",
+            preferences: "MGA PREPERENSYA",
+            language: "Pinulongan",
+            language_desc: "Pilia ang imong gusto nga pinulongan para niini nga prototype.",
+            legend_language: "Gusto nga pinulongan",
+            lang_status: "Na-update na ang sulod sa Cebuano.",
+            back_to_catalog: "Balik sa Katalogo",
+            rent: "Abangan",
+            add_to_wishlist: "Idugang sa wishlist",
+            prod_desc: "Deskripsyon sa Produkto",
+            color: "Kolor:",
+            material: "Materyales:",
+            size: "Sukat:",
+            read_more: "Basaha pa",
+            read_less: "Basaha og gamay",
+            browse_more: "TAN-AW PA OG LAIN",
+            cart_view: "Tan-awa ang Cart",
+            details_review: "Susiha ang Detalye",
+            pay_confirm: "Pagbayad ug Kumpirmasyon",
+            product: "Produkto",
+            date_retrieval: "Petsa sa Pagkuha",
+            total_price: "Tibuok Presyo",
+            actions: "Mga Aksyon",
+            select_all: "Pilia Tanan",
+            delete: "Papasa",
+            move_likes: "Ibalhin sa akong mga gusto",
+            total: "Tibuok",
+            confirm_booking: "Kumpirmaha ang Booking",
+            retrieval_method: "Paagi sa Pagkuha",
+            payment_method: "Paagi sa Pagbayad",
+            costs: "MGA GASTOS",
+            standard_fee: "Kasagaran nga Bayad sa Abang",
+            security_deposit: "Refundable nga Deposit sa Seguridad",
+            maintenance_fee: "Bayad sa Maintenance",
+            delivery_fee: "Bayad sa Delivery",
+            total_cost: "Tibuok Gastos",
+            msg_seller: "Mensahe para sa Nagbaligya",
+            msg_placeholder: "Palihug pagbilin og mensahe",
+            booking_complete: "Nahuman na ang Booking!",
+            waiting_approval: "Nagpaabot sa pag-apruba gikan sa ZappyCreations",
+            about_zappy: "MAHITUNGOD SA ZAPPYCREATIONS",
+            help_support_title: "TABANG UG SUPORTA",
+            payment_methods: "MGA PAAGI SA PAGBAYAD",
+            contacts: "MGA KONTAK",
+            copyright: "2026 ZappyCreations. Tanang Katungod Gigahin.",
+            home: "Balay",
+            products: "Mga Produkto",
+            profile: "Profil",
+            about_us: "Mahitungod namo",
+            privacy_policy: "Polisa sa Pribasiya",
+            terms_conditions: "Mga Kondisyon ug Termino",
+            copyright_notice: "Pahibalo sa Katungod sa Pagpatik",
+            contact_us: "Kontaka kami",
+            find_similar: "Pangita og kaparehas",
+            months: ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Septiyembre", "Oktubre", "Nobiyembre", "Disyembre"],
+            subs: {
+                ice: "Silver nga Couture nga Gown para sa Gabii",
+                midnight: "Midnight Blue nga Couture nga Gown para sa Gabii",
+                teal: "Teal ug Silver nga Couture nga Gown para sa Gabii",
+                crimson: "Pula nga mga Kristal nga Couture nga Gown para sa Gabii",
+                placeholder: "Deskripsyon sa Sinina"
+            }
+        },
+        ilo: {
+            announcement: "BARO A KOLEKSION KAKARKARABOT LAENG!",
+            brand_name: "ZappyCreations",
+            search_placeholder: "Nalabbaga a bestida a pangrabii...",
+            hero_title: "DUKTALAN TI BARO A KOLEKSIONTAYO",
+            hero_desc: "Sirmutan dagiti kabaroan a disenio tapno sika ti agbalin a bida iti okasionmo!",
+            hero_btn: "Kitaen pay",
+            filter: "FILTRO",
+            featured: "NAIPANGPANGURUNA",
+            collections: "DAGITI KOLEKSION",
+            preferences: "DAGITI KAYKAYAT",
+            language: "Pagsasao",
+            language_desc: "Pilien ti kayatyo a pagsasao para iti daytoy a prototype.",
+            legend_language: "Kaykayat a pagsasao",
+            lang_status: "Na-update ti linaon iti Ilocano.",
+            back_to_catalog: "Agsubli iti Katalogo",
+            rent: "Rentahan",
+            add_to_wishlist: "Inayon iti wishlist",
+            prod_desc: "Deskripsion ti Produkto",
+            color: "Kolor:",
+            material: "Materyales:",
+            size: "Kadakkel:",
+            read_more: "Basaen pay",
+            read_less: "Basaen iti bassit",
+            browse_more: "AGKITA PAY ITI SABALI",
+            cart_view: "Kitaen ti Cart",
+            details_review: "Rebiu dagiti Detalye",
+            pay_confirm: "Panagbayad ken Kompirmasion",
+            product: "Produkto",
+            date_retrieval: "Petsa ti Panangala",
+            total_price: "Dagup ti Presio",
+            actions: "Dagiti Aksion",
+            select_all: "Pilien Amin",
+            delete: "Burasen",
+            move_likes: "Iyakar iti kaykayatko",
+            total: "Dagup",
+            confirm_booking: "Kompirmaren ti Booking",
+            retrieval_method: "Pamay-an ti Panangala",
+            payment_method: "Pamay-an ti Panagbayad",
+            costs: "DAGITI GASTOS",
+            standard_fee: "Kadawyan a Bayad ti Renta",
+            security_deposit: "Refundable a Deposito ti Seguridad",
+            maintenance_fee: "Bayad ti Maintenance",
+            delivery_fee: "Bayad ti Delivery",
+            total_cost: "Dagup a Gastos",
+            msg_seller: "Mensahe para iti Aglaklako",
+            msg_placeholder: "Paki-ibunannak koma iti mensahe",
+            booking_complete: "Nalpasen ti Booking!",
+            waiting_approval: "Agur-uray ti pammalubos manipud iti ZappyCreations",
+            about_zappy: "MAIPANGGEP ITI ZAPPYCREATIONS",
+            help_support_title: "TULONG KEN SUPORTA",
+            payment_methods: "PAMAY-AN TI PANAGBAYAD",
+            contacts: "DAGITI KONTAK",
+            copyright: "2026 ZappyCreations. Amin a Karbengan ket Naitalimeng.",
+            home: "Balay",
+            products: "Dagiti Produkto",
+            profile: "Profil",
+            about_us: "Maipanggep kadakami",
+            privacy_policy: "Polisa ti Pribasia",
+            terms_conditions: "Dagiti Kondision ken Termino",
+            copyright_notice: "Pakaammo ti Karbengan ti Autor",
+            contact_us: "Kontakenkami",
+            find_similar: "Agbirok ti kapada",
+            months: ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setiembre", "Oktubre", "Nobiembre", "Disiembre"],
+            subs: {
+                ice: "Pirak a Couture a Bestida a Pangrabii",
+                midnight: "Midnight Blue a Couture a Bestida a Pangrabii",
+                teal: "Teal ken Pirak a Couture a Bestida a Pangrabii",
+                crimson: "Nalabbaga a Kristal a Couture a Bestida a Pangrabii",
+                placeholder: "Deskripsion ti Bestida"
+            }
+        },
+        hil: {
+            announcement: "BAG-O NGA KOLEKSYON BAG-O LANG NAG-ABOT!",
+            brand_name: "ZappyCreations",
+            search_placeholder: "Pula nga mga bestida sa gab-i...",
+            hero_title: "DISKUBRIHA ANG AMON BAG-O NGA KOLEKSYON",
+            hero_desc: "Usisaa ang pinakabag-o nga mga disenyo nga ginhimo agud mangin bida ka sa imo event!",
+            hero_btn: "Tan-awa pa",
+            filter: "FILTRO",
+            featured: "GINATAMPO",
+            collections: "MGA KOLEKSYON",
+            preferences: "MGA PREPERENSYA",
+            language: "Hambal",
+            language_desc: "Pilia ang imo gusto nga hambal para sa sini nga prototype.",
+            legend_language: "Gusto nga hambal",
+            lang_status: "Na-update ang unod sa Hiligaynon.",
+            back_to_catalog: "Balik sa Katalogo",
+            rent: "Arkila",
+            add_to_wishlist: "Idugang sa wishlist",
+            prod_desc: "Deskripsyon sang Produkto",
+            color: "Kolor:",
+            material: "Materyales:",
+            size: "Sukat:",
+            read_more: "Basaha pa",
+            read_less: "Basaha sang diutay",
+            browse_more: "TAN-AWA PA ANG IBAN",
+            cart_view: "Tan-awa ang Cart",
+            details_review: "Rebyu sang mga Detalye",
+            pay_confirm: "Pagbayad kag Kumpirmasyon",
+            product: "Produkto",
+            date_retrieval: "Petsa sang Pagkuha",
+            total_price: "Kabilugan nga Presyo",
+            actions: "Mga Aksyon",
+            select_all: "Pilia Tanan",
+            delete: "Panasa",
+            move_likes: "Ihalin sa akon mga luyag",
+            total: "Kabilugan",
+            confirm_booking: "Kumpirmaha ang Booking",
+            retrieval_method: "Paagi sang Pagkuha",
+            payment_method: "Paagi sang Pagbayad",
+            costs: "MGA GASTOS",
+            standard_fee: "Saba nga Bayad sa Arkila",
+            security_deposit: "Refundable nga Deposito sa Seguridad",
+            maintenance_fee: "Bayad sa Maintenance",
+            delivery_fee: "Bayad sa Delivery",
+            total_cost: "Kabilugan nga Gastos",
+            msg_seller: "Mensahe para sa Nagabaligya",
+            msg_placeholder: "Palihog magbilin sang mensahe",
+            booking_complete: "Tapos na ang Booking!",
+            waiting_approval: "Nagahulat sang pag-ugon halin sa ZappyCreations",
+            about_zappy: "NATUNGOD SA ZAPPYCREATIONS",
+            help_support_title: "TABANG KAG SUPORTA",
+            payment_methods: "MGA PAAGI SANG PAGBABAYAD",
+            contacts: "MGA KONTAK",
+            copyright: "2026 ZappyCreations. Tanan nga Karapatan Gintagana.",
+            home: "Balay",
+            products: "Mga Produkto",
+            profile: "Profil",
+            about_us: "Nahanungod sa amon",
+            privacy_policy: "Polisa sa Pribasiya",
+            terms_conditions: "Mga Tuntunin kag Kundisyon",
+            copyright_notice: "Pahibalo sa Karapatang-ari",
+            contact_us: "Tawga kami",
+            find_similar: "Mangita sang kaparehas",
+            months: ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Septyembre", "Oktubre", "Nobyembre", "Disyembre"],
+            subs: {
+                ice: "Silver nga Couture nga Gown para sa Gab-i",
+                midnight: "Midnight Blue nga Couture nga Gown para sa Gab-i",
+                teal: "Teal kag Silver nga Couture nga Gown para sa Gab-i",
+                crimson: "Pula nga mga Kristal nga Couture nga Gown para sa Gab-i",
+                placeholder: "Deskripsyon sang Bestida"
+            }
+        }
+    };
+
+    function translatePage(lang) {
+        const dict = translations[lang] || translations.en;
+
+        // Translate text content
+        document.querySelectorAll("[data-t]").forEach(el => {
+            const key = el.getAttribute("data-t");
+            if (dict[key]) {
+                el.textContent = dict[key];
+            }
+        });
+
+        // Translate placeholders
+        document.querySelectorAll("[data-t-placeholder]").forEach(el => {
+            const key = el.getAttribute("data-t-placeholder");
+            if (dict[key]) {
+                el.placeholder = dict[key];
+            }
+        });
+
+        // Translate product subtitles (e.g., Ice Empress subtitle in product cards & details)
+        document.querySelectorAll(".product-card").forEach(card => {
+            const subKey = card.dataset.subKey;
+            if (subKey && dict.subs && dict.subs[subKey]) {
+                const p = card.querySelector(".product-info > p");
+                if (p) p.textContent = dict.subs[subKey];
+            }
+        });
+
+        const activePdSubtitle = document.getElementById("pd-subtitle");
+        const activePdMainImg = document.getElementById("pd-main-image");
+        if (activePdSubtitle && activePdMainImg) {
+            // Determine active key from current image src
+            let activeKey = "ice";
+            const src = activePdMainImg.getAttribute("src") || "";
+            if (src.includes("midnight")) activeKey = "midnight";
+            else if (src.includes("teal")) activeKey = "teal";
+            else if (src.includes("crys") || src.includes("red")) activeKey = "crimson";
+            else if (src.includes("ice")) activeKey = "ice";
+
+            if (dict.subs && dict.subs[activeKey]) {
+                activePdSubtitle.textContent = dict.subs[activeKey];
+            }
+        }
+
+        // Refresh cart and calendar
+        renderCart();
+        renderCalendar(currentYear, currentMonth);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         const featuredTab = document.getElementById("featured");
         const collectionsTab = document.getElementById("collections");
@@ -1204,11 +1633,10 @@
         try {
             savedLanguage = localStorage.getItem(savedLanguageKey) || "en";
         } catch (error) {
-            languageStatus.textContent = "Language preference could not be loaded in this browser.";
+            console.error("Language preference could not be loaded.");
         }
-        if (savedLanguage === "fil") {
-            languageStatus.textContent = "Filipino is selected as your preference. The prototype's page content is currently available in English.";
-        }
+
+        // Apply translation on load (moved to end of DOMContentLoaded after all view init)
         languageInputs.forEach((input) => {
             input.checked = input.value === savedLanguage;
             input.closest(".language-option").classList.toggle("is-selected", input.checked);
@@ -1217,11 +1645,20 @@
                 languageInputs.forEach((option) => {
                     option.closest(".language-option").classList.toggle("is-selected", option.checked);
                 });
+                // Persist language preference (may fail in private mode / file://)
                 try {
                     localStorage.setItem(savedLanguageKey, input.value);
-                    languageStatus.textContent = "Your language preference is saved. The prototype's page content is currently available in English.";
+                } catch (storageError) {
+                    console.error("localStorage unavailable:", storageError);
+                }
+
+                // Apply translation — still runs even if persistence fails
+                try {
+                    translatePage(input.value);
+                    languageStatus.textContent = translations[input.value].lang_status || "Language updated.";
                 } catch (error) {
-                    languageStatus.textContent = "Your language preference could not be saved in this browser. The prototype's page content is currently available in English.";
+                    console.error("Translation error:", error);
+                    languageStatus.textContent = "Error applying language changes.";
                 }
             });
         });
@@ -1463,7 +1900,10 @@
         ];
 
         function renderCalendar(year, month) {
-            calMonthYear.textContent = `${monthNames[month]} ${year}`;
+            const lang = localStorage.getItem("zappy-language-preference") || "en";
+            const currentMonthNames = translations[lang].months || monthNames;
+
+            calMonthYear.textContent = `${currentMonthNames[month]} ${year}`;
             calendarDaysGrid.innerHTML = "";
 
             const firstDayIndex = new Date(year, month, 1).getDay();
@@ -1567,6 +2007,8 @@
                 id: 1,
                 title: "Ice Empress",
                 subtitle: "Silver Couture Evening Gown",
+                subKey: "ice",
+                dateKey: "2026-10-2",
                 date: "October 2, 2026",
                 price: 4350,
                 img: "./images/iceempress.png",
@@ -1576,11 +2018,9 @@
 
         function formatDateKey(key) {
             const [y, m, d] = key.split("-");
-            const months = [
-                "January", "February", "March", "April", "May", "June",
-                "July", "August", "September", "October", "November", "December"
-            ];
-            return `${months[parseInt(m, 10) - 1]} ${d}, ${y}`;
+            const lang = localStorage.getItem("zappy-language-preference") || "en";
+            const monthNames = translations[lang].months || translations.en.months;
+            return `${monthNames[parseInt(m, 10) - 1]} ${d}, ${y}`;
         }
 
         function openCartView() {
@@ -1599,9 +2039,28 @@
                 return;
             }
 
+            const lang = localStorage.getItem("zappy-language-preference") || "en";
+            const dict = translations[lang] || translations.en;
+
             cartItems.forEach((item) => {
                 const row = document.createElement("div");
                 row.className = "cart-item-row";
+
+                let displaySubtitle = item.subtitle;
+                if (item.subKey && dict.subs && dict.subs[item.subKey]) {
+                    displaySubtitle = dict.subs[item.subKey];
+                } else if (dict.subs) {
+                    if (item.title.includes("Ice")) displaySubtitle = dict.subs.ice;
+                    else if (item.title.includes("Midnight")) displaySubtitle = dict.subs.midnight;
+                    else if (item.title.includes("Teal")) displaySubtitle = dict.subs.teal;
+                    else if (item.title.includes("Crimson")) displaySubtitle = dict.subs.crimson;
+                }
+
+                let displayDate = item.date;
+                if (item.dateKey) {
+                    displayDate = formatDateKey(item.dateKey);
+                }
+
                 row.innerHTML = `
                     <div class="cart-item-product">
                         <label class="custom-checkbox-label" aria-label="Select ${item.title}">
@@ -1611,14 +2070,14 @@
                         <img src="${item.img}" alt="${item.title}" class="cart-item-thumb">
                         <div class="cart-item-info">
                             <h4>${item.title}</h4>
-                            <p>${item.subtitle}</p>
+                            <p>${displaySubtitle}</p>
                         </div>
                     </div>
-                    <span class="cart-item-date">${item.date}</span>
+                    <span class="cart-item-date">${displayDate}</span>
                     <span class="cart-item-price">₱${item.price.toLocaleString()}</span>
                     <div class="cart-item-actions">
-                        <button type="button" class="cart-item-delete" data-id="${item.id}">Delete</button>
-                        <button type="button" class="cart-find-similar">Find similar &#8964;</button>
+                        <button type="button" class="cart-item-delete" data-id="${item.id}">${dict.delete || "Delete"}</button>
+                        <button type="button" class="cart-find-similar">${dict.find_similar || "Find similar"} &#8964;</button>
                     </div>
                 `;
                 cartItemsContainer.appendChild(row);
@@ -1681,10 +2140,18 @@
                 10
             ) || 4350;
 
+            let subKey = "ice";
+            if (img.includes("midnight")) subKey = "midnight";
+            else if (img.includes("teal")) subKey = "teal";
+            else if (img.includes("crys") || img.includes("red")) subKey = "crimson";
+            else if (img.includes("ice")) subKey = "ice";
+
             cartItems.push({
                 id: Date.now(),
                 title,
                 subtitle,
+                subKey,
+                dateKey: selectedDateKey,
                 date: formatDateKey(selectedDateKey),
                 price,
                 img,
@@ -1831,6 +2298,13 @@
 
         if (drConfirmBookingBtn) {
             drConfirmBookingBtn.addEventListener("click", openBookingConfirmation);
+        }
+
+        // Apply translation on load — after all view variables and functions are initialized
+        try {
+            translatePage(savedLanguage);
+        } catch (error) {
+            console.error("Initial translation error:", error);
         }
     });
     </script>

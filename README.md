@@ -13,7 +13,7 @@ ZappyRentalCo. is a CMSC 3 final-project prototype for a local Davao City busine
 - **Rental preview:** A rental dialog displays a calendar, sample unavailable dates, a selectable date, and a cost breakdown.
 - **Wishlist interaction:** The wishlist button toggles its saved appearance for the current page view.
 - **Help and support:** Desktop and mobile support panels include prototype FAQs and the business's public contact details.
-- **Language preference:** English and Filipino preferences can be selected and saved in the current browser.
+- **Language preference:** English, Filipino, Cebuano, Ilocano, and Hiligaynon preferences can be selected and saved in the current browser. Dynamic elements like dates, button labels, and costume subtitles are translated.
 - **Notifications:** A responsive notification panel provides an empty state until account and booking updates are connected.
 - **Automated support chat:** Suggested prompts and common questions receive hard-coded replies; no AI or admin notification is used.
 - **Business information:** The footer presents contact and social links, location details, and payment-method logos.
@@ -23,7 +23,7 @@ ZappyRentalCo. is a CMSC 3 final-project prototype for a local Davao City busine
 - Product, rental, and availability information is hard-coded in the page. Calendar availability is sample data, including October 2026 dates, and does not reflect live inventory.
 - Confirming a rental only shows a browser alert. It does not create a booking or add an item to a persistent cart.
 - Search and filter controls and the profile control are presentation-only. Notifications do not yet receive live account or booking updates.
-- Language selection saves a preference, but page content is currently only available in English.
+- Multi-language support (English, Filipino, Cebuano, Ilocano, Hiligaynon) saves a preference and translates static and dynamic page content.
 - Wishlist changes are not saved after leaving or refreshing the page.
 - Chat replies to a small set of common questions using fixed responses. Unknown or owner-specific questions direct customers to public business contact details; the chat does not send messages to an admin or connect to a support service.
 - Payment logos are informational only; there is no payment processing.
