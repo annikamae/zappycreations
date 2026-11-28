@@ -39,7 +39,7 @@
 
             <div class="nav-actions-right">
                 <button id="nav-cart-btn" aria-label="Shopping Cart" class="icon-btn"><img src="./images/shopping-cart.png" alt="Cart"></button>
-                <button aria-label="User Profile" class="icon-btn desktop-item"><img src="./images/user.png" alt="Profile"></button>
+                <button id="profile-trigger" aria-label="User Profile" class="icon-btn desktop-item"><img src="./images/user.png" alt="Profile"></button>
             </div>
         </div>
     </header>
@@ -416,7 +416,8 @@
                         data-color="Teal & Silver"
                         data-material="Stretch satin, organza, glass beads"
                         data-size="Small to Medium"
-                        data-extra="Form-fitting mermaid silhouette with cascading teal organza ruffles and hand-sewn silver beadwork.">
+                        data-extra="Form-fitting mermaid silhouette with cascading teal organza ruffles and hand-sewn silver beadwork."
+                        data-sub-key="teal">
                         <img src="./images/tealmermaid.png" alt="Teal Mermaid Couture Evening Gown">
                         <div class="product-info">
                             <h6>Teal Mermaid</h6>
@@ -437,7 +438,8 @@
                         data-color="Midnight Blue"
                         data-material="Velvet, tulle, sequin appliqués"
                         data-size="Small to Large (Adjustable corset)"
-                        data-extra="Deep midnight blue evening gown accented with starlight silver embroidery and a structured sweetheart neckline.">
+                        data-extra="Deep midnight blue evening gown accented with starlight silver embroidery and a structured sweetheart neckline."
+                        data-sub-key="midnight">
                         <img src="./images/midnightroyalty.png" alt="Midnight Royalty Couture Evening Gown">
                         <div class="product-info">
                             <h6>Midnight Royalty</h6>
@@ -458,7 +460,8 @@
                         data-color="Crimson Red"
                         data-material="Silk mikado, fine tulle, ruby crystals"
                         data-size="One size fits all"
-                        data-extra="Statement crimson couture gown encrusted with ruby-toned crystals and a dramatic layered ballroom skirt.">
+                        data-extra="Statement crimson couture gown encrusted with ruby-toned crystals and a dramatic layered ballroom skirt."
+                        data-sub-key="crimson">
                         <img src="./images/crimsonroyalty.png" alt="Crimson Royalty Red Crystals Couture Evening Gown">
                         <div class="product-info">
                             <h6>Crimson Royalty</h6>
@@ -479,7 +482,8 @@
                         data-color="Silver"
                         data-material="Satin, silk, fine mesh, heavy beads"
                         data-size="One size fits all"
-                        data-extra="Features an intricate hand-beaded crystal bodice, off-shoulder draped sleeves, and a sweeping silver satin train.">
+                        data-extra="Features an intricate hand-beaded crystal bodice, off-shoulder draped sleeves, and a sweeping silver satin train."
+                        data-sub-key="ice">
                         <img src="./images/iceempress.png" alt="Ice Empress Silver Couture Evening Gown">
                         <div class="product-info">
                             <h6>Ice Empress</h6>
@@ -942,6 +946,180 @@
         </section>
     </div>
 
+    <!-- Profile Modal -->
+    <div class="utility-modal utility-modal-hidden" id="profile-modal" aria-hidden="true">
+        <section class="utility-panel profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+            <header class="utility-header">
+                <div>
+                    <p class="utility-eyebrow">ACCOUNT</p>
+                    <h2 id="profile-title">My Profile</h2>
+                </div>
+                <button type="button" class="utility-close" data-modal-close aria-label="Close profile">&times;</button>
+            </header>
+            <div class="profile-content">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <img src="./images/user.png" alt="Avatar" class="profile-avatar">
+                        <div class="profile-text">
+                            <h3 id="profile-display-name">User</h3>
+                            <p id="profile-display-email">user@example.com</p>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-wishlist-count">0</span>
+                            <span class="stat-label">Saved Gowns</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-rentals-count">0</span>
+                            <span class="stat-label">Active Rentals</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <nav class="profile-tabs" role="tablist" aria-label="Profile sections">
+                    <button type="button" role="tab" class="profile-tab-btn active" data-tab="overview" aria-selected="true" aria-controls="panel-overview">
+                        <span data-t="overview">Overview</span>
+                    </button>
+                    <button type="button" role="tab" class="profile-tab-btn" data-tab="rentals" aria-selected="false" aria-controls="panel-rentals">
+                        <span data-t="my_rentals">My Rentals</span>
+                    </button>
+                    <button type="button" role="tab" class="profile-tab-btn" data-tab="wishlist" aria-selected="false" aria-controls="panel-wishlist">
+                        <span data-t="wishlist">Wishlist</span>
+                    </button>
+                    <button type="button" role="tab" class="profile-tab-btn" data-tab="settings" aria-selected="false" aria-controls="panel-settings">
+                        <span data-t="account_settings">Account Settings</span>
+                    </button>
+                </nav>
+
+                <!-- Tab Panels -->
+                <!-- Overview Panel -->
+                <div role="tabpanel" id="panel-overview" class="profile-tab-panel active" aria-labelledby="overview-tab">
+                    <div class="profile-section">
+                        <h4 data-t="membership_status">Membership Status</h4>
+                        <div class="membership-badge">
+                            <span class="badge-icon" aria-hidden="true">★</span>
+                            <span class="badge-text" data-t="gold_member">Gold Member</span>
+                            <span class="badge-since" id="member-since">Since 2026</span>
+                        </div>
+                    </div>
+                    <div class="profile-section">
+                        <h4 data-t="quick_actions">Quick Actions</h4>
+                        <div class="quick-actions-grid">
+                            <button type="button" class="quick-action-btn" id="qa-browse-gowns" data-t="browse_gowns">Browse Gowns</button>
+                            <button type="button" class="quick-action-btn" id="qa-view-cart" data-t="view_cart">View Cart</button>
+                            <button type="button" class="quick-action-btn" id="qa-contact-support" data-t="contact_support">Contact Support</button>
+                            <button type="button" class="quick-action-btn" id="qa-help" data-t="help_center">Help Center</button>
+                        </div>
+                    </div>
+                    <div class="profile-section">
+                        <h4 data-t="recent_activity">Recent Activity</h4>
+                        <div class="activity-list" id="activity-list">
+                            <p class="activity-empty" data-t="no_recent_activity">No recent activity</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Rentals Panel -->
+                <div role="tabpanel" id="panel-rentals" class="profile-tab-panel" aria-labelledby="rentals-tab" hidden>
+                    <div class="rentals-list" id="rentals-list">
+                        <!-- Rentals will be populated dynamically -->
+                    </div>
+                    <div class="rentals-empty hidden" id="rentals-empty">
+                        <span class="empty-icon" aria-hidden="true">👗</span>
+                        <h4 data-t="no_active_rentals">No Active Rentals</h4>
+                        <p data-t="no_rentals_desc">Your confirmed bookings will appear here.</p>
+                        <button type="button" class="utility-primary-btn" id="browse-from-empty" data-t="browse_gowns">Browse Gowns</button>
+                    </div>
+                </div>
+
+                <!-- Wishlist Panel -->
+                <div role="tabpanel" id="panel-wishlist" class="profile-tab-panel" aria-labelledby="wishlist-tab" hidden>
+                    <div class="wishlist-header">
+                        <h4 data-t="my_wishlist">My Wishlist</h4>
+                        <span class="wishlist-count" id="wishlist-count">(0 items)</span>
+                    </div>
+                    <div class="wishlist-grid" id="wishlist-grid">
+                        <!-- Wishlist items will be populated dynamically -->
+                    </div>
+                    <div class="wishlist-empty hidden" id="wishlist-empty">
+                        <span class="empty-icon" aria-hidden="true">♡</span>
+                        <h4 data-t="wishlist_empty_title">Your Wishlist is Empty</h4>
+                        <p data-t="wishlist_empty_desc">Save gowns you love to find them easily later.</p>
+                        <button type="button" class="utility-primary-btn" id="browse-from-wishlist" data-t="browse_gowns">Browse Gowns</button>
+                    </div>
+                </div>
+
+                <!-- Account Settings Panel -->
+                <div role="tabpanel" id="panel-settings" class="profile-tab-panel" aria-labelledby="settings-tab" hidden>
+                    <form id="account-settings-form" class="settings-form" novalidate>
+                        <div class="settings-section">
+                            <h4 data-t="personal_info">Personal Information</h4>
+                            <div class="form-group">
+                                <label for="setting-fullname" data-t="full_name">Full Name</label>
+                                <input type="text" id="setting-fullname" name="fullname" value="User" required autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-email" data-t="email">Email Address</label>
+                                <input type="email" id="setting-email" name="email" value="user@example.com" required autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-mobile" data-t="mobile_number">Mobile Number</label>
+                                <input type="tel" id="setting-mobile" name="mobile" value="" placeholder="+63 9XX XXX XXXX" autocomplete="tel">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-address" data-t="default_address">Default Address</label>
+                                <textarea id="setting-address" name="address" rows="3" placeholder="Enter your default delivery/billing address" autocomplete="street-address"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h4 data-t="preferences">Preferences</h4>
+                            <div class="form-group toggle-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="setting-updates" name="updates" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-text" data-t="rental_updates">Rental & Booking Updates</span>
+                                </label>
+                            </div>
+                            <div class="form-group toggle-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="setting-promos" name="promos" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-text" data-t="promotions">Promotions & Offers</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-language" data-t="default_language">Default Language</label>
+                                <select id="setting-language" name="language">
+                                    <option value="en" data-t="english">English</option>
+                                    <option value="fil" data-t="filipino">Filipino</option>
+                                    <option value="ceb" data-t="cebuano">Cebuano</option>
+                                    <option value="ilo" data-t="ilokano">Ilokano</option>
+                                    <option value="hil" data-t="hiligaynon">Hiligaynon</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button type="button" class="utility-secondary-btn" id="settings-cancel-btn" data-t="cancel">Cancel</button>
+                            <button type="submit" class="utility-primary-btn" data-t="save_changes">Save Changes</button>
+                        </div>
+                    </form>
+
+                    <div class="settings-danger-zone">
+                        <hr class="divider">
+                        <h4 data-t="account_actions">Account Actions</h4>
+                        <button type="button" class="danger-btn" id="logout-btn" data-t="log_out">Log Out</button>
+                        <button type="button" class="danger-btn" id="delete-account-btn" data-t="delete_account">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <!-- Notifications -->
     <div class="utility-modal utility-modal-hidden" id="notifications-modal" aria-hidden="true">
         <section class="utility-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
@@ -1037,10 +1215,10 @@
             <img src="./images/notification-mobile.png" alt="Notification Icon">
             <span>Notifications</span>
         </button>
-        <a href="#" class="nav-item">
+        <button type="button" id="mobile-profile-trigger" class="nav-item" aria-label="User Profile">
             <img src="./images/user-mobile.png" alt="User Icon">
             <span>Me</span>
-        </a>
+        </button>
     </nav>
 
     <!-- Footer Container -->
@@ -1177,6 +1355,53 @@
             copyright_notice: "Copyright Notice",
             contact_us: "Contact us",
             find_similar: "Find similar",
+            overview: "Overview",
+            my_rentals: "My Rentals",
+            wishlist: "Wishlist",
+            account_settings: "Account Settings",
+            membership_status: "Membership Status",
+            gold_member: "Gold Member",
+            quick_actions: "Quick Actions",
+            browse_gowns: "Browse Gowns",
+            view_cart: "View Cart",
+            contact_support: "Contact Support",
+            help_center: "Help Center",
+            recent_activity: "Recent Activity",
+            no_recent_activity: "No recent activity",
+            no_active_rentals: "No Active Rentals",
+            no_rentals_desc: "Your confirmed bookings will appear here.",
+            my_wishlist: "My Wishlist",
+            wishlist_empty_title: "Your Wishlist is Empty",
+            wishlist_empty_desc: "Save gowns you love to find them easily later.",
+            personal_info: "Personal Information",
+            full_name: "Full Name",
+            email: "Email Address",
+            mobile_number: "Mobile Number",
+            default_address: "Default Address",
+            preferences: "Preferences",
+            rental_updates: "Rental & Booking Updates",
+            promotions: "Promotions & Offers",
+            default_language: "Default Language",
+            english: "English",
+            filipino: "Filipino",
+            cebuano: "Cebuano",
+            ilokano: "Ilokano",
+            hiligaynon: "Hiligaynon",
+            cancel: "Cancel",
+            save_changes: "Save Changes",
+            account_actions: "Account Actions",
+            log_out: "Log Out",
+            delete_account: "Delete Account",
+            booking_confirmed: "Booking Confirmed",
+            approved_preparing: "Approved & Preparing",
+            ready_for_pickup: "Ready for Pickup",
+            rented_in_use: "Rented / In Use",
+            returned_refunded: "Returned & Deposit Refunded",
+            view_gown: "View Gown",
+            contact_support_btn: "Contact Support",
+            remove: "Remove",
+            changes_saved: "Changes saved successfully!",
+            profile_updated: "Profile updated",
             months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
             subs: {
                 ice: "Silver Couture Evening Gown",
@@ -1249,6 +1474,53 @@
             copyright_notice: "Abiso sa Karapatang-ari",
             contact_us: "Makipag-ugnayan sa amin",
             find_similar: "Maghanap ng katulad",
+            overview: "Buod",
+            my_rentals: "Mga Renta",
+            wishlist: "Wishlist",
+            account_settings: "Mga Setting ng Account",
+            membership_status: "Status ng Membership",
+            gold_member: "Gold Member",
+            quick_actions: "Mabilis na Aksyon",
+            browse_gowns: "Mag-browse ng Gowns",
+            view_cart: "Tingnan ang Cart",
+            contact_support: "Makipag-ugnayan sa Suporta",
+            help_center: "Help Center",
+            recent_activity: "Kamakailang Aktibidad",
+            no_recent_activity: "Walang kamakailang aktibidad",
+            no_active_rentals: "Walang Aktibong Renta",
+            no_rentals_desc: "Ang iyong mga kumpirmadong booking ay lilitaw dito.",
+            my_wishlist: "Akong Wishlist",
+            wishlist_empty_title: "Ang Iyong Wishlist ay Walang Laman",
+            wishlist_empty_desc: "I-save ang mga gown na gusto mo para madaling mahanap.",
+            personal_info: "Personal na Impormasyon",
+            full_name: "Buong Pangalan",
+            email: "Email Address",
+            mobile_number: "Numero ng Mobile",
+            default_address: "Default na Address",
+            preferences: "Mga Preperensya",
+            rental_updates: "Mga Update sa Renta & Booking",
+            promotions: "Mga Promo & Oferta",
+            default_language: "Default na Wika",
+            english: "English",
+            filipino: "Filipino",
+            cebuano: "Cebuano",
+            ilokano: "Ilokano",
+            hiligaynon: "Hiligaynon",
+            cancel: "Kanselahin",
+            save_changes: "I-save ang Pagbabago",
+            account_actions: "Mga Aksyon sa Account",
+            log_out: "Log Out",
+            delete_account: "Burahin ang Account",
+            booking_confirmed: "Kumpirmadong Booking",
+            approved_preparing: "Naaprubahan at Naghahanda",
+            ready_for_pickup: "Handa na para sa Pagkuha",
+            rented_in_use: "Rented / Gamit na",
+            returned_refunded: "Naibalik at Na-refund ang Deposito",
+            view_gown: "Tingnan ang Gown",
+            contact_support_btn: "Makipag-ugnayan sa Suporta",
+            remove: "Burahin",
+            changes_saved: "Na-save ang mga pagbabago!",
+            profile_updated: "Na-update ang profile",
             months: ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setyembre", "Oktubre", "Nobyembre", "Disyembre"],
             subs: {
                 ice: "Pilak na Couture na Bestidang Panggabi",
@@ -1393,6 +1665,53 @@
             copyright_notice: "Pakaammo ti Karbengan ti Autor",
             contact_us: "Kontakenkami",
             find_similar: "Agbirok ti kapada",
+            overview: "Maikadakkel a Laglagip",
+            my_rentals: "Dagiti Rentaak",
+            wishlist: "Wishlist",
+            account_settings: "Mga Setting ti Account",
+            membership_status: "Status ti Membership",
+            gold_member: "Gold Member",
+            quick_actions: "Kadakkel nga Aksyon",
+            browse_gowns: "Agbirok ti Gowns",
+            view_cart: "Kitaen ti Cart",
+            contact_support: "Makipag-ugnayan iti Suporta",
+            help_center: "Help Center",
+            recent_activity: "Baro a Aktibidad",
+            no_recent_activity: "Awan baro a aktibidad",
+            no_active_rentals: "Awan Aktibo a Renta",
+            no_rentals_desc: "Dagiti nakumpirma a booking ket sumungbat ditoy.",
+            my_wishlist: "Wishlistko",
+            wishlist_empty_title: "Awan Linaon ti Wishlistmo",
+            wishlist_empty_desc: "Isagana dagiti gown a kayatmo tapno sayon a mabirukan.",
+            personal_info: "Personal a Impormasyon",
+            full_name: "Buong Nagan",
+            email: "Email Address",
+            mobile_number: "Numero ti Mobile",
+            default_address: "Default nga Address",
+            preferences: "Dagiti Preperensia",
+            rental_updates: "Dagiti Update iti Renta ken Booking",
+            promotions: "Dagiti Promo ken Oferta",
+            default_language: "Default a Pagsasao",
+            english: "English",
+            filipino: "Filipino",
+            cebuano: "Cebuano",
+            ilokano: "Ilokano",
+            hiligaynon: "Hiligaynon",
+            cancel: "Kanselahi",
+            save_changes: "Isagana dagiti Pagbabaliw",
+            account_actions: "Dagiti Aksyon ti Account",
+            log_out: "Log Out",
+            delete_account: "Burasen ti Account",
+            booking_confirmed: "Nakumpirma a Booking",
+            approved_preparing: "Naaprubahan ken Agaramid",
+            ready_for_pickup: "Rumbeng para iti Panangala",
+            rented_in_use: "Rented / Gusar",
+            returned_refunded: "Naisubli ken Na-refund ti Deposito",
+            view_gown: "Kitaen ti Gown",
+            contact_support_btn: "Makipag-ugnayan iti Suporta",
+            remove: "Kikkiten",
+            changes_saved: "Naisagana dagiti pagbabaliw!",
+            profile_updated: "Na-update ti profile",
             months: ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setiembre", "Oktubre", "Nobiembre", "Disiembre"],
             subs: {
                 ice: "Pirak a Couture a Bestida a Pangrabii",
@@ -1465,6 +1784,53 @@
             copyright_notice: "Pahibalo sa Karapatang-ari",
             contact_us: "Tawga kami",
             find_similar: "Mangita sang kaparehas",
+            overview: "Overview",
+            my_rentals: "Akon mga Renta",
+            wishlist: "Wishlist",
+            account_settings: "Mga Setting sang Account",
+            membership_status: "Status sang Membership",
+            gold_member: "Gold Member",
+            quick_actions: "Kadali nga Aksyon",
+            browse_gowns: "Mag-browse sang Gowns",
+            view_cart: "Tan-awa ang Cart",
+            contact_support: "Makig-ugnayan sa Suporta",
+            help_center: "Help Center",
+            recent_activity: "Kadul-an nga Aktibidad",
+            no_recent_activity: "Wala sing kadul-an nga aktibidad",
+            no_active_rentals: "Wala sing Aktibo nga Renta",
+            no_rentals_desc: "Ang imo mga ginkumpirmar nga booking mag-abli diri.",
+            my_wishlist: "Akon Wishlist",
+            wishlist_empty_title: "Ang Imo Wishlist Wala sang Sulod",
+            wishlist_empty_desc: "I-save ang mga gown nga ginagusto mo agud madali makita.",
+            personal_info: "Personal nga Impormasyon",
+            full_name: "Buong Ngalan",
+            email: "Email Address",
+            mobile_number: "Numero sang Mobile",
+            default_address: "Default nga Address",
+            preferences: "Mga Preperensya",
+            rental_updates: "Mga Update sa Renta kag Booking",
+            promotions: "Mga Promo kag Oferta",
+            default_language: "Default nga Hambal",
+            english: "English",
+            filipino: "Filipino",
+            cebuano: "Cebuano",
+            ilokano: "Ilokano",
+            hiligaynon: "Hiligaynon",
+            cancel: "Kanselahi",
+            save_changes: "I-save ang mga Pagbag-o",
+            account_actions: "Mga Aksyon sang Account",
+            log_out: "Log Out",
+            delete_account: "Panasa ang Account",
+            booking_confirmed: "Ginkumpirmar nga Booking",
+            approved_preparing: "Naaprubar kag Nagapangandam",
+            ready_for_pickup: "Andam na para sa Pagkuha",
+            rented_in_use: "Rented / Ginagamit",
+            returned_refunded: "Nabalhin kag Na-refund ang Deposito",
+            view_gown: "Tan-awa ang Gown",
+            contact_support_btn: "Makig-ugnayan sa Suporta",
+            remove: "Panasa",
+            changes_saved: "Na-save ang mga pagbag-o!",
+            profile_updated: "Na-update ang profile",
             months: ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Septyembre", "Oktubre", "Nobyembre", "Disyembre"],
             subs: {
                 ice: "Silver nga Couture nga Gown para sa Gab-i",
@@ -1590,7 +1956,9 @@
             ["mobile-notifications-trigger", "notifications-modal"],
             ["language-trigger", "language-modal"],
             ["help-trigger", "help-modal"],
-            ["help-footer-trigger", "help-modal"]
+            ["help-footer-trigger", "help-modal"],
+            ["profile-trigger", "profile-modal"],
+            ["mobile-profile-trigger", "profile-modal"]
         ];
 
         function openUtilityModal(modal) {
@@ -1617,6 +1985,16 @@
             trigger.addEventListener("click", (event) => {
                 event.preventDefault();
                 openUtilityModal(modal);
+                // Render profile modal content on open
+                if (modal.id === "profile-modal" && typeof renderProfileHeader === "function") {
+                    const prof = loadUserProfile();
+                    renderProfileHeader(prof);
+                    renderSettingsForm(prof);
+                    renderStats();
+                    renderRentals();
+                    renderWishlist();
+                    if (typeof switchTab === "function") switchTab("overview");
+                }
             });
         });
 
@@ -1825,6 +2203,7 @@
             const price = card.dataset.price || card.querySelector(".fprice")?.textContent.trim() || "₱4,500";
             const rentals = card.dataset.rentals || card.querySelector(".frentals")?.textContent.trim() || "50+ Rentals";
             const imgSrc = card.dataset.img || card.querySelector("img")?.getAttribute("src") || "./images/iceempress.png";
+            const subKey = card.dataset.subKey || "ice";
 
             pdMainImage.src = imgSrc;
             pdMainImage.alt = `${title} - ${subtitle}`;
@@ -1837,11 +2216,23 @@
             pdSize.textContent = card.dataset.size || "One size fits all";
             pdExtraDetails.textContent = card.dataset.extra || "Crafted with premium couture fabrics and hand-finished details for formal occasions.";
 
+            // Store subKey on wishlist button for later use
+            pdWishlistBtn.dataset.subKey = subKey;
+
             // Reset Read More & Dots state
             pdExtraDetails.classList.add("pd-extra-hidden");
             pdReadMoreBtn.setAttribute("aria-expanded", "false");
             pdReadMoreBtn.innerHTML = 'Read more <span class="chevron">&or;</span>';
             pdDots.forEach((dot, idx) => dot.classList.toggle("active", idx === 0));
+
+            // Update wishlist button state based on current wishlist
+            const wishlist = loadWishlist();
+            const productIds = { ice: 1, midnight: 2, teal: 3, crimson: 4 };
+            const itemId = productIds[subKey] || 1;
+            const isInWishlist = wishlist.some(item => item.id === itemId);
+            pdWishlistBtn.classList.toggle("wishlisted", isInWishlist);
+            const heartSpan = pdWishlistBtn.querySelector(".heart-icon");
+            if (heartSpan) heartSpan.innerHTML = isInWishlist ? "&#9829;" : "&#9825;";
 
             hideAllMainViews();
             productDetailsView.classList.remove("tab-content-hidden");
@@ -1891,6 +2282,48 @@
             const isSaved = pdWishlistBtn.classList.toggle("wishlisted");
             const heartSpan = pdWishlistBtn.querySelector(".heart-icon");
             heartSpan.innerHTML = isSaved ? "&#9829;" : "&#9825;";
+
+            // Get current product data from product details view
+            const title = pdTitle.textContent.trim();
+            const subtitle = pdSubtitle.textContent.trim();
+            const priceText = pdPrice.textContent.trim().replace(/[^\d]/g, "");
+            const price = parseInt(priceText, 10) || 4500;
+            const imgSrc = pdMainImage.src;
+            const subKey = pdWishlistBtn.dataset.subKey || "ice";
+
+            // Need to get the card ID - use a consistent ID based on subKey
+            const productIds = { ice: 1, midnight: 2, teal: 3, crimson: 4 };
+            const itemId = productIds[subKey] || Date.now();
+
+            if (isSaved) {
+                // Add to wishlist
+                const wishlist = loadWishlist();
+                const exists = wishlist.some(item => item.id === itemId);
+                if (!exists) {
+                    wishlist.push({
+                        id: itemId,
+                        title,
+                        subtitle,
+                        price,
+                        img: imgSrc,
+                        subKey
+                    });
+                    saveWishlist(wishlist);
+                    showToast("Added to wishlist!", "success");
+                }
+            } else {
+                // Remove from wishlist
+                removeFromWishlist(itemId);
+            }
+
+            // Update wishlist button states on product cards
+            updateWishlistButtonStates();
+            renderStats();
+
+            // If profile modal is open, refresh wishlist panel
+            if (!profileModal.classList.contains("utility-modal-hidden")) {
+                renderWishlist();
+            }
         });
 
         // ==========================================
@@ -2323,6 +2756,538 @@
         if (drConfirmBookingBtn) {
             drConfirmBookingBtn.addEventListener("click", openBookingConfirmation);
         }
+
+        // ==========================================
+        // PROFILE MODAL LOGIC
+        // ==========================================
+        const profileModal = document.getElementById("profile-modal");
+        const profileTabBtns = profileModal.querySelectorAll(".profile-tab-btn");
+        const profileTabPanels = profileModal.querySelectorAll(".profile-tab-panel");
+
+        // User data storage key
+        const USER_DATA_KEY = "zappy-user-profile";
+        const WISHLIST_KEY = "zappy-wishlist";
+        const RENTALS_KEY = "zappy-rentals";
+
+        // Default user profile
+        const defaultProfile = {
+            fullname: "User",
+            email: "user@example.com",
+            mobile: "",
+            address: "",
+            updates: true,
+            promos: true,
+            language: "en"
+        };
+
+        // Sample rental data for prototype
+        const sampleRentals = [
+            {
+                id: "rental-1",
+                title: "Ice Empress",
+                subtitle: "Silver Couture Evening Gown",
+                img: "./images/iceempress.png",
+                subKey: "ice",
+                status: "approved",
+                statusLabel: "Approved & Preparing",
+                progress: [
+                    { label: "Booking Confirmed", date: "Oct 1, 2026", completed: true },
+                    { label: "Approved & Preparing", date: "Oct 5, 2026", completed: true, active: true },
+                    { label: "Ready for Pickup", date: "Oct 15, 2026", completed: false },
+                    { label: "Rented / In Use", date: "Oct 16-18, 2026", completed: false },
+                    { label: "Returned & Deposit Refunded", date: "Oct 19, 2026", completed: false }
+                ],
+                eventDate: "Oct 16-18, 2026"
+            },
+            {
+                id: "rental-2",
+                title: "Midnight Royalty",
+                subtitle: "Midnight Blue Couture Evening Gown",
+                img: "./images/midnightroyalty.png",
+                subKey: "midnight",
+                status: "confirmed",
+                statusLabel: "Booking Confirmed",
+                progress: [
+                    { label: "Booking Confirmed", date: "Oct 10, 2026", completed: true, active: true },
+                    { label: "Approved & Preparing", date: "TBD", completed: false },
+                    { label: "Ready for Pickup", date: "TBD", completed: false },
+                    { label: "Rented / In Use", date: "TBD", completed: false },
+                    { label: "Returned & Deposit Refunded", date: "TBD", completed: false }
+                ],
+                eventDate: "Nov 5-7, 2026"
+            }
+        ];
+
+        // Load user profile from localStorage
+        function loadUserProfile() {
+            try {
+                const stored = localStorage.getItem(USER_DATA_KEY);
+                return stored ? { ...defaultProfile, ...JSON.parse(stored) } : defaultProfile;
+            } catch {
+                return defaultProfile;
+            }
+        }
+
+        // Save user profile to localStorage
+        function saveUserProfile(profile) {
+            try {
+                localStorage.setItem(USER_DATA_KEY, JSON.stringify(profile));
+            } catch (e) {
+                console.error("Failed to save user profile:", e);
+            }
+        }
+
+        // Load wishlist from localStorage
+        function loadWishlist() {
+            try {
+                const stored = localStorage.getItem(WISHLIST_KEY);
+                return stored ? JSON.parse(stored) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        // Save wishlist to localStorage
+        function saveWishlist(wishlist) {
+            try {
+                localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+            } catch (e) {
+                console.error("Failed to save wishlist:", e);
+            }
+        }
+
+        // Load rentals from localStorage
+        function loadRentals() {
+            try {
+                const stored = localStorage.getItem(RENTALS_KEY);
+                return stored ? JSON.parse(stored) : sampleRentals;
+            } catch {
+                return sampleRentals;
+            }
+        }
+
+        // Save rentals to localStorage
+        function saveRentals(rentals) {
+            try {
+                localStorage.setItem(RENTALS_KEY, JSON.stringify(rentals));
+            } catch (e) {
+                console.error("Failed to save rentals:", e);
+            }
+        }
+
+        // Render profile header
+        function renderProfileHeader(profile) {
+            document.getElementById("profile-display-name").textContent = profile.fullname || "User";
+            document.getElementById("profile-display-email").textContent = profile.email || "user@example.com";
+        }
+
+        // Render stats
+        function renderStats() {
+            const wishlist = loadWishlist();
+            const rentals = loadRentals().filter(r => r.status !== "returned");
+            document.getElementById("stat-wishlist-count").textContent = wishlist.length;
+            document.getElementById("stat-rentals-count").textContent = rentals.length;
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            profileTabBtns.forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                btn.classList.toggle("active", isActive);
+                btn.setAttribute("aria-selected", isActive);
+            });
+            profileTabPanels.forEach(panel => {
+                const isActive = panel.id === `panel-${tabName}`;
+                panel.classList.toggle("active", isActive);
+                panel.hidden = !isActive;
+            });
+        }
+
+        profileTabBtns.forEach(btn => {
+            btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // Render rentals panel
+        function renderRentals() {
+            const rentals = loadRentals();
+            const container = document.getElementById("rentals-list");
+            const emptyState = document.getElementById("rentals-empty");
+
+            if (rentals.length === 0) {
+                container.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            container.innerHTML = rentals.map(rental => `
+                <article class="rental-card" data-id="${rental.id}">
+                    <div class="rental-card-header">
+                        <img src="${rental.img}" alt="${rental.title}" class="rental-thumb">
+                        <div class="rental-title-block">
+                            <h4 class="rental-title">${rental.title}</h4>
+                            <p class="rental-subtitle">${rental.subtitle}</p>
+                        </div>
+                        <span class="rental-status-badge status-${rental.status}">${rental.statusLabel}</span>
+                    </div>
+                    <div class="rental-progress">
+                        <div class="progress-tracker">
+                            ${rental.progress.map((step, idx) => `
+                                <div class="progress-step ${step.completed ? 'completed' : ''} ${step.active ? 'active' : ''}">
+                                    <div class="step-indicator">${idx + 1}</div>
+                                    <div class="step-content">
+                                        <div class="step-label">${step.label}</div>
+                                        <div class="step-date">${step.date}</div>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                    <div class="rental-actions">
+                        <button type="button" class="rental-action-btn primary view-gown-btn" data-id="${rental.id}">View Gown</button>
+                        <button type="button" class="rental-action-btn secondary contact-support-btn" data-id="${rental.id}">Contact Support</button>
+                    </div>
+                </article>
+            `).join("");
+
+            // Add event listeners for rental actions
+            container.querySelectorAll(".view-gown-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    const rentalId = e.target.dataset.id;
+                    const rental = rentals.find(r => r.id === rentalId);
+                    if (rental) {
+                        openProductDetails(rental);
+                        closeUtilityModal(profileModal);
+                    }
+                });
+            });
+
+            container.querySelectorAll(".contact-support-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    showToast("Opening support chat...", "info");
+                    // Trigger chat modal
+                    const chatModal = document.getElementById("chat-modal");
+                    if (chatModal) {
+                        chatModal.classList.remove("chat-modal-hidden");
+                        chatModal.setAttribute("aria-hidden", "false");
+                    }
+                    closeUtilityModal(profileModal);
+                });
+            });
+        }
+
+        // Render wishlist panel
+        function renderWishlist() {
+            const wishlist = loadWishlist();
+            const container = document.getElementById("wishlist-grid");
+            const emptyState = document.getElementById("wishlist-empty");
+            const countEl = document.getElementById("wishlist-count");
+
+            countEl.textContent = `(${wishlist.length} ${wishlist.length === 1 ? "item" : "items"})`;
+
+            if (wishlist.length === 0) {
+                container.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            container.innerHTML = wishlist.map(item => `
+                <article class="wishlist-item" data-id="${item.id}">
+                    <img src="${item.img}" alt="${item.title}" class="wishlist-thumb">
+                    <div class="wishlist-info">
+                        <h4 class="wishlist-title">${item.title}</h4>
+                        <p class="wishlist-subtitle">${item.subtitle}</p>
+                        <span class="wishlist-price">₱${item.price.toLocaleString()}</span>
+                    </div>
+                    <div class="wishlist-actions">
+                        <button type="button" class="wishlist-action-btn view" data-id="${item.id}">View Gown</button>
+                        <button type="button" class="wishlist-action-btn remove" data-id="${item.id}">Remove</button>
+                    </div>
+                </article>
+            `).join("");
+
+            // Add event listeners
+            container.querySelectorAll(".wishlist-action-btn.view").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    const itemId = Number(e.target.dataset.id);
+                    const item = wishlist.find(i => i.id === itemId);
+                    if (item) {
+                        openProductDetails(item);
+                        closeUtilityModal(profileModal);
+                    }
+                });
+            });
+
+            container.querySelectorAll(".wishlist-action-btn.remove").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    const itemId = Number(e.target.dataset.id);
+                    removeFromWishlist(itemId);
+                });
+            });
+        }
+
+        // Remove from wishlist
+        function removeFromWishlist(itemId) {
+            let wishlist = loadWishlist();
+            wishlist = wishlist.filter(item => item.id !== itemId);
+            saveWishlist(wishlist);
+            renderWishlist();
+            renderStats();
+            updateWishlistButtonStates();
+            showToast("Removed from wishlist", "success");
+        }
+
+        // Update wishlist button states on product cards
+        function updateWishlistButtonStates() {
+            const wishlist = loadWishlist();
+            const wishlistIds = new Set(wishlist.map(item => item.id));
+
+            document.querySelectorAll(".product-card").forEach(card => {
+                const cardId = Number(card.dataset.id);
+                const wishlistBtn = card.querySelector(".pd-wishlist-btn");
+                if (wishlistBtn) {
+                    if (wishlistIds.has(cardId)) {
+                        wishlistBtn.classList.add("wishlisted");
+                        const heartSpan = wishlistBtn.querySelector(".heart-icon");
+                        if (heartSpan) heartSpan.innerHTML = "&#9829;";
+                    } else {
+                        wishlistBtn.classList.remove("wishlisted");
+                        const heartSpan = wishlistBtn.querySelector(".heart-icon");
+                        if (heartSpan) heartSpan.innerHTML = "&#9825;";
+                    }
+                }
+            });
+        }
+
+        // Render settings form
+        function renderSettingsForm(profile) {
+            document.getElementById("setting-fullname").value = profile.fullname || "";
+            document.getElementById("setting-email").value = profile.email || "";
+            document.getElementById("setting-mobile").value = profile.mobile || "";
+            document.getElementById("setting-address").value = profile.address || "";
+            document.getElementById("setting-updates").checked = profile.updates !== false;
+            document.getElementById("setting-promos").checked = profile.promos !== false;
+            document.getElementById("setting-language").value = profile.language || "en";
+        }
+
+        // Settings form submission
+        const settingsForm = document.getElementById("account-settings-form");
+        settingsForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const formData = new FormData(settingsForm);
+            const profile = {
+                fullname: formData.get("fullname").trim(),
+                email: formData.get("email").trim(),
+                mobile: formData.get("mobile").trim(),
+                address: formData.get("address").trim(),
+                updates: formData.get("updates") === "on",
+                promos: formData.get("promos") === "on",
+                language: formData.get("language")
+            };
+
+            // Basic validation
+            if (!profile.fullname) {
+                showToast("Full name is required", "error");
+                return;
+            }
+            if (!profile.email || !profile.email.includes("@")) {
+                showToast("Valid email is required", "error");
+                return;
+            }
+
+            saveUserProfile(profile);
+            renderProfileHeader(profile);
+            showToast("Changes saved successfully!", "success");
+
+            // If language changed, apply it
+            if (profile.language !== (loadUserProfile().language || "en")) {
+                translatePage(profile.language);
+            }
+        });
+
+        // Cancel button resets form
+        document.getElementById("settings-cancel-btn").addEventListener("click", () => {
+            const profile = loadUserProfile();
+            renderSettingsForm(profile);
+        });
+
+        // Logout button
+        document.getElementById("logout-btn").addEventListener("click", () => {
+            if (confirm("Are you sure you want to log out?")) {
+                localStorage.removeItem(USER_DATA_KEY);
+                localStorage.removeItem(WISHLIST_KEY);
+                localStorage.removeItem(RENTALS_KEY);
+                // Reset to defaults
+                const profile = defaultProfile;
+                saveUserProfile(profile);
+                renderProfileHeader(profile);
+                renderSettingsForm(profile);
+                renderWishlist();
+                renderRentals();
+                renderStats();
+                updateWishlistButtonStates();
+                closeUtilityModal(profileModal);
+                showToast("Logged out successfully", "success");
+            }
+        });
+
+        // Delete account button
+        document.getElementById("delete-account-btn").addEventListener("click", () => {
+            if (confirm("This will permanently delete your account and all data. Are you sure?")) {
+                if (confirm("This action cannot be undone. Confirm deletion?")) {
+                    localStorage.removeItem(USER_DATA_KEY);
+                    localStorage.removeItem(WISHLIST_KEY);
+                    localStorage.removeItem(RENTALS_KEY);
+                    const profile = defaultProfile;
+                    saveUserProfile(profile);
+                    renderProfileHeader(profile);
+                    renderSettingsForm(profile);
+                    renderWishlist();
+                    renderRentals();
+                    renderStats();
+                    updateWishlistButtonStates();
+                    closeUtilityModal(profileModal);
+                    showToast("Account deleted", "success");
+                }
+            }
+        });
+
+        // Quick action buttons
+        document.getElementById("qa-browse-gowns").addEventListener("click", () => {
+            closeUtilityModal(profileModal);
+            hideAllMainViews();
+            document.getElementById("home-catalog-view").classList.remove("tab-content-hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.getElementById("qa-view-cart").addEventListener("click", () => {
+            closeUtilityModal(profileModal);
+            openCartView();
+        });
+
+        document.getElementById("qa-contact-support").addEventListener("click", () => {
+            closeUtilityModal(profileModal);
+            const chatModal = document.getElementById("chat-modal");
+            if (chatModal) {
+                chatModal.classList.remove("chat-modal-hidden");
+                chatModal.setAttribute("aria-hidden", "false");
+            }
+        });
+
+        document.getElementById("qa-help").addEventListener("click", () => {
+            closeUtilityModal(profileModal);
+            openUtilityModal(document.getElementById("help-modal"));
+        });
+
+        // Browse from empty states
+        document.getElementById("browse-from-empty").addEventListener("click", () => {
+            closeUtilityModal(profileModal);
+            hideAllMainViews();
+            document.getElementById("home-catalog-view").classList.remove("tab-content-hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.getElementById("browse-from-wishlist").addEventListener("click", () => {
+            closeUtilityModal(profileModal);
+            hideAllMainViews();
+            document.getElementById("home-catalog-view").classList.remove("tab-content-hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Toast notification
+        function showToast(message, type = "info") {
+            let toast = document.querySelector(".toast");
+            if (!toast) {
+                toast = document.createElement("div");
+                toast.className = "toast";
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            toast.className = `toast ${type === "success" ? "success" : type === "error" ? "error" : ""}`;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        // Initialize profile modal when opened
+        const originalOpenUtilityModal = window.openUtilityModal;
+        window.openUtilityModal = function(modal) {
+            originalOpenUtilityModal(modal);
+            if (modal === profileModal) {
+                const profile = loadUserProfile();
+                renderProfileHeader(profile);
+                renderSettingsForm(profile);
+                renderStats();
+                renderRentals();
+                renderWishlist();
+                switchTab("overview");
+            }
+        };
+
+        // Initialize on first load
+        const profile = loadUserProfile();
+        renderProfileHeader(profile);
+        renderSettingsForm(profile);
+        renderStats();
+        renderRentals();
+        renderWishlist();
+
+        // Hook into wishlist button on product details
+        const originalPdWishlistHandler = pdWishlistBtn?.onclick;
+        pdWishlistBtn?.addEventListener("click", () => {
+            setTimeout(() => {
+                updateWishlistButtonStates();
+                renderStats();
+                if (!profileModal.classList.contains("utility-modal-hidden")) {
+                    renderWishlist();
+                }
+            }, 0);
+        });
+
+        // Hook into "Move to my likes" in cart
+        document.addEventListener("click", (e) => {
+            if (e.target.matches(".cart-item-delete, .cart-delete-selected") ||
+                e.target.closest(".cart-item-delete, .cart-delete-selected")) {
+                setTimeout(() => {
+                    renderStats();
+                }, 0);
+            }
+        });
+
+        // Hook into booking confirmation to add to rentals
+        const originalOpenBookingConfirmation = openBookingConfirmation;
+        window.openBookingConfirmation = function() {
+            const bookedItems = cartItems.filter(i => i.selected);
+            if (bookedItems.length > 0) {
+                const rentals = loadRentals();
+                bookedItems.forEach(item => {
+                    const newRental = {
+                        id: `rental-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                        title: item.title,
+                        subtitle: item.subtitle,
+                        img: item.img,
+                        subKey: item.subKey,
+                        status: "confirmed",
+                        statusLabel: "Booking Confirmed",
+                        progress: [
+                            { label: "Booking Confirmed", date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }), completed: true, active: true },
+                            { label: "Approved & Preparing", date: "TBD", completed: false },
+                            { label: "Ready for Pickup", date: "TBD", completed: false },
+                            { label: "Rented / In Use", date: item.date, completed: false },
+                            { label: "Returned & Deposit Refunded", date: "TBD", completed: false }
+                        ],
+                        eventDate: item.date
+                    };
+                    rentals.push(newRental);
+                });
+                saveRentals(rentals);
+                renderStats();
+                if (!profileModal.classList.contains("utility-modal-hidden")) {
+                    renderRentals();
+                }
+            }
+            originalOpenBookingConfirmation();
+        };
 
         // Apply translation on load — after all view variables and functions are initialized
         try {
