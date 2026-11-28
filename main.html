@@ -1175,6 +1175,7 @@
                     <span class="chat-title">ZappyCreations</span>
                 </div>
                 <div class="chat-header-actions">
+                    <button type="button" aria-label="Toggle Text-to-Speech" id="chat-tts-btn" class="chat-icon-btn icon-placeholder-tts" aria-pressed="false">🔊</button>
                     <button type="button" aria-label="Expand Chat" id="chat-expand-btn" class="chat-icon-btn icon-placeholder-expand" aria-pressed="false"></button>
                     <button type="button" aria-label="Close Chat" id="chat-close-btn" class="chat-icon-btn icon-placeholder-close"></button>
                 </div>
@@ -1183,7 +1184,7 @@
             <div class="chat-body">
                 <div class="message-row bot-row">
                     <img src="./images/logo.png" alt="Bot Avatar" class="chat-avatar-small">
-                    <div class="chat-bubble bot-bubble">
+                    <div class="chat-bubble bot-bubble" data-tts-text="Hi! I'm ZappyCreations' automated assistant. Ask me about rentals, prices, or contacting the business.">
                         Hi! I'm ZappyCreations' automated assistant. Ask me about rentals, prices, or contacting the business.
                     </div>
                 </div>
@@ -1199,6 +1200,7 @@
             </div>
 
             <form class="chat-footer" id="chat-form">
+                <button type="button" aria-label="Toggle Voice-to-Text" id="chat-stt-btn" class="chat-icon-btn icon-placeholder-mic" aria-pressed="false">🎙️</button>
                 <input type="text" id="chat-input" placeholder="Ask something..." aria-label="Type your message" autocomplete="off">
                 <button type="submit" aria-label="Send message" class="send-btn icon-placeholder-arrow"></button>
             </form>
@@ -2064,7 +2066,47 @@
         const chatBody = document.querySelector(".chat-body");
         const chatForm = document.getElementById("chat-form");
         const chatInput = document.getElementById("chat-input");
-        const chatExpandBtn = document.getElementById("chat-expand-btn");
+        const chatTtsBtn = document.getElementById("chat-tts-btn");
+        const chatSttBtn = document.getElementById("chat-stt-btn");
+        let isTtsEnabled = false;
+
+        // TTS Logic
+        function speakMessage(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        if (chatTtsBtn) {
+            chatTtsBtn.addEventListener("click", () => {
+                isTtsEnabled = !isTtsEnabled;
+                chatTtsBtn.setAttribute("aria-pressed", String(isTtsEnabled));
+                chatTtsBtn.textContent = isTtsEnabled ? "🔊" : "🔇";
+                showToast(isTtsEnabled ? "TTS Enabled" : "TTS Disabled", "info");
+            });
+        }
+
+        // STT Logic
+        if (chatSttBtn) {
+            chatSttBtn.addEventListener("click", () => {
+                if ('webkitSpeechRecognition' in window) {
+                    const recognition = new webkitSpeechRecognition();
+                    recognition.lang = 'en-US';
+                    recognition.onstart = () => showToast("Listening...", "info");
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        chatInput.value = transcript;
+                    };
+                    recognition.onerror = (err) => showToast("Error: " + err.error, "error");
+                    recognition.start();
+                } else {
+                    showToast("Speech recognition not supported", "error");
+                }
+            });
+        }
+
         const suggestedPrompts = document.querySelector(".suggested-prompts");
 
         function getChatReply(message) {
@@ -2127,6 +2169,9 @@
             const bubble = document.createElement("div");
             bubble.className = `chat-bubble ${sender}-bubble`;
             bubble.textContent = message;
+            if (isTtsEnabled && sender === "bot") {
+                speakMessage(message);
+            }
             row.appendChild(bubble);
             chatBody.appendChild(row);
             chatBody.scrollTop = chatBody.scrollHeight;

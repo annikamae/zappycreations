@@ -3288,6 +3288,25 @@ footer a {
     content: "✕";
 }
 
+.icon-placeholder-tts, .icon-placeholder-mic {
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.icon-placeholder-tts[aria-pressed="true"], .icon-placeholder-mic[aria-pressed="true"] {
+    color: #D3B300;
+    transform: scale(1.1);
+}
+
+.chat-footer #chat-stt-btn {
+    color: #666;
+    margin-right: 4px;
+}
+
+.chat-footer #chat-stt-btn:hover {
+    color: #D3B300;
+}
+
 .icon-placeholder-arrow::before {
     content: "→";
 }
