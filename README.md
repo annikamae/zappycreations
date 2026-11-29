@@ -85,4 +85,4 @@ cmsc3/
 - JavaScript
 - [Albert Sans](https://fonts.google.com/specimen/Albert+Sans) via Google Fonts
 
-Created as a CMSC 3 final project.
+Created as a CMSC 3 final project submitted by Pasaje and Patron of UPMin 1-BSCS.
