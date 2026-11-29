@@ -10,6 +10,36 @@
     <title>ZappyCreations | Home</title>
 </head>
 <body>
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-label="Sign in or sign up">
+        <div class="auth-container">
+            <div class="auth-logo-wrap">
+                <img src="./images/logo.png" alt="ZappyCreations" class="auth-logo">
+                <h2 class="auth-brand">ZappyCreations</h2>
+            </div>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
+                <button type="button" class="auth-tab" data-auth-tab="signup">Sign Up</button>
+            </div>
+            <form id="login-form" class="auth-form" data-auth-view="login">
+                <h3>Welcome back</h3>
+                <p class="auth-sub">Sign in to your account to continue</p>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="auth-submit">Login</button>
+                <p class="auth-switch">Don't have an account? <a href="#" data-switch="signup">Sign up</a></p>
+            </form>
+            <form id="signup-form" class="auth-form hidden" data-auth-view="signup">
+                <h3>Create account</h3>
+                <p class="auth-sub">Join ZappyCreations to start renting</p>
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="auth-submit">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" data-switch="login">Login</a></p>
+            </form>
+        </div>
+    </div>
 
     <!-- Header Navigation -->
     <header id="header-nav">
@@ -2107,6 +2137,56 @@
             });
         }
 
+        // Auth Modal Logic
+        const authModal = document.getElementById("auth-modal");
+        const authTabs = document.querySelectorAll(".auth-tab");
+        const authForms = document.querySelectorAll(".auth-form");
+        const authSwitches = document.querySelectorAll("[data-switch]");
+
+        function showAuthTab(tab) {
+            authTabs.forEach(t => t.classList.toggle("active", t.dataset.authTab === tab));
+            authForms.forEach(f => f.classList.toggle("hidden", f.dataset.authView !== tab));
+        }
+
+        authTabs.forEach(tab => {
+            tab.addEventListener("click", () => showAuthTab(tab.dataset.authTab));
+        });
+
+        authSwitches.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                showAuthTab(link.dataset.switch);
+            });
+        });
+
+        document.getElementById("login-form")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            try {
+                const email = e.target.email.value;
+                localStorage.setItem("zappy-user", JSON.stringify({ email, name: "User" }));
+                authModal.classList.add("hidden");
+                showToast("Logged in successfully", "success");
+            } catch (err) {
+                console.error("Login submit error:", err);
+            }
+        });
+
+        document.getElementById("signup-form")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            try {
+                const name = e.target.name.value;
+                const email = e.target.email.value;
+                localStorage.setItem("zappy-user", JSON.stringify({ name, email }));
+                authModal.classList.add("hidden");
+                showToast("Account created", "success");
+            } catch (err) {
+                console.error("Signup submit error:", err);
+            }
+        });
+
+        // Show on load if not logged in
+        // Auth modal is now controlled by login/signup actions; no automatic display on load
+
         const suggestedPrompts = document.querySelector(".suggested-prompts");
 
         function getChatReply(message) {
@@ -3255,7 +3335,7 @@
         }
 
         // Initialize profile modal when opened
-        const originalOpenUtilityModal = window.openUtilityModal;
+        const originalOpenUtilityModal = openUtilityModal;
         window.openUtilityModal = function(modal) {
             originalOpenUtilityModal(modal);
             if (modal === profileModal) {
