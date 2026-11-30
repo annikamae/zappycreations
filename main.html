@@ -178,6 +178,11 @@
         </div>
         <div id="filter-backdrop" class="filter-backdrop-hidden"></div>
 
+        <!-- Cross-tab filter notification (shown when results exist in the non-active section) -->
+        <p id="filter-cross-tab-notice" class="filter-cross-tab-notice hidden" style="text-align:center;padding:10px 0;color:#666;font-style:italic;">
+            Results found in <span id="filter-cross-tab-section-name"></span>. Switch tabs to view them.
+        </p>
+
         <!-- Featured Product Catalog -->
         <section aria-label="Featured Product Catalog" id="products-wrapper">
             <div class="products-carousel-container">
@@ -1442,7 +1447,8 @@
                         data-img="./images/crimsonroyalty.png"
                         data-color="Crimson Red"
                         data-material="Silk mikado, fine tulle, ruby crystals"
-                        data-size="One size fits all">
+                        data-size="One size fits all"
+                        data-sub-key="feat-crimson">
                         <img src="./images/crimsonroyalty.png" alt="Crimson Royalty">
                         <div class="product-info">
                             <h6>Crimson Royalty</h6>
@@ -1462,7 +1468,8 @@
                         data-img="./images/midnightroyalty.png"
                         data-color="Midnight Blue"
                         data-material="Velvet, tulle, sequin appliqués"
-                        data-size="Small to Large">
+                        data-size="Small to Large"
+                        data-sub-key="feat-midnight">
                         <img src="./images/midnightroyalty.png" alt="Midnight Royalty">
                         <div class="product-info">
                             <h6>Midnight Royalty</h6>
@@ -1482,7 +1489,8 @@
                         data-img="./images/tealmermaid.png"
                         data-color="Teal & Silver"
                         data-material="Stretch satin, organza, glass beads"
-                        data-size="Small to Medium">
+                        data-size="Small to Medium"
+                        data-sub-key="feat-teal">
                         <img src="./images/tealmermaid.png" alt="Teal Mermaid">
                         <div class="product-info">
                             <h6>Teal Mermaid</h6>
@@ -4563,28 +4571,28 @@
             if (emptyFeatured) emptyFeatured.classList.toggle("hidden", featuredVisible > 0 || !hasActive);
             if (emptyCollections) emptyCollections.classList.toggle("hidden", catalogVisible > 0 || !hasActive);
 
-            // Auto-switch tabs: if the active tab's section has no visible cards but the other does,
-            // switch to the section that has results so the user actually sees something.
+            // Cross-tab filter notification: when the active tab's section has no visible
+            // results but the other section does, notify the user instead of auto-switching tabs.
             const featuredTab = document.getElementById("featured");
             const collectionsTab = document.getElementById("collections");
-            const featuredWrapper = document.getElementById("products-wrapper");
-            const collectionsWrapper = document.getElementById("collections-wrapper");
+            const crossTabNotice = document.getElementById("filter-cross-tab-notice");
+            const crossTabSectionName = document.getElementById("filter-cross-tab-section-name");
 
             const featuredActive = featuredTab && featuredTab.classList.contains("active-tab");
             const collectionsActive = collectionsTab && collectionsTab.classList.contains("active-tab");
 
-            if (hasActive) {
-                if (featuredActive && featuredVisible === 0 && catalogVisible > 0 && collectionsWrapper) {
-                    featuredTab.classList.remove("active-tab");
-                    collectionsTab.classList.add("active-tab");
-                    featuredWrapper.classList.add("tab-content-hidden");
-                    collectionsWrapper.classList.remove("tab-content-hidden");
-                } else if (collectionsActive && catalogVisible === 0 && featuredVisible > 0 && featuredWrapper) {
-                    collectionsTab.classList.remove("active-tab");
-                    featuredTab.classList.add("active-tab");
-                    collectionsWrapper.classList.add("tab-content-hidden");
-                    featuredWrapper.classList.remove("tab-content-hidden");
+            if (hasActive && crossTabNotice && crossTabSectionName) {
+                if (featuredActive && featuredVisible === 0 && catalogVisible > 0) {
+                    crossTabSectionName.textContent = "the Collections catalog";
+                    crossTabNotice.classList.remove("hidden");
+                } else if (collectionsActive && catalogVisible === 0 && featuredVisible > 0) {
+                    crossTabSectionName.textContent = "the Featured catalog";
+                    crossTabNotice.classList.remove("hidden");
+                } else {
+                    crossTabNotice.classList.add("hidden");
                 }
+            } else if (crossTabNotice) {
+                crossTabNotice.classList.add("hidden");
             }
 
             closeFilterPanel();
