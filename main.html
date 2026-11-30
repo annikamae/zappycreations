@@ -41,6 +41,20 @@
         </div>
     </div>
 
+    <!-- Info Modal (About / Privacy / Terms / Copyright) -->
+    <div id="info-modal" class="utility-modal utility-modal-hidden" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="utility-panel" style="max-width: 600px;">
+            <div class="utility-header">
+                <div>
+                    <p class="utility-eyebrow">INFORMATION</p>
+                    <h2 id="info-modal-title">About Us</h2>
+                </div>
+                <button type="button" class="utility-close" data-modal-close aria-label="Close">&times;</button>
+            </div>
+            <div id="info-modal-body" class="utility-description"></div>
+        </div>
+    </div>
+
     <!-- Header Navigation -->
     <header id="header-nav">
         <aside aria-label="Announcement" id="tagline">
@@ -100,7 +114,7 @@
                     <div class="active-indicator"></div>
                 </div>
                 <div id="collections" class="tab-item">
-                    <button aria-label="Switch to Collections category" data-t="collections">COLLECTIONS</button>
+                    <button aria-label="Switch to Collections category" data-t="collections">Collections</button>
                     <div class="active-indicator"></div>
                 </div>
             </div>
@@ -218,10 +232,10 @@
                     <h3 class="collection-title">OCTOBER COLLECTION</h3>
                     <div class="products-grid">
                         <article class="product-card">
-                            <img src="" alt="October Dress 1 Placeholder" class="image-placeholder">
+                            <img src="./images/iceempress.png" alt="Silver Moonlight Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Silver Moonlight Gown</h6>
+                                <p>Elegant silver evening gown with hand-beaded crystal details and off-shoulder sleeves.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,200</p>
                                     <p class="frentals">30+ Rentals</p>
@@ -229,10 +243,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="October Dress 2 Placeholder" class="image-placeholder">
+                            <img src="./images/tealmermaid.png" alt="Teal Ocean Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Teal Ocean Gown</h6>
+                                <p>Flowing teal satin gown with silver beadwork and cascading organza ruffles.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,800</p>
                                     <p class="frentals">45+ Rentals</p>
@@ -240,10 +254,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="October Dress 3 Placeholder" class="image-placeholder">
+                            <img src="./images/midnightroyalty.png" alt="Midnight Velvet Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Midnight Velvet Gown</h6>
+                                <p>Deep navy velvet evening gown with structured sweetheart neckline and starlight embroidery.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱3,900</p>
                                     <p class="frentals">60+ Rentals</p>
@@ -251,10 +265,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="October Dress 4 Placeholder" class="image-placeholder">
+                            <img src="./images/crimsonroyalty.png" alt="Crimson Sunset Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Crimson Sunset Gown</h6>
+                                <p>Striking red crystal-encrusted gown with dramatic layered ballroom skirt.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱5,000</p>
                                     <p class="frentals">25+ Rentals</p>
@@ -269,10 +283,10 @@
                     <h3 class="collection-title">WINTER COLLECTION</h3>
                     <div class="products-grid">
                         <article class="product-card">
-                            <img src="" alt="Winter Dress 1 Placeholder" class="image-placeholder">
+                            <img src="./images/midnightroyalty.png" alt="Winter Star Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Winter Star Gown</h6>
+                                <p>Luxurious midnight blue gown with shimmering silver sequin appliqués.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,600</p>
                                     <p class="frentals">40+ Rentals</p>
@@ -280,10 +294,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="Winter Dress 2 Placeholder" class="image-placeholder">
+                            <img src="./images/iceempress.png" alt="Frozen Elegance Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Frozen Elegance Gown</h6>
+                                <p>Crystal-encrusted silver gown with a dramatic sweeping satin train.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱5,200</p>
                                     <p class="frentals">85+ Rentals</p>
@@ -291,10 +305,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="Winter Dress 3 Placeholder" class="image-placeholder">
+                            <img src="./images/crimsonroyalty.png" alt="Ruby Snow Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Ruby Snow Gown</h6>
+                                <p>Statement red gown with ruby-toned crystals and a structured velvet bodice.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,100</p>
                                     <p class="frentals">55+ Rentals</p>
@@ -302,10 +316,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="Winter Dress 4 Placeholder" class="image-placeholder">
+                            <img src="./images/tealmermaid.png" alt="Ice Blue Ruffle Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Ice Blue Ruffle Gown</h6>
+                                <p>Form-fitting mermaid gown with cascading organza ruffles in frosty teal.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,700</p>
                                     <p class="frentals">70+ Rentals</p>
@@ -320,10 +334,10 @@
                     <h3 class="collection-title">SEPTEMBER COLLECTION</h3>
                     <div class="products-grid">
                         <article class="product-card">
-                            <img src="" alt="September Dress 1 Placeholder" class="image-placeholder">
+                            <img src="./images/tealmermaid.png" alt="Autumn Teal Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Autumn Teal Gown</h6>
+                                <p>Stretch satin mermaid gown with glass bead accents and organza layers.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱3,800</p>
                                     <p class="frentals">90+ Rentals</p>
@@ -331,10 +345,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="September Dress 2 Placeholder" class="image-placeholder">
+                            <img src="./images/crimsonroyalty.png" alt="Regal Crimson Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Regal Crimson Gown</h6>
+                                <p>Silk mikado gown featuring ruby crystal embellishments and a dramatic flair.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,300</p>
                                     <p class="frentals">65+ Rentals</p>
@@ -342,10 +356,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="September Dress 3 Placeholder" class="image-placeholder">
+                            <img src="./images/iceempress.png" alt="Silver Serenity Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Silver Serenity Gown</h6>
+                                <p>Hand-beaded silver couture gown with fine mesh and silk detailing.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,500</p>
                                     <p class="frentals">50+ Rentals</p>
@@ -353,10 +367,10 @@
                             </div>
                         </article>
                         <article class="product-card">
-                            <img src="" alt="September Dress 4 Placeholder" class="image-placeholder">
+                            <img src="./images/midnightroyalty.png" alt="Twilight Majesty Gown" class="image-placeholder">
                             <div class="product-info">
-                                <h6>Dress Title Here</h6>
-                                <p>Dress Description Placeholder</p>
+                                <h6>Twilight Majesty Gown</h6>
+                                <p>Velvet evening gown with starlight silver embroidery and structured neckline.</p>
                                 <div class="product-footer">
                                     <p class="fprice">₱4,000</p>
                                     <p class="frentals">80+ Rentals</p>
@@ -1263,16 +1277,16 @@
                     <li><a href="#" data-t="products">Products</a></li>
                     <li><a href="#" data-t="collections">Collections</a></li>
                     <li><a href="#" data-t="profile">Profile</a></li>
-                    <li><a href="#" data-t="about_us">About us</a></li>
+                    <li><a href="#" id="footer-about-us" data-t="about_us">About us</a></li>
                 </ul>
             </nav>
 
             <nav aria-label="Footer Support Navigation" class="help-support">
                 <h6 data-t="help_support_title">HELP & SUPPORT</h6>
                 <ul>
-                    <li><a href="#" data-t="privacy_policy">Privacy Policy</a></li>
-                    <li><a href="#" data-t="terms_conditions">Terms & Conditions</a></li>
-                    <li><a href="#" data-t="copyright_notice">Copyright Notice</a></li>
+                    <li><a href="#" id="footer-privacy" data-t="privacy_policy">Privacy Policy</a></li>
+                    <li><a href="#" id="footer-terms" data-t="terms_conditions">Terms & Conditions</a></li>
+                    <li><a href="#" id="footer-copyright" data-t="copyright_notice">Copyright Notice</a></li>
                     <li><a href="#" id="help-footer-trigger" data-t="contact_us">Contact us</a></li>
                 </ul>
             </nav>
@@ -1333,7 +1347,7 @@
             hero_btn: "View more",
             filter: "FILTER",
             featured: "FEATURED",
-            collections: "COLLECTIONS",
+            collections: "Collections",
             preferences: "PREFERENCES",
             language: "Language",
             language_desc: "Choose your preferred language for this prototype.",
@@ -2039,6 +2053,28 @@
             });
         });
 
+        // Footer info modals
+        const infoModal = document.getElementById("info-modal");
+        const infoModalTitle = document.getElementById("info-modal-title");
+        const infoModalBody = document.getElementById("info-modal-body");
+        const infoContent = {
+            "about-us": { title: "About Us", body: "ZappyCreations is a gown rental boutique offering couture evening gowns for your special events. We provide premium rentals with flexible dates and a refundable security deposit." },
+            "privacy": { title: "Privacy Policy", body: "We respect your privacy. Personal information collected during account creation is stored locally and used only to personalize your experience. We do not sell your data to third parties." },
+            "terms": { title: "Terms & Conditions", body: "By using ZappyCreations, you agree to our rental terms. Items must be returned in the same condition. Late returns may incur additional fees. Security deposits are refundable upon inspection." },
+            "copyright": { title: "Copyright Notice", body: "2026 ZappyCreations. All Rights Reserved. All content, images, and designs are the property of ZappyCreations and may not be reproduced without permission." }
+        };
+        function openInfo(key) {
+            const c = infoContent[key];
+            if (!c) return;
+            infoModalTitle.textContent = c.title;
+            infoModalBody.textContent = c.body;
+            openUtilityModal(infoModal);
+        }
+        document.getElementById("footer-about-us")?.addEventListener("click", (e) => { e.preventDefault(); openInfo("about-us"); });
+        document.getElementById("footer-privacy")?.addEventListener("click", (e) => { e.preventDefault(); openInfo("privacy"); });
+        document.getElementById("footer-terms")?.addEventListener("click", (e) => { e.preventDefault(); openInfo("terms"); });
+        document.getElementById("footer-copyright")?.addEventListener("click", (e) => { e.preventDefault(); openInfo("copyright"); });
+
         const languageStatus = document.getElementById("language-status");
         const languageInputs = document.querySelectorAll('input[name="site-language"]');
         const savedLanguageKey = "zappy-language-preference";
@@ -2098,6 +2134,7 @@
         const chatInput = document.getElementById("chat-input");
         const chatTtsBtn = document.getElementById("chat-tts-btn");
         const chatSttBtn = document.getElementById("chat-stt-btn");
+        const chatExpandBtn = document.getElementById("chat-expand-btn");
         let isTtsEnabled = false;
 
         // TTS Logic
