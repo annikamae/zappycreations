@@ -97,7 +97,7 @@
             <div class="hero-content">
                 <h1 id="hero-title" data-t="hero_title">DISCOVER OUR NEW COLLECTION</h1>
                 <p data-t="hero_desc">Explore the newest additions designed to make you the star of the spotlight for your event!</p>
-                <button id="view-more" aria-label="View more products in our collection" data-t="hero_btn">View more</button>
+                <button id="view-more" aria-label="View more products in our collection" data-t="hero_btn" onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'}); document.querySelector('.tab-item:nth-child(2) button').click()">View more</button>
             </div>
         </section>
 
@@ -120,9 +120,68 @@
             </div>
         </section>
 
+        <!-- Filter Panel (Checkbox Style) -->
+        <div id="filter-panel" class="filter-panel-hidden" aria-label="Filter options">
+            <div class="filter-header">
+                <h3>FILTER BY</h3>
+                <button type="button" id="filter-clear" class="filter-clear">Clear all</button>
+            </div>
+
+            <div class="filter-group">
+                <h4>Collections</h4>
+                <label class="filter-checkbox"><input type="checkbox" name="collection" value="oct"> October Collection</label>
+                <label class="filter-checkbox"><input type="checkbox" name="collection" value="win"> Winter Collection</label>
+                <label class="filter-checkbox"><input type="checkbox" name="collection" value="sep"> September Collection</label>
+                <label class="filter-checkbox"><input type="checkbox" name="collection" value="feat"> Queens &amp; Empresses</label>
+                <label class="filter-checkbox"><input type="checkbox" name="collection" value="men"> Men's Tuxedo Collection</label>
+                <label class="filter-checkbox"><input type="checkbox" name="collection" value="barong"> Cultural Barong Collection</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Attire Type</h4>
+                <label class="filter-checkbox"><input type="checkbox" name="type" value="gown"> Gowns</label>
+                <label class="filter-checkbox"><input type="checkbox" name="type" value="tuxedo"> Tuxedos</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Color</h4>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Silver"> Silver</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Midnight Blue"> Midnight Blue</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Pastel Multi"> Pastel Multi</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Golden Yellow"> Golden Yellow</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Gold"> Gold</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Snow White"> Snow White</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Emerald Green"> Emerald Green</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Dark Charcoal"> Dark Charcoal</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Blush Pink"> Blush Pink</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Royal Blue"> Royal Blue</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Elegant Blue"> Elegant Blue</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Ruby Red"> Ruby Red</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Chocolate Brown"> Chocolate Brown</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Black"> Black</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Red"> Red</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Green"> Green</label>
+                <label class="filter-checkbox"><input type="checkbox" name="color" value="Yellow"> Yellow</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Price</h4>
+                <label class="filter-checkbox"><input type="checkbox" name="price" value="0-3000"> ₱0 – ₱3,000</label>
+                <label class="filter-checkbox"><input type="checkbox" name="price" value="3001-4000"> ₱3,001 – ₱4,000</label>
+                <label class="filter-checkbox"><input type="checkbox" name="price" value="4001-5000"> ₱4,001 – ₱5,000</label>
+                <label class="filter-checkbox"><input type="checkbox" name="price" value="5001+"> ₱5,001+</label>
+            </div>
+
+            <div class="filter-actions">
+                <button type="button" id="filter-apply">Apply Filters</button>
+            </div>
+        </div>
+        <div id="filter-backdrop" class="filter-backdrop-hidden"></div>
+
         <!-- Featured Product Catalog -->
         <section aria-label="Featured Product Catalog" id="products-wrapper">
             <div class="products-carousel-container">
+                <p id="filter-empty-featured" class="filter-empty-message hidden" style="text-align:center;padding:40px 0;color:#666;">No featured products match your filters.</p>
                 <div id="products">
                     <article class="product-card"
                         data-title="Ice Empress"
@@ -215,6 +274,282 @@
                             </div>
                         </div>
                     </article>
+
+                    <article class="product-card"
+                        data-title="Golden Queen"
+                        data-subtitle="Golden Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="60+ Rentals"
+                        data-img="./images/goldenqueen.jpg"
+                        data-color="Gold"
+                        data-material="Silk satin, gold embroidery, beaded bodice"
+                        data-size="One size fits all"
+                        data-extra="A radiant gold couture evening gown with shimmering gold embroidery, a beaded bodice, and a flowing floor-length train."
+                        data-sub-key="feat-goldenqueen"
+                        aria-label="Golden Queen Gold Couture Evening Gown">
+                        <img src="./images/goldenqueen.jpg" alt="Golden Queen Gold Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Golden Queen</h6>
+                            <p>Golden Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">60+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Chocolate Diamond Queen"
+                        data-subtitle="Brown and Gold Couture Evening Gown"
+                        data-price="₱4,800"
+                        data-rentals="40+ Rentals"
+                        data-img="./images/chocolatediamondqueen.jpg"
+                        data-color="Chocolate Brown & Gold"
+                        data-material="Silk mikado, gold thread embroidery, crystals"
+                        data-size="Small to Large"
+                        data-extra="A luxurious chocolate brown and gold evening gown with intricate gold thread embroidery and crystal accents."
+                        data-sub-key="feat-chocolatediamondqueen"
+                        aria-label="Chocolate Diamond Queen Brown and Gold Couture Evening Gown">
+                        <img src="./images/chocolatediamondqueen.jpg" alt="Chocolate Diamond Queen Brown and Gold Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Chocolate Diamond Queen</h6>
+                            <p>Brown and Gold Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,800</p>
+                                <p class="frentals">40+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Royal Ruby Empress"
+                        data-subtitle="Ruby Red Couture Evening Gown"
+                        data-price="₱4,600"
+                        data-rentals="55+ Rentals"
+                        data-img="./images/royalrubyempress.jpg"
+                        data-color="Ruby Red"
+                        data-material="Silk taffeta, ruby-toned crystals, lace overlay"
+                        data-size="One size fits all"
+                        data-extra="A striking ruby red couture gown encrusted with ruby-toned crystals and finished with a delicate lace overlay."
+                        data-sub-key="feat-rubyempress"
+                        aria-label="Royal Ruby Empress Ruby Red Couture Evening Gown">
+                        <img src="./images/royalrubyempress.jpg" alt="Royal Ruby Empress Ruby Red Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Royal Ruby Empress</h6>
+                            <p>Ruby Red Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,600</p>
+                                <p class="frentals">55+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Enchanted Fairy Queen"
+                        data-subtitle="Pastel Floral Couture Evening Gown"
+                        data-price="₱4,400"
+                        data-rentals="70+ Rentals"
+                        data-img="./images/enchantedfairyqueen.jpg"
+                        data-color="Pastel Multi"
+                        data-material="Organza, tulle, hand-sewn floral appliqués"
+                        data-size="Small to Medium"
+                        data-extra="A whimsical pastel floral gown with hand-sewn floral appliqués, layered organza ruffles, and a dreamy tulle skirt."
+                        data-sub-key="feat-enchantedfairy"
+                        aria-label="Enchanted Fairy Queen Pastel Floral Couture Evening Gown">
+                        <img src="./images/enchantedfairyqueen.jpg" alt="Enchanted Fairy Queen Pastel Floral Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Enchanted Fairy Queen</h6>
+                            <p>Pastel Floral Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,400</p>
+                                <p class="frentals">70+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Goldensunshine Empress"
+                        data-subtitle="Sunshine Yellow Couture Evening Gown"
+                        data-price="₱4,500"
+                        data-rentals="65+ Rentals"
+                        data-img="./images/goldensunshineempress.jpg"
+                        data-color="Sunshine Yellow"
+                        data-material="Stretch satin, gold beading, sheer sleeves"
+                        data-size="One size fits all"
+                        data-extra="A bright sunshine yellow couture gown with gold beading, sheer sleeves, and a sweeping satin silhouette."
+                        data-sub-key="feat-goldensunshine"
+                        aria-label="Goldensunshine Empress Sunshine Yellow Couture Evening Gown">
+                        <img src="./images/goldensunshineempress.jpg" alt="Goldensunshine Empress Sunshine Yellow Couture Evening Gown">
+                        <div class="product-info">
+                            <h6>Goldensunshine Empress</h6>
+                            <p>Sunshine Yellow Couture Evening Gown</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱4,500</p>
+                                <p class="frentals">65+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Black Cultural Barong"
+                        data-subtitle="Men's Traditional Black Barong Tagalog"
+                        data-price="₱2,500"
+                        data-rentals="80+ Rentals"
+                        data-img="./images/blackculturalbarong.jpg"
+                        data-color="Black"
+                        data-material="Jusi, piña embroidery, traditional barong cut"
+                        data-size="Medium to XXL"
+                        data-extra="A traditional black Barong Tagalog for men with fine piña embroidery and a classic barong cut."
+                        data-sub-key="feat-blackbarong"
+                        aria-label="Black Cultural Barong Men's Traditional Black Barong Tagalog">
+                        <img src="./images/blackculturalbarong.jpg" alt="Black Cultural Barong Men's Traditional Black Barong Tagalog">
+                        <div class="product-info">
+                            <h6>Black Cultural Barong</h6>
+                            <p>Men's Traditional Black Barong Tagalog</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱2,500</p>
+                                <p class="frentals">80+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Red Cultural Barong"
+                        data-subtitle="Men's Traditional Red Barong Tagalog"
+                        data-price="₱2,500"
+                        data-rentals="75+ Rentals"
+                        data-img="./images/redculturalbarong.jpg"
+                        data-color="Red"
+                        data-material="Jusi, red piña embroidery, traditional barong cut"
+                        data-size="Medium to XXL"
+                        data-extra="A traditional red Barong Tagalog for men with vibrant red piña embroidery and a classic barong cut."
+                        data-sub-key="feat-redbarong"
+                        aria-label="Red Cultural Barong Men's Traditional Red Barong Tagalog">
+                        <img src="./images/redculturalbarong.jpg" alt="Red Cultural Barong Men's Traditional Red Barong Tagalog">
+                        <div class="product-info">
+                            <h6>Red Cultural Barong</h6>
+                            <p>Men's Traditional Red Barong Tagalog</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱2,500</p>
+                                <p class="frentals">75+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Green Cultural Barong"
+                        data-subtitle="Men's Traditional Green Barong Tagalog"
+                        data-price="₱2,500"
+                        data-rentals="75+ Rentals"
+                        data-img="./images/greenculturalbarong.jpg"
+                        data-color="Green"
+                        data-material="Jusi, green piña embroidery, traditional barong cut"
+                        data-size="Medium to XXL"
+                        data-extra="A traditional green Barong Tagalog for men with rich green piña embroidery and a classic barong cut."
+                        data-sub-key="feat-greenbarong"
+                        aria-label="Green Cultural Barong Men's Traditional Green Barong Tagalog">
+                        <img src="./images/greenculturalbarong.jpg" alt="Green Cultural Barong Men's Traditional Green Barong Tagalog">
+                        <div class="product-info">
+                            <h6>Green Cultural Barong</h6>
+                            <p>Men's Traditional Green Barong Tagalog</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱2,500</p>
+                                <p class="frentals">75+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Yellow Patterned Tuxedo"
+                        data-subtitle="Men's Patterned Yellow Tuxedo Suit"
+                        data-price="₱3,000"
+                        data-rentals="60+ Rentals"
+                        data-img="./images/yellowpatternedtuxedo.jpg"
+                        data-color="Yellow Multi"
+                        data-material="Polyester blend, patterned jacquard, satin lapels"
+                        data-size="Medium to XXL"
+                        data-extra="A stylish men's patterned yellow tuxedo suit with jacquard fabric and satin lapels."
+                        data-sub-key="feat-yellowtuxedo"
+                        aria-label="Yellow Patterned Tuxedo Men's Patterned Yellow Tuxedo Suit">
+                        <img src="./images/yellowpatternedtuxedo.jpg" alt="Yellow Patterned Tuxedo Men's Patterned Yellow Tuxedo Suit">
+                        <div class="product-info">
+                            <h6>Yellow Patterned Tuxedo</h6>
+                            <p>Men's Patterned Yellow Tuxedo Suit</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱3,000</p>
+                                <p class="frentals">60+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Dark Tuxedo Prince"
+                        data-subtitle="Men's Classic Black Tuxedo Suit"
+                        data-price="₱3,200"
+                        data-rentals="90+ Rentals"
+                        data-img="./images/darktuxedoprincce.jpg"
+                        data-color="Black"
+                        data-material="Wool blend, satin lapels, classic fit"
+                        data-size="Medium to XXL"
+                        data-extra="A classic men's black tuxedo suit with satin lapels and a timeless tailored fit."
+                        data-sub-key="feat-darktuxedo"
+                        aria-label="Dark Tuxedo Prince Men's Classic Black Tuxedo Suit">
+                        <img src="./images/darktuxedoprincce.jpg" alt="Dark Tuxedo Prince Men's Classic Black Tuxedo Suit">
+                        <div class="product-info">
+                            <h6>Dark Tuxedo Prince</h6>
+                            <p>Men's Classic Black Tuxedo Suit</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱3,200</p>
+                                <p class="frentals">90+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Emerald Green Tuxedo"
+                        data-subtitle="Men's Emerald Green Tuxedo Suit"
+                        data-price="₱3,200"
+                        data-rentals="70+ Rentals"
+                        data-img="./images/emeraldgreentuxedo.jpg"
+                        data-color="Emerald Green"
+                        data-material="Wool blend, satin lapels, slim fit"
+                        data-size="Medium to XXL"
+                        data-extra="A bold emerald green men's tuxedo suit with satin lapels and a sleek slim fit."
+                        data-sub-key="feat-emeraldtuxedo"
+                        aria-label="Emerald Green Tuxedo Men's Emerald Green Tuxedo Suit">
+                        <img src="./images/emeraldgreentuxedo.jpg" alt="Emerald Green Tuxedo Men's Emerald Green Tuxedo Suit">
+                        <div class="product-info">
+                            <h6>Emerald Green Tuxedo</h6>
+                            <p>Men's Emerald Green Tuxedo Suit</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱3,200</p>
+                                <p class="frentals">70+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card"
+                        data-title="Golden Tuxedo"
+                        data-subtitle="Men's Gold Tuxedo Suit"
+                        data-price="₱3,400"
+                        data-rentals="90+ Rentals"
+                        data-img="./images/goldentuxedo.jpg"
+                        data-color="Gold"
+                        data-material="Polyester blend, gold satin lapels, classic fit"
+                        data-size="Medium to XXL"
+                        data-extra="A luxurious men's gold tuxedo suit with gold satin lapels and a classic tailored fit."
+                        data-sub-key="feat-goldtuxedo"
+                        aria-label="Golden Tuxedo Men's Gold Tuxedo Suit">
+                        <img src="./images/goldentuxedo.jpg" alt="Golden Tuxedo Men's Gold Tuxedo Suit">
+                        <div class="product-info">
+                            <h6>Golden Tuxedo</h6>
+                            <p>Men's Gold Tuxedo Suit</p>
+                            <div class="product-footer">
+                                <p class="fprice">₱3,400</p>
+                                <p class="frentals">90+ Rentals</p>
+                            </div>
+                        </div>
+                    </article>
                 </div>
 
                 <button aria-label="Next page of products" class="arrow-btn desktop-item">
@@ -225,6 +560,7 @@
 
         <!-- Collections Product Catalog -->
         <section id="collections-wrapper" class="tab-content-hidden" aria-label="Collections Catalog">
+            <p id="filter-empty-collections" class="filter-empty-message hidden" style="text-align:center;padding:40px 0;color:#666;">No collection products match your filters.</p>
             <div id="collections-catalog">
                 
                 <!-- October Collection Row -->
@@ -2518,7 +2854,6 @@
         const collectionsTab = document.getElementById("collections");
         const featuredWrapper = document.getElementById("products-wrapper");
         const collectionsWrapper = document.getElementById("collections-wrapper");
-
         // Tab Switching
         featuredTab.addEventListener("click", () => {
             featuredTab.classList.add("active-tab");
@@ -4065,6 +4400,199 @@
             console.error("Initial translation error:", error);
         }
     });
+    </script>
+    <script>
+        // Featured Products Carousel logic
+        const featuredProducts = document.getElementById("products");
+        const carouselArrow = document.querySelector(".arrow-btn.desktop-item");
+
+        if (carouselArrow && featuredProducts) {
+            carouselArrow.addEventListener("click", () => {
+                const card = featuredProducts.querySelector(".product-card");
+                const step = card ? card.offsetWidth + 20 : featuredProducts.clientWidth;
+
+                // Check if we are at the end
+                if (featuredProducts.scrollLeft + featuredProducts.clientWidth >= featuredProducts.scrollWidth - 10) {
+                    featuredProducts.scrollTo({ left: 0, behavior: "smooth" });
+                } else {
+                    featuredProducts.scrollBy({ left: step, behavior: "smooth" });
+                }
+            });
+        }
+    </script>
+
+    <script>
+        // --- Filter Panel Functionality ---
+        const filterBtn = document.getElementById("filter");
+        const filterPanel = document.getElementById("filter-panel");
+        const filterBackdrop = document.getElementById("filter-backdrop");
+        const filterClear = document.getElementById("filter-clear");
+        const filterApply = document.getElementById("filter-apply");
+
+        if (filterBtn && filterPanel && filterBackdrop) {
+            // Open panel
+            filterBtn.addEventListener("click", () => {
+                filterPanel.classList.remove("filter-panel-hidden");
+                filterPanel.classList.add("filter-panel-visible");
+                filterBackdrop.classList.remove("filter-backdrop-hidden");
+                filterBackdrop.classList.add("filter-backdrop-visible");
+                document.body.style.overflow = "hidden";
+            });
+
+            // Close on backdrop click
+            filterBackdrop.addEventListener("click", closeFilterPanel);
+
+            // Close on clear
+            filterClear.addEventListener("click", () => {
+                // Uncheck all checkboxes
+                document.querySelectorAll("#filter-panel input[type='checkbox']").forEach(cb => cb.checked = false);
+                closeFilterPanel();
+            });
+        }
+
+        function closeFilterPanel() {
+            if (!filterPanel || !filterBackdrop) return;
+            filterPanel.classList.remove("filter-panel-visible");
+            filterPanel.classList.add("filter-panel-hidden");
+            filterBackdrop.classList.remove("filter-backdrop-visible");
+            filterBackdrop.classList.add("filter-backdrop-hidden");
+            document.body.style.overflow = "";
+        }
+
+        // Map collection checkbox values to data-sub-key prefixes
+        const collectionPrefixMap = {
+            oct: "oct",
+            win: "win",
+            sep: "sep",
+            feat: "feat",
+            men: "men",
+            barong: "feat-barong"
+        };
+
+        // Parse numeric price from "₱X,XXX" string
+        function parsePrice(priceStr) {
+            return Number(priceStr.replace(/[^0-9]/g, "")) || 0;
+        }
+
+        // Check if a card matches a single price range value
+        function matchesPriceRange(priceStr, rangeVal) {
+            const price = parsePrice(priceStr);
+            switch (rangeVal) {
+                case "0-3000": return price > 0 && price <= 3000;
+                case "3001-4000": return price > 3000 && price <= 4000;
+                case "4001-5000": return price > 4000 && price <= 5000;
+                case "5001+": return price > 5000;
+                default: return true;
+            }
+        }
+
+        // Check if a card matches a type value
+        function matchesType(subtitle, typeVal) {
+            const text = (subtitle || "").toLowerCase();
+            if (typeVal === "gown") return text.includes("gown");
+            if (typeVal === "tuxedo") return text.includes("tuxedo");
+            return true;
+        }
+
+        function applyFilters() {
+            // Gather checked values per filter group
+            const getChecked = (name) => {
+                return Array.from(document.querySelectorAll(`#filter-panel input[name='${name}']:checked`))
+                    .map(cb => cb.value);
+            };
+
+            const collections = getChecked("collection");
+            const types = getChecked("type");
+            const colors = getChecked("color");
+            const prices = getChecked("price");
+
+            const hasActive = collections.length || types.length || colors.length || prices.length;
+
+            // Select all product cards in both featured carousel and collections catalog
+            const featuredCards = document.querySelectorAll("#products .product-card");
+            const catalogCards = document.querySelectorAll("#collections-catalog .product-card");
+
+            const evaluateCard = (card) => {
+                const subKey = card.getAttribute("data-sub-key") || "";
+                const subtitle = card.getAttribute("data-subtitle") || "";
+                const colorVal = card.getAttribute("data-color") || "";
+                const priceVal = card.getAttribute("data-price") || "";
+
+                let show = true;
+
+                if (hasActive) {
+                    // Collection filter (OR within group, match by sub-key prefix)
+                    if (show && collections.length) {
+                        const match = collections.some(val => {
+                            const prefix = collectionPrefixMap[val];
+                            return prefix && subKey.startsWith(prefix);
+                        });
+                        if (!match) show = false;
+                    }
+                    // Type filter (OR within group)
+                    if (show && types.length) {
+                        const match = types.some(val => matchesType(subtitle, val));
+                        if (!match) show = false;
+                    }
+                    // Color filter (OR within group)
+                    if (show && colors.length && !colors.includes(colorVal)) show = false;
+                    // Price filter (OR within group)
+                    if (show && prices.length) {
+                        const match = prices.some(val => matchesPriceRange(priceVal, val));
+                        if (!match) show = false;
+                    }
+                }
+
+                if (show) {
+                    card.classList.remove("filter-hidden");
+                } else {
+                    card.classList.add("filter-hidden");
+                }
+            };
+
+            featuredCards.forEach(evaluateCard);
+            catalogCards.forEach(evaluateCard);
+
+            // Count visible cards per section
+            const featuredVisible = Array.from(featuredCards).filter(c => !c.classList.contains("filter-hidden")).length;
+            const catalogVisible = Array.from(catalogCards).filter(c => !c.classList.contains("filter-hidden")).length;
+
+            // Show/hide empty-state messages
+            const emptyFeatured = document.getElementById("filter-empty-featured");
+            const emptyCollections = document.getElementById("filter-empty-collections");
+            if (emptyFeatured) emptyFeatured.classList.toggle("hidden", featuredVisible > 0 || !hasActive);
+            if (emptyCollections) emptyCollections.classList.toggle("hidden", catalogVisible > 0 || !hasActive);
+
+            // Auto-switch tabs: if the active tab's section has no visible cards but the other does,
+            // switch to the section that has results so the user actually sees something.
+            const featuredTab = document.getElementById("featured");
+            const collectionsTab = document.getElementById("collections");
+            const featuredWrapper = document.getElementById("products-wrapper");
+            const collectionsWrapper = document.getElementById("collections-wrapper");
+
+            const featuredActive = featuredTab && featuredTab.classList.contains("active-tab");
+            const collectionsActive = collectionsTab && collectionsTab.classList.contains("active-tab");
+
+            if (hasActive) {
+                if (featuredActive && featuredVisible === 0 && catalogVisible > 0 && collectionsWrapper) {
+                    featuredTab.classList.remove("active-tab");
+                    collectionsTab.classList.add("active-tab");
+                    featuredWrapper.classList.add("tab-content-hidden");
+                    collectionsWrapper.classList.remove("tab-content-hidden");
+                } else if (collectionsActive && catalogVisible === 0 && featuredVisible > 0 && featuredWrapper) {
+                    collectionsTab.classList.remove("active-tab");
+                    featuredTab.classList.add("active-tab");
+                    collectionsWrapper.classList.add("tab-content-hidden");
+                    featuredWrapper.classList.remove("tab-content-hidden");
+                }
+            }
+
+            closeFilterPanel();
+        }
+
+        if (filterApply) {
+            filterApply.addEventListener("click", applyFilters);
+        }
     </script>
 </body>
 </html>
