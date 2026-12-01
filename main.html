@@ -2867,11 +2867,12 @@
         featuredTab.addEventListener("click", () => {
             featuredTab.classList.add("active-tab");
             collectionsTab.classList.remove("active-tab");
-            
+
             featuredWrapper.classList.remove("tab-content-hidden");
             if (collectionsWrapper) {
                 collectionsWrapper.classList.add("tab-content-hidden");
             }
+            applyFilters();
         });
 
         collectionsTab.addEventListener("click", () => {
@@ -2882,6 +2883,7 @@
             if (collectionsWrapper) {
                 collectionsWrapper.classList.remove("tab-content-hidden");
             }
+            applyFilters();
         });
 
         // Chat Box Toggling Logic
