@@ -1883,11 +1883,14 @@
                 <!-- Overview Panel -->
                 <div role="tabpanel" id="panel-overview" class="profile-tab-panel active" aria-labelledby="overview-tab">
                     <div class="profile-section">
-                        <h4 data-t="membership_status">Membership Status</h4>
+                        <h4 data-t="membership_status">Badges</h4>
                         <div class="membership-badge">
                             <span class="badge-icon" aria-hidden="true">★</span>
-                            <span class="badge-text" data-t="gold_member">Gold Member</span>
-                            <span class="badge-since" id="member-since">Since 2026</span>
+                            <span class="badge-text">First Rental of Gown</span>
+                            <span class="badge-text">First Rental of Tuxedo</span>
+                            <span class="badge-text">Rented 5 Items</span>
+                            <span class="badge-text">Rented 10 Items</span>
+                            <span class="badge-text">Rented 50 items</span>
                         </div>
                     </div>
                     <div class="profile-section">
@@ -2246,8 +2249,6 @@
             my_rentals: "My Rentals",
             wishlist: "Wishlist",
             account_settings: "Account Settings",
-            membership_status: "Membership Status",
-            gold_member: "Gold Member",
             quick_actions: "Quick Actions",
             browse_gowns: "Browse Gowns",
             view_cart: "View Cart",
@@ -2381,8 +2382,7 @@
             my_rentals: "Mga Renta",
             wishlist: "Wishlist",
             account_settings: "Mga Setting ng Account",
-            membership_status: "Status ng Membership",
-            gold_member: "Gold Member",
+            membership_status: "Badges",
             quick_actions: "Mabilis na Aksyon",
             browse_gowns: "Mag-browse ng Gowns",
             view_cart: "Tingnan ang Cart",
@@ -2605,7 +2605,6 @@
             wishlist: "Wishlist",
             account_settings: "Mga Setting ti Account",
             membership_status: "Status ti Membership",
-            gold_member: "Gold Member",
             quick_actions: "Kadakkel nga Aksyon",
             browse_gowns: "Agbirok ti Gowns",
             view_cart: "Kitaen ti Cart",
@@ -2740,7 +2739,6 @@
             wishlist: "Wishlist",
             account_settings: "Mga Setting sang Account",
             membership_status: "Status sang Membership",
-            gold_member: "Gold Member",
             quick_actions: "Kadali nga Aksyon",
             browse_gowns: "Mag-browse sang Gowns",
             view_cart: "Tan-awa ang Cart",
@@ -4440,9 +4438,30 @@
         const filterClear = document.getElementById("filter-clear");
         const filterApply = document.getElementById("filter-apply");
 
+        // Persistent filter state so filters carry over between Featured and Collections tabs
+        const filterState = {
+            collection: [],
+            type: [],
+            color: [],
+            price: []
+        };
+
+        // Sync checkboxes to filterState whenever they change
+        const syncCheckboxesToState = () => {
+            ["collection", "type", "color", "price"].forEach(group => {
+                filterState[group] = Array.from(
+                    document.querySelectorAll(`#filter-panel input[name='${group}']:checked`)
+                ).map(cb => cb.value);
+            });
+        };
+
         if (filterBtn && filterPanel && filterBackdrop) {
-            // Open panel
+            // Open panel: restore checkboxes from filterState
             filterBtn.addEventListener("click", () => {
+                // Restore checkboxes from stored state
+                document.querySelectorAll("#filter-panel input[type='checkbox']").forEach(cb => {
+                    cb.checked = filterState[cb.name] && filterState[cb.name].includes(cb.value);
+                });
                 filterPanel.classList.remove("filter-panel-hidden");
                 filterPanel.classList.add("filter-panel-visible");
                 filterBackdrop.classList.remove("filter-backdrop-hidden");
@@ -4450,13 +4469,26 @@
                 document.body.style.overflow = "hidden";
             });
 
+            // Track checkbox changes
+            filterPanel.addEventListener("change", (e) => {
+                if (e.target && e.target.matches("input[type='checkbox']")) {
+                    syncCheckboxesToState();
+                }
+            });
+
             // Close on backdrop click
             filterBackdrop.addEventListener("click", closeFilterPanel);
 
             // Close on clear
             filterClear.addEventListener("click", () => {
-                // Uncheck all checkboxes
-                document.querySelectorAll("#filter-panel input[type='checkbox']").forEach(cb => cb.checked = false);
+                document.querySelectorAll("#filter-panel input[type='checkbox']").forEach(cb => {
+                    cb.checked = false;
+                });
+                filterState.collection = [];
+                filterState.type = [];
+                filterState.color = [];
+                filterState.price = [];
+                applyFilters();
                 closeFilterPanel();
             });
         }
@@ -4507,16 +4539,11 @@
         }
 
         function applyFilters() {
-            // Gather checked values per filter group
-            const getChecked = (name) => {
-                return Array.from(document.querySelectorAll(`#filter-panel input[name='${name}']:checked`))
-                    .map(cb => cb.value);
-            };
-
-            const collections = getChecked("collection");
-            const types = getChecked("type");
-            const colors = getChecked("color");
-            const prices = getChecked("price");
+            // Read filter state directly from persistent filterState (synced from checkboxes)
+            const collections = [...filterState.collection];
+            const types = [...filterState.type];
+            const colors = [...filterState.color];
+            const prices = [...filterState.price];
 
             const hasActive = collections.length || types.length || colors.length || prices.length;
 
