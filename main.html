@@ -3851,6 +3851,53 @@
         // ==========================================
         const ccItemsList = document.getElementById("cc-items-list");
 
+        // ==========================================
+        // CROSS-SITE SYNC: storefront -> admin dashboard
+        // When a customer confirms a rental, push a reservation record into the
+        // admin's zadmin-db localStorage so it appears in the admin views
+        // (reservations, dashboard, stats, calendar, billing, customers, notifications).
+        // ==========================================
+        const ADMIN_DB_KEY = "zadmin-db";
+
+        // Map storefront subKey to the admin inventory id.
+        function subKeyToItemId(subKey) {
+            const map = {
+                "feat-ice": "g1",
+                "feat-midnight": "g2",
+                "feat-teal": "g3",
+                "feat-crimson": "g4"
+            };
+            return map[subKey] || "g1";
+        }
+
+        // Pad a storefront date key ("2026-10-2") into ISO form ("2026-10-02").
+        function padDateKey(key) {
+            const [y, m, d] = String(key).split("-");
+            return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        }
+
+        function syncReservationToAdmin(reservation) {
+            try {
+                let db;
+                try { db = JSON.parse(localStorage.getItem(ADMIN_DB_KEY)); } catch { db = null; }
+                if (!db || !db.inventory) {
+                    db = {
+                        settings: { business: "ZappyCreations", user: "admin", password: "admin123" },
+                        inventory: [],
+                        reservations: [],
+                        maintenance: [],
+                        reviews: [],
+                        staff: []
+                    };
+                }
+                db.reservations = db.reservations || [];
+                db.reservations.push(reservation);
+                localStorage.setItem(ADMIN_DB_KEY, JSON.stringify(db));
+            } catch {
+                // Storage unavailable or blocked — sync is best-effort only.
+            }
+        }
+
         function openBookingConfirmation() {
             const bookedItems = cartItems.filter((i) => i.selected);
             if (bookedItems.length === 0) return;
@@ -3860,6 +3907,24 @@
 
             // Remove booked items from active shopping cart
             cartItems = cartItems.filter((i) => !i.selected);
+
+            // Sync the booking to the admin dashboard (cross-site localStorage).
+            const profile = loadUserProfile();
+            const total = bookedItems.reduce((sum, i) => sum + i.price, 0);
+            const start = padDateKey(selectedDateKey);
+            const reservation = {
+                id: "rent-" + Date.now(),
+                customer: (profile && profile.fullname) ? profile.fullname : "User",
+                phone: (profile && profile.mobile) ? profile.mobile : "",
+                itemId: subKeyToItemId(bookedItems[0].subKey),
+                start: start,
+                end: start,
+                total: total,
+                paid: false,
+                method: "Cash",
+                status: "pending"
+            };
+            syncReservationToAdmin(reservation);
 
             hideAllMainViews();
             cartConfirmationView.classList.remove("tab-content-hidden");

@@ -2,819 +2,556 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#d3b300">
-<title>ZappyCreations Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZappyCreations Admin Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="admin-images/logo.png">
-<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="stylesheet/admin.css">
 </head>
 <body>
 
-<!-- ==========================================
-     ICON LIBRARY
-     Every icon is one <symbol>. Pages use it with:
-     <svg class="i"><use href="#i-NAME"/></svg>
-     ========================================== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-admin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><circle cx="12" cy="9.5" r="3.2" fill="#fff" stroke="none"/><path d="M5.8 18.2c1.3-3 3.6-4.3 6.2-4.3s4.9 1.3 6.2 4.3" fill="#fff" stroke="none"/></symbol>
-  <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 8V6.6a2.3 2.3 0 1 0-2.3-2.3M12 8l8.6 6.2a1.4 1.4 0 0 1-.8 2.5H4.2a1.4 1.4 0 0 1-.8-2.5L12 8"/></symbol>
-  <symbol id="i-calcheck" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M8.5 14l2.5 2.5 4.5-5"/></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M7.5 13.5h1.5M11.3 13.5h1.5M15 13.5h1.5M7.5 17h1.5M11.3 17h1.5M15 17h1.5"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></symbol>
-  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.6"/><path d="M7.5 18c.6-2.5 2.4-3.6 4.5-3.6s3.9 1.1 4.5 3.6"/><circle cx="5" cy="11" r="1.8"/><circle cx="19" cy="11" r="1.8"/><path d="M2 17c.3-1.7 1.4-2.5 3-2.5M22 17c-.3-1.7-1.4-2.5-3-2.5"/></symbol>
-  <symbol id="i-report" viewBox="0 0 24 24"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M8.5 16v-3.5M12 16V9.5M15.5 16v-5"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></symbol>
-  <symbol id="i-staff" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9.5 4V2.8h5V4"/><circle cx="12" cy="10.5" r="2"/><path d="M8.5 16.5c.5-1.7 1.9-2.4 3.5-2.4s3 .7 3.5 2.4"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.2 2.7-.5.9 2.6 2.5 1.2-.9 2.6.9 2.6-2.5 1.2-.9 2.6-2.7-.5L12 21.2l-1.6-2.2-2.7.5-.9-2.6-2.5-1.2.9-2.6-.9-2.6 2.5-1.2.9-2.6 2.7.5z"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v6.2c0 4.6-3.2 7.6-7.5 9.2-4.3-1.6-7.5-4.6-7.5-9.2V5.8z"/><rect x="9.2" y="11" width="5.6" height="4.4" rx="1"/><path d="M10.5 11V9.8a1.5 1.5 0 0 1 3 0V11"/></symbol>
-  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M15 8l4 4-4 4M19 12H9"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 10L4.5 6.8v9L12 20l7.5-4.2v-9z"/><path d="M4.5 6.8L12 10l7.5-3.2M12 10v10M12 6.5V2.5M10 4.5l2-2 2 2"/></symbol>
-  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4 13v5.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V13M4 13l2-7h12l2 7M4 13h5l1 2h4l1-2h5M12 3v7M9.5 7.8l2.5 2.5 2.5-2.5"/></symbol>
-  <symbol id="i-resset" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><circle cx="17" cy="16" r="2.8" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-maint" viewBox="0 0 24 24"><path d="M12 20.5H6A2 2 0 0 1 4 18.5v-13a2 2 0 0 1 2-2h9l3 3V11M8 9h6M8 13h3"/><circle cx="17" cy="17" r="2.8"/></symbol>
-  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12.5H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
-  <symbol id="i-calarrow" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M8 14h8M13.5 11.5L16 14l-2.5 2.5"/></symbol>
-  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.1M18 14.5v.1"/></symbol>
-</svg>
-
-
-<!-- ==========================================
-     LOGIN SCREEN
-     Demo login: admin / admin123
-     ========================================== -->
-<div class="login" id="login">
-  <form id="login-form" novalidate>
+<!-- LOGIN SCREEN -->
+<div id="login-view" class="login">
+  <form id="login-form">
     <div class="login-brand">
-      <img class="llogo" src="admin-images/logo.png" alt="ZappyCreations">
-      <h1 data-t="zappycreations_admin">ZappyCreations Admin</h1>
+      <img src="admin-images/logo.png" alt="ZappyCreations Logo" class="llogo">
+      <div>
+        <h1 id="login-title">ZappyCreations</h1>
+        <p id="login-subtitle">Admin Management Portal</p>
+      </div>
     </div>
-    <p><span data-t="sign_in_to_manage_gowns">Sign in to manage gowns, reservations and payments.</span><br><span data-t="demo_login">Demo login:</span> <b>admin</b> / <b>admin123</b></p>
-    <label><span data-t="username">Username</span><input name="user" autocomplete="username"></label>
-    <label><span data-t="password">Password</span><input name="pass" type="password" autocomplete="current-password"></label>
-    <p class="err" id="login-err" role="alert"></p>
-    <button class="primary" data-t="log_in">Log in</button>
+    <label id="lbl-user">Username
+      <input type="text" id="login-user" value="admin" required autocomplete="username">
+    </label>
+    <label id="lbl-pass">Password
+      <input type="password" id="login-pass" value="admin123" required autocomplete="current-password">
+    </label>
+    <div id="login-err" class="err"></div>
+    <button type="submit" class="primary" id="btn-signin">Sign In to Dashboard</button>
   </form>
 </div>
 
-<!-- ADMIN WEBSITE (shown after login) -->
-<div class="app" id="app" hidden>
+<!-- MAIN APP SHELL -->
+<div id="app-view" class="app" hidden>
+  <div class="banner desk">ZappyCreations Admin Dashboard · Live Store & Management Portal</div>
 
-  <!-- PROMO BANNER (desktop only) -->
-  <div class="banner desk" data-t="new_collection_just_arrived">NEW COLLECTION JUST ARRIVED!</div>
-
-  <!-- TOP BAR: menu button, logo, search, notification bell, account -->
   <header class="topbar">
-    <button id="burger" aria-label="Open menu">☰</button>
-    <div class="brand"><img class="logo" src="admin-images/logo.png" alt=""><span id="brand">ZappyCreations Admin</span></div>
-    <input class="gsearch desk" id="gsearch" type="search" placeholder="Search gowns..." aria-label="Search gowns" data-t-placeholder="search_gowns_placeholder">
-    <button id="bell" aria-label="Notifications"><img src="admin-images/notification-bell.png" alt=""><span class="badge" id="badge" hidden>0</span></button>
-    <a class="ico" href="#settings" aria-label="Account"><img src="admin-images/user.png" alt=""></a>
+    <button id="burger" aria-label="Open Menu">☰</button>
+    <div class="brand">
+      <img src="admin-images/logo.png" alt="Logo" class="logo">
+      <span id="brand">ZappyCreations Admin</span>
+    </div>
+    <div class="gsearch desk" id="global-search-label">Search or jump to...</div>
+    <button id="nav-notifications" aria-label="Notifications" style="margin-left:auto;">
+      <span class="ico">🔔</span>
+      <span id="badge" class="badge" hidden>0</span>
+    </button>
   </header>
 
-  <!-- MAIN CONTENT: one <section class="page"> per menu item -->
-  <main class="views" id="view">
-
-    <!-- DESKTOP HEADER: title card + overview tiles, shown above every page -->
-    <div class="desk">
-      <div class="dtitle">
-        <h1><span id="business-name">ZappyCreations</span> <span data-t="dashboard">Dashboard</span></h1><br>
-        <b data-t="welcome_back_admin">Welcome back, Admin ****!</b><br>
-        <p data-t="here_s_an_overview_of">Here's an overview of your business.</p>
+  <!-- NAVIGATION DRAWER / SIDEBAR -->
+  <div id="dim" class="dim"></div>
+  <aside id="drawer" class="drawer">
+    <header>
+      <img src="admin-images/logo.png" alt="Logo" class="logo">
+      <div>
+        <b id="business-name">ZappyCreations</b>
+        <small id="user-role-label">Administrator</small>
       </div>
-      <h2 class="sec" data-t="quick_overview">QUICK OVERVIEW</h2>
+    </header>
+    <nav>
+      <a href="#dashboard" class="active" data-go="dashboard">
+        <img src="admin-images/icons/dashboard.svg" alt="" class="i"> Dashboard
+      </a>
+      <a href="#inventory" data-go="inventory">
+        <img src="admin-images/icons/inventory.svg" alt="" class="i"> Inventory & Gowns
+      </a>
+      <a href="#reservations" data-go="reservations">
+        <img src="admin-images/icons/reservations.svg" alt="" class="i"> Reservations
+      </a>
+      <a href="#calendar" data-go="calendar">
+        <img src="admin-images/icons/calendar.svg" alt="" class="i"> Calendar & Maintenance
+      </a>
+      <a href="#billing" data-go="billing">
+        <img src="admin-images/icons/billing.svg" alt="" class="i"> Billings & Payments
+      </a>
+      <a href="#customers" data-go="customers">
+        <img src="admin-images/icons/customers.svg" alt="" class="i"> Customers
+      </a>
+      <a href="#reports" data-go="reports">
+        <img src="admin-images/icons/reports.svg" alt="" class="i"> Business Reports
+      </a>
+      <hr class="g">
+      <a href="#reviews" data-go="reviews">
+        <img src="admin-images/icons/reviews.svg" alt="" class="i"> Customer Reviews
+      </a>
+      <a href="#staff" data-go="staff">
+        <img src="admin-images/icons/staff.svg" alt="" class="i"> Staff & Access
+      </a>
+      <a href="#settings" data-go="settings">
+        <img src="admin-images/icons/settings.svg" alt="" class="i"> Store Settings
+      </a>
+      <hr class="g">
+      <a href="#logout" data-go="logout" style="color:var(--red);">
+        <img src="admin-images/icons/logout.svg" alt="" class="i" style="filter:none;"> Sign Out
+      </a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT VIEWS -->
+  <main class="views">
+
+    <!-- 1. DASHBOARD -->
+    <section id="view-dashboard" class="tab-content">
+      <div class="hello">
+        <div class="avatar"></div>
+        <div>
+          <b id="dash-greeting">Welcome back, Admin</b>
+          <small id="dash-subtext">Here is what is happening at ZappyCreations today.</small>
+        </div>
+        <span class="desk">✨</span>
+      </div>
+
+      <div class="sec"><span>Overview & Key Metrics</span></div>
       <div class="tiles">
-        <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/total_rent.png" alt=""></span><span data-t="total_rentals">Total Rentals</span></div><span class="num" data-stat="total">0</span><span class="tt" data-trend="total"></span></div>
-        <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/active_rent.png" alt=""></span><span data-t="active_rentals">Active Rentals</span></div><span class="num" data-stat="active">0</span><span class="tt" data-trend="active"></span></div>
-        <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/up-reservations.png" alt=""></span><span data-t="upcoming_reservations">Upcoming Reservations</span></div><span class="num" data-stat="upcoming">0</span><span class="tt" data-trend="upcoming"></span></div>
-        <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/total_rev.png" alt=""></span><span data-t="total_revenue">Total Revenue</span></div><span class="num" data-stat="revenue">0</span><span class="tt" data-trend="revenue"></span></div>
-      </div>
-    </div>
-
-    <!-- ==========================================
-         DASHBOARD VIEW
-         ========================================== -->
-    <section class="page" id="page-dashboard">
-
-      <!-- PHONE LAYOUT ONLY -->
-      <div class="mob">
-        <a class="hello" href="#settings">
-          <div class="avatar"></div>
-          <div><b data-t="welcome_admin">Welcome, Admin ****!</b><small data-t="here_s_an_overview_of">Here's an overview of your business.</small></div>
-          <span>›</span>
-        </a>
-        <h2 class="sec" data-t="quick_overview">QUICK OVERVIEW</h2>
-        <div class="tiles">
-          <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/total_rent.png" alt=""></span><span data-t="total_rentals">Total Rentals</span></div><span class="num" data-stat="total">0</span><span class="tt" data-trend="total"></span></div>
-        <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/active_rent.png" alt=""></span><span data-t="active_rentals">Active Rentals</span></div><span class="num" data-stat="active">0</span><span class="tt" data-trend="active"></span></div>
-        <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/up-reservations.png" alt=""></span><span data-t="upcoming_reservations">Upcoming Reservations</span></div><span class="num" data-stat="upcoming">0</span><span class="tt" data-trend="upcoming"></span></div>
-        <div class="tile"><div class="th"><span class="ic"><img class="i" src="admin-images/total_rev.png" alt=""></span><span data-t="total_revenue">Total Revenue</span></div><span class="num" data-stat="revenue">0</span><span class="tt" data-trend="revenue"></span></div>
+        <div class="tile">
+          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/reservations.svg#i"/></svg></span> Total Rentals</div>
+          <div class="num" data-stat="total">0</div>
+          <div class="tt" data-trend="total">--</div>
         </div>
-        <h2 class="sec"><span data-t="rental_history">RENTAL HISTORY</span> <a href="#reservations" data-t="view_all">View All</a></h2>
-        <div class="list" id="dashboard-history"><!-- Rendered dynamically via JS --></div>
-        <h2 class="sec" data-t="quick_actions">QUICK ACTIONS</h2>
-        <div class="qa">
-          <button data-action="add-gown"><img class="i" src="admin-images/add.png" alt=""><span data-t="add_new_items">Add New Items</span></button>
-          <a href="#inventory"><img class="i" src="admin-images/inventory.png" alt=""><span data-t="view_inventory">View Inventory</span></a>
-          <a href="#reservations"><img class="i" src="admin-images/calendar_set.png" alt=""><span data-t="manage_reservations">Manage Reservations</span></a>
-          <a href="#calendar"><img class="i" src="admin-images/maintenance.png" alt=""><span data-t="maintenance_status">Maintenance Status</span></a>
-          <button data-action="show-reservations" data-status="ready"><img class="i" src="admin-images/package_sent.png" alt=""><span data-t="outgoing_reservations">Outgoing Shipments</span></button>
-          <button data-action="show-reservations" data-status="rented"><img class="i" src="admin-images/inbox_in.png" alt=""><span data-t="incoming_returns">Incoming Returns</span></button>
+        <div class="tile">
+          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/dashboard.svg#i"/></svg></span> Active Rentals</div>
+          <div class="num" data-stat="active">0</div>
+          <div class="tt" data-trend="active">--</div>
+        </div>
+        <div class="tile">
+          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/calendar.svg#i"/></svg></span> Upcoming Bookings</div>
+          <div class="num" data-stat="upcoming">0</div>
+          <div class="tt" data-trend="upcoming">--</div>
+        </div>
+        <div class="tile">
+          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/billing.svg#i"/></svg></span> Total Revenue</div>
+          <div class="num" data-stat="revenue">₱0</div>
+          <div class="tt" data-trend="revenue">--</div>
         </div>
       </div>
 
-      <!-- DESKTOP LAYOUT ONLY -->
-      <div class="desk">
-        <h2 class="sec" data-t="quick_actions">QUICK ACTIONS</h2>
-        <div class="qa d3">
-          <button data-action="add-gown"><img class="i" src="admin-images/add.png" alt=""><span data-t="add_new_items">Add New Items</span></button>
-          <a href="#inventory"><img class="i" src="admin-images/inventory.png" alt=""><span data-t="view_all_inventory">View All Inventory</span></a>
-          <a href="#reservations"><img class="i" src="admin-images/calendar_set.png" alt=""><span data-t="manage_reservations">Manage Reservations</span></a>
-          <a href="#calendar"><img class="i" src="admin-images/maintenance.png" alt=""><span data-t="maintenance_status">Maintenance Status</span></a>
-          <button data-action="show-reservations" data-status="ready"><img class="i" src="admin-images/package_sent.png" alt=""><span data-t="outgoing_shipments">Outgoing Shipments</span></button>
-          <button data-action="show-reservations" data-status="rented"><img class="i" src="admin-images/inbox_in.png" alt=""><span data-t="incoming_returns">Incoming Returns</span></button>
-        </div>
-        <h2 class="sec"><span data-t="rental_activities">RENTAL ACTIVITIES</span> <a href="#reservations" data-t="view_all">View All</a></h2>
-        <div class="tbl">
-          <div class="tr h"><span data-t="date">Date</span><span data-t="customer">Customer</span><span data-t="item">Item</span><span data-t="status">Status</span></div>
-          <div id="dashboard-activities"><!-- Rendered dynamically via JS --></div>
-        </div>
+      <div class="sec"><span>Quick Actions</span><a href="#reservations" data-go="reservations">View all</a></div>
+      <div class="qa d3">
+        <button data-action="new-reservation">
+          <svg class="i"><use href="admin-images/icons/reservations.svg#i"/></svg> New Reservation
+        </button>
+        <button data-action="new-gown">
+          <svg class="i"><use href="admin-images/icons/inventory.svg#i"/></svg> Add New Gown
+        </button>
+        <button data-action="new-maintenance">
+          <svg class="i"><use href="admin-images/icons/calendar.svg#i"/></svg> Log Maintenance
+        </button>
+      </div>
+
+      <div class="sec"><span>Recent Reservations</span><a href="#reservations" data-go="reservations">Manage</a></div>
+      <div class="list" id="dashboard-history"></div>
+
+      <div class="sec"><span>Recent Activity Log</span></div>
+      <div class="tbl">
+        <div class="tr h" style="--n:4"><span>Date</span><span>Customer</span><span>Gown</span><span>Status</span></div>
+        <div id="dashboard-activities"></div>
       </div>
     </section>
 
-    <!-- ==========================================
-         INVENTORY VIEW
-         ========================================== -->
-    <section class="page" id="page-inventory" hidden>
-      <h2 class="sec"><span data-t="inventory">INVENTORY</span>
-        <span class="tools">
-          <button class="filter" data-action="filter-inventory"><img src="admin-images/filter.png" alt=""><span id="inventory-filter-label">FILTER</span></button>
-          <button class="btn-sm" data-action="add-gown" data-t="add_gown">+ Add gown</button>
-        </span>
-      </h2>
-      <div class="bar-tools"><input id="inventory-search" type="search" placeholder="Search gowns" aria-label="Search gowns" data-t-placeholder="search_gowns_placeholder_2"></div>
-      <div class="list" id="inventory-list"><!-- Rendered dynamically via JS --></div>
-    </section>
-
-    <!-- ==========================================
-         RESERVATIONS VIEW
-         ========================================== -->
-    <section class="page" id="page-reservations" hidden>
-      <h2 class="sec"><span data-t="reservations">RESERVATIONS</span> <button class="btn-sm" data-action="add-reservation" data-t="add">+ Add</button></h2>
+    <!-- 2. INVENTORY -->
+    <section id="view-inventory" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/inventory.svg#i"/></svg></span> Inventory & Gown Catalog</div>
+      <div class="sec"><span id="inventory-filter-label">Filter Inventory</span><button class="btn-sm" data-action="new-gown">+ Add Gown</button></div>
       <div class="bar-tools">
-        <input id="reservation-search" type="search" placeholder="Search customer or gown" aria-label="Search reservations" data-t-placeholder="search_customer_or_gown_placeholder">
-        <select id="reservation-status" aria-label="Filter by status">
-          <option value="all" data-t="all_statuses">All statuses</option>
-          <option value="pending" data-t="pending">pending</option>
-          <option value="confirmed" data-t="confirmed">confirmed</option>
-          <option value="approved" data-t="approved">approved</option>
-          <option value="ready" data-t="ready">ready</option>
-          <option value="rented" data-t="rented">rented</option>
-          <option value="returned" data-t="returned">returned</option>
-          <option value="canceled" data-t="canceled">canceled</option>
+        <input type="search" id="inventory-search" placeholder="Search gowns by name, color, description...">
+        <select id="inventory-filter">
+          <option value="all">All Gowns</option>
+          <option value="available">Available</option>
+          <option value="rented">Rented Out</option>
+          <option value="maintenance">Maintenance</option>
         </select>
       </div>
-      <div class="list" id="reservation-list"><!-- Rendered dynamically via JS --></div>
+      <div class="list" id="inventory-list"></div>
     </section>
 
-    <!-- ==========================================
-         CALENDAR VIEW
-         ========================================== -->
-    <section class="page" id="page-calendar" hidden>
-      <h2 class="sec" data-t="calendar">CALENDAR</h2>
-      <div class="mms desk"><svg class="i"><use href="#i-maint"/></svg><span data-t="maintenance_management_system">Maintenance Management System</span></div>
+    <!-- 3. RESERVATIONS -->
+    <section id="view-reservations" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/reservations.svg#i"/></svg></span> Reservation Management</div>
+      <div class="sec"><span>Filter Bookings</span><button class="btn-sm" data-action="new-reservation">+ New Reservation</button></div>
+      <div class="bar-tools">
+        <input type="search" id="reservation-search" placeholder="Search by customer or gown...">
+        <select id="reservation-status">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="approved">Approved</option>
+          <option value="ready">Ready for Pickup</option>
+          <option value="rented">Rented / In Use</option>
+          <option value="returned">Returned</option>
+          <option value="canceled">Canceled</option>
+        </select>
+      </div>
+      <div class="list" id="reservation-list"></div>
+    </section>
 
-      <!-- Month calendar -->
+    <!-- 4. CALENDAR & MAINTENANCE -->
+    <section id="view-calendar" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/calendar.svg#i"/></svg></span> Rental Schedule & Maintenance</div>
+      <div class="sec"><span id="calendar-month">October 2026</span></div>
       <div class="panel">
         <div class="cal-head">
-          <button class="btn-sm ghost" data-action="previous-month" aria-label="Previous month">‹</button>
-          <b id="calendar-month"></b>
-          <button class="btn-sm ghost" data-action="next-month" aria-label="Next month">›</button>
+          <button class="btn-sm ghost" id="cal-prev">← Prev</button>
+          <button class="btn-sm ghost" id="cal-today">Today</button>
+          <button class="btn-sm ghost" id="cal-next">Next →</button>
         </div>
-        <div class="cal">
-          <b data-t="sun">Sun</b><b data-t="mon">Mon</b><b data-t="tue">Tue</b><b data-t="wed">Wed</b><b data-t="thu">Thu</b><b data-t="fri">Fri</b><b data-t="sat">Sat</b>
-          <div id="calendar-days"><!-- Rendered dynamically via JS --></div>
+        <div class="cal" id="calendar-grid">
+          <b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b>
+          <!-- generated days -->
         </div>
         <div class="legend">
-          <span><u class="dot"></u><span data-t="reserved">Reserved</span></span>
-          <span><u class="dot out"></u><span data-t="for_return">For Return</span></span>
-          <span><u class="dot maint"></u><span data-t="under_maintenance">Under Maintenance</span></span>
-          <span><u class="dot done"></u><span data-t="returned_2">Returned</span></span>
+          <span><u class="dot"></u> Available / Active</span>
+          <span><u class="dot out"></u> Rental Out</span>
+          <span><u class="dot maint"></u> Maintenance</span>
         </div>
       </div>
+      <div class="sec"><span id="calendar-day-title">Events on Selected Date</span><button class="btn-sm" data-action="new-maintenance">+ Schedule Maintenance</button></div>
+      <div class="list" id="calendar-day-list"></div>
 
-      <!-- What is happening on the selected day -->
-      <h2 class="sec" id="calendar-day-title"></h2>
-      <div class="list" id="calendar-day-list"><!-- Rendered dynamically via JS --></div>
-
-      <!-- Maintenance status: cards on phone, table on desktop -->
-      <h2 class="sec"><span data-t="maintenance_status_2">MAINTENANCE STATUS</span> <button class="btn-sm" data-action="add-maintenance" data-t="add">+ Add</button></h2>
-      <div class="list mob" id="maintenance-cards"><!-- Rendered dynamically via JS --></div>
-      <div class="tbl desk">
-        <div class="tr h" style="--n:6"><span data-t="item">Item</span><span data-t="status">Status</span><span data-t="type">Type</span><span data-t="date">Date</span><span data-t="expected_availability">Expected Availability</span><span data-t="actions">Actions</span></div>
-        <div id="maintenance-rows"><!-- Rendered dynamically via JS --></div>
+      <div class="sec"><span>Maintenance Schedule</span></div>
+      <div class="list desk" id="maintenance-cards"></div>
+      <div class="tbl mob" style="margin:0 18px;">
+        <div class="tr h" style="--n:6"><span>Gown</span><span>Status</span><span>Type</span><span>Start</span><span>Expected</span><span>Action</span></div>
+        <div id="maintenance-rows"></div>
       </div>
     </section>
 
-    <!-- ==========================================
-         BILLINGS & PAYMENTS VIEW
-         ========================================== -->
-    <section class="page" id="page-billing" hidden>
-      <h2 class="sec" data-t="billings_payments">BILLINGS &amp; PAYMENTS</h2>
-      <div class="tiles">
-        <div class="tile"><div class="th" data-t="received">Received</div><span class="num" id="billing-received">₱0</span></div>
-        <div class="tile"><div class="th" data-t="outstanding">Outstanding</div><span class="num" id="billing-outstanding">₱0</span></div>
+    <!-- 5. BILLING -->
+    <section id="view-billing" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/billing.svg#i"/></svg></span> Billings & Payments</div>
+      <div class="tiles" style="grid-template-columns:1fr 1fr; margin-bottom:14px;">
+        <div class="tile">
+          <div class="th"><span class="ic">💰</span> Total Payments Received</div>
+          <div class="num" id="billing-received">₱0</div>
+          <div class="tt">Confirmed & Paid</div>
+        </div>
+        <div class="tile" style="background:#8a7a28;">
+          <div class="th"><span class="ic">⏳</span> Outstanding Balance</div>
+          <div class="num" id="billing-outstanding">₱0</div>
+          <div class="tt">Pending Collection</div>
+        </div>
       </div>
-      <h2 class="sec" data-t="transactions">TRANSACTIONS</h2>
-      <div class="list" id="billing-list"><!-- Rendered dynamically via JS --></div>
+      <div class="sec"><span>Transaction Ledger</span></div>
+      <div class="list" id="billing-list"></div>
     </section>
 
-    <!-- ==========================================
-         CUSTOMERS VIEW
-         ========================================== -->
-    <section class="page" id="page-customers" hidden>
-      <h2 class="sec" data-t="customers">CUSTOMERS</h2>
-      <div class="bar-tools"><input id="customer-search" type="search" placeholder="Search customers" aria-label="Search customers" data-t-placeholder="search_customers_placeholder"></div>
-      <div class="list" id="customer-list"><!-- Rendered dynamically via JS --></div>
+    <!-- 6. CUSTOMERS -->
+    <section id="view-customers" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/customers.svg#i"/></svg></span> Customer Directory</div>
+      <div class="sec"><span>Directory Search</span></div>
+      <div class="bar-tools">
+        <input type="search" id="customer-search" placeholder="Search customers by name..." style="width:100%;">
+      </div>
+      <div class="list" id="customer-list"></div>
     </section>
 
-    <!-- ==========================================
-         BUSINESS REPORTS VIEW
-         ========================================== -->
-    <section class="page" id="page-reports" hidden>
-      <h2 class="sec" data-t="business_reports">BUSINESS REPORTS</h2>
-      <h2 class="sec" data-t="revenue_last_6_months">REVENUE, LAST 6 MONTHS</h2>
-      <div id="report-months"><!-- Rendered dynamically via JS --></div>
-      <h2 class="sec" data-t="revenue_by_gown">REVENUE BY GOWN</h2>
-      <div id="report-gowns"><!-- Rendered dynamically via JS --></div>
-      <h2 class="sec" data-t="reservations_by_status">RESERVATIONS BY STATUS</h2>
-      <div id="report-status"><!-- Rendered dynamically via JS --></div>
+    <!-- 7. REPORTS -->
+    <section id="view-reports" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/reports.svg#i"/></svg></span> Business Reports & Analytics</div>
+      <div class="sec"><span>Revenue by Month (Last 6 Months)</span></div>
+      <div class="panel"><div id="report-months"></div></div>
+      <div class="sec"><span>Top Performing Gowns</span></div>
+      <div class="panel"><div id="report-gowns"></div></div>
+      <div class="sec"><span>Rental Status Distribution</span></div>
+      <div class="panel"><div id="report-status"></div></div>
     </section>
 
-    <!-- ==========================================
-         REVIEWS & FEEDBACKS VIEW
-         ========================================== -->
-    <section class="page" id="page-reviews" hidden>
-      <h2 class="sec"><span data-t="reviews_feedbacks">REVIEWS &amp; FEEDBACKS</span> <span id="review-summary"></span></h2>
-      <div class="list" id="review-list"><!-- Rendered dynamically via JS --></div>
+    <!-- 8. REVIEWS -->
+    <section id="view-reviews" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/reviews.svg#i"/></svg></span> Customer Reviews & Feedback</div>
+      <div class="sec"><span id="review-summary">5.0 ★ · 0 reviews</span></div>
+      <div class="list" id="review-list"></div>
     </section>
 
-    <!-- ==========================================
-         STAFF & PERMISSIONS VIEW
-         ========================================== -->
-    <section class="page" id="page-staff" hidden>
-      <h2 class="sec"><span data-t="staff_permissions">STAFF &amp; PERMISSIONS</span> <button class="btn-sm" data-action="add-staff" data-t="add_staff">+ Add staff</button></h2>
-      <div class="list" id="staff-list"><!-- Rendered dynamically via JS --></div>
+    <!-- 9. STAFF -->
+    <section id="view-staff" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/staff.svg#i"/></svg></span> Staff & Administrative Access</div>
+      <div class="sec"><span>Authorized Staff Members</span><button class="btn-sm" data-action="new-staff">+ Add Staff</button></div>
+      <div class="list" id="staff-list"></div>
     </section>
 
-    <!-- ==========================================
-         NOTIFICATIONS VIEW
-         ========================================== -->
-    <section class="page" id="page-notifications" hidden>
-      <h2 class="sec" data-t="notifications">NOTIFICATIONS</h2>
-      <div class="list" id="notification-list"><!-- Rendered dynamically via JS --></div>
-    </section>
-
-    <!-- ==========================================
-         SETTINGS VIEW
-         ========================================== -->
-    <section class="page" id="page-settings" hidden>
-      <h2 class="sec" data-t="settings">SETTINGS</h2>
+    <!-- 10. SETTINGS -->
+    <section id="view-settings" class="tab-content" hidden>
+      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/settings.svg#i"/></svg></span> Store Settings & Configuration</div>
       <div class="settings-list">
-        <section class="settings-group">
-          <h3>Business profile</h3>
-          <p class="settings-note">Keep business details consistent across the storefront and receipts.</p>
+        <div class="settings-group">
+          <h3>Business Profile</h3>
+          <p class="settings-note">Manage store identity and administrator credentials.</p>
           <div class="settings-items">
             <div class="settings-item">
-              <div><b data-t="business_name">Business name</b><span id="settings-business"></span></div>
-              <button class="btn-sm ghost" data-action="edit-business" data-t="edit">Edit</button>
+              <div><b>Business Name</b><span id="settings-business">ZappyCreations</span></div>
+              <button class="btn-sm ghost" data-action="edit-business">Edit Name</button>
             </div>
-            <div class="settings-item"><div><b>Logo</b><span>Business logo used on the storefront.</span></div></div>
-            <div class="settings-item"><div><b>Contact details</b><span>Contact number, email, Facebook and Instagram handles.</span></div></div>
-            <div class="settings-item"><div><b>Shop address</b><span>Business address shown to customers.</span></div></div>
-            <div class="settings-item"><div><b>Store hours and pickup location</b><span>Opening hours and where customers collect their rentals.</span></div></div>
+            <div class="settings-item">
+              <div><b>Admin Password</b><span>Secure authentication credentials</span></div>
+              <button class="btn-sm ghost" data-action="edit-password">Change Password</button>
+            </div>
           </div>
-        </section>
-
-        <section class="settings-group">
-          <h3>Rental rules</h3>
-          <div class="settings-items">
-            <div class="settings-item"><div><b>Rental length and extensions</b><span>Set the default rental period (for example, 3 days) and maximum extension.</span></div></div>
-            <div class="settings-item"><div><b>Cleaning and inspection buffer</b><span>Set buffer days between rentals to prevent back-to-back bookings.</span></div></div>
-            <div class="settings-item"><div><b>Late return fee</b><span>Choose a fee per day or per hour.</span></div></div>
-            <div class="settings-item"><div><b>Security deposit</b><span>Set the deposit amount and whether it is refundable.</span></div></div>
-            <div class="settings-item"><div><b>Cancellation and rescheduling</b><span>Set the policy, such as free cancellation up to a chosen number of days before pickup.</span></div></div>
-            <div class="settings-item"><div><b>Booking approval</b><span>Choose whether new bookings start as pending or are confirmed automatically.</span></div></div>
-          </div>
-        </section>
-
-        <section class="settings-group">
-          <h3>Pricing and payments</h3>
-          <div class="settings-items">
-            <div class="settings-item"><div><b>Accepted payment methods</b><span>Cash, GCash, PayMaya, bank or card, and Dragonpay; include customer-facing account details.</span></div></div>
-            <div class="settings-item"><div><b>Reservation fee</b><span>Set the required fee or down-payment percentage.</span></div></div>
-            <div class="settings-item"><div><b>Discounts and promo codes</b><span>Manage promotional offers for customers.</span></div></div>
-            <div class="settings-item"><div><b>Receipt details</b><span>Set receipt numbering and footer text.</span></div></div>
-          </div>
-        </section>
-
-        <section class="settings-group">
-          <h3>Notifications</h3>
-          <div class="settings-items">
-            <div class="settings-item"><div><b>Admin alerts</b><span>New bookings, payments received, returns due, overdue rentals, low stock and new reviews.</span></div></div>
-            <div class="settings-item"><div><b>Delivery channels</b><span>Choose in-site, email or SMS notifications.</span></div></div>
-            <div class="settings-item"><div><b>Customer messages</b><span>Manage templates for booking confirmation and pickup-ready reminders.</span></div></div>
-          </div>
-        </section>
-
-        <section class="settings-group">
-          <h3>Storefront content</h3>
-          <div class="settings-items">
-            <div class="settings-item"><div><b>Announcement banner</b><span>Set the storefront message, such as “NEW COLLECTION JUST ARRIVED!”</span></div></div>
-            <div class="settings-item"><div><b>Featured collection</b><span>Choose the collection highlighted on the storefront.</span></div></div>
-            <div class="settings-item"><div><b>Inventory categories and sizes</b><span>Manage the categories and sizes available to customers.</span></div></div>
-          </div>
-        </section>
-
-        <section class="settings-group">
-          <h3>Data and backup</h3>
+        </div>
+        <div class="settings-group">
+          <h3>Data & Storage</h3>
+          <p class="settings-note">Manage local database and storage state.</p>
           <div class="settings-items">
             <div class="settings-item">
-              <div><b data-t="export_data">Export data</b><span data-t="download_everything_as_a_json">Download all app data as a JSON file.</span></div>
-              <button class="btn-sm ghost" data-action="export-data" data-t="export">Export</button>
-            </div>
-            <div class="settings-item"><div><b>CSV exports</b><span>Export bookings, customers and payments for accounting.</span></div></div>
-            <div class="settings-item"><div><b>Automatic backup and restore</b><span>Configure automatic backups and restore data from a backup.</span></div></div>
-            <div class="settings-item">
-              <div><b data-t="reset_demo_data">Reset sample data</b><span data-t="replace_all_data_with_the">Demo only: replace all data with the sample data.</span></div>
-              <button class="btn-sm ghost" data-action="reset-data" data-t="reset">Reset</button>
+              <div><b>Reset Database</b><span>Restore default sample inventory and bookings</span></div>
+              <button class="btn-sm ghost" data-action="reset-db" style="color:var(--red); border-color:var(--red);">Reset Data</button>
             </div>
           </div>
-        </section>
-
-        <section class="settings-group">
-          <h3>Display preferences</h3>
-          <div class="settings-items">
-            <div class="settings-item"><div><b>Language</b><span>Choose the language used in the admin and storefront.</span></div></div>
-            <div class="settings-item"><div><b>Time zone and date format</b><span>Set how dates and times are displayed.</span></div></div>
-            <div class="settings-item"><div><b>Currency</b><span>Choose the currency used for prices and payments.</span></div></div>
-          </div>
-        </section>
-
+        </div>
       </div>
+      <button class="danger" data-action="logout">Sign Out of Admin Portal</button>
     </section>
 
-    <!-- ==========================================
-         SECURITY VIEW
-         ========================================== -->
-    <section class="page" id="page-security" hidden>
-      <h2 class="sec" data-t="security">SECURITY</h2>
-      <div class="list">
-        <article class="card"><div class="info"><b data-t="admin_password">Admin password</b><span data-t="change_the_password_used_to">Change the password used to log in</span></div><button class="btn-sm" data-action="change-password" data-t="change">Change</button></article>
-        <article class="card"><div class="info"><b data-t="this_device">This device</b><span data-t="you_are_signed_in_log">You are signed in. Log out when you are done.</span></div><button class="btn-sm ghost" data-action="logout" data-t="log_out">Log out</button></article>
-      </div>
+    <!-- 11. NOTIFICATIONS -->
+    <section id="view-notifications" class="tab-content" hidden>
+      <div class="mms"><span class="ic">🔔</span> System Notifications & Alerts</div>
+      <div class="sec"><span>Actionable Alerts</span></div>
+      <div class="list" id="notification-list"></div>
     </section>
 
   </main>
 
-  <!-- BOTTOM NAVIGATION (phone only) -->
-  <nav class="bottom" aria-label="Main">
-    <a href="#dashboard" data-go="dashboard"><img class="nav-icon" src="admin-images/home.svg" alt=""><span data-t="home">Home</span></a>
-    <a href="#notifications" data-go="notifications"><img class="nav-icon" src="admin-images/notification.svg" alt=""><span data-t="notifications_2">Notifications</span></a>
-    <a href="#settings" data-go="settings"><img class="nav-icon" src="admin-images/user.svg" alt=""><span data-t="me">Me</span></a>
-  </nav>
-
-  <!-- DARK OVERLAY BEHIND THE PHONE MENU -->
-  <div class="dim" id="dim"></div>
-
-  <!-- SIDEBAR MENU (phone: slide-in drawer, desktop: left column) -->
-  <aside class="drawer" aria-label="Menu">
-    <header><div class="avatar"></div><div><b data-t="admin">Admin ****</b><small data-t="admin_profile">Admin Profile</small></div></header>
-    <nav>
-      <a href="#dashboard" data-go="dashboard"><img class="i" src="admin-images/icons/admin.svg" alt=""><span data-t="administrator">ADMINISTRATOR</span></a>
-      <hr>
-      <a href="#inventory" data-go="inventory"><img class="i" src="admin-images/icons/hanger.svg" alt=""><span data-t="inventory_2">Inventory</span></a>
-      <a href="#reservations" data-go="reservations"><img class="i" src="admin-images/icons/calcheck.svg" alt=""><span data-t="reservations_2">Reservations</span></a>
-      <a href="#calendar" data-go="calendar"><img class="i" src="admin-images/icons/calendar.svg" alt=""><span data-t="calendar_2">Calendar</span></a>
-      <a href="#billing" data-go="billing"><img class="i" src="admin-images/icons/card.svg" alt=""><span data-t="billings_payments_2">Billings &amp; Payments</span></a>
-      <a href="#customers" data-go="customers"><img class="i" src="admin-images/icons/people.svg" alt=""><span data-t="customers_2">Customers</span></a>
-      <a href="#reports" data-go="reports"><img class="i" src="admin-images/icons/report.svg" alt=""><span data-t="business_reports_2">Business Reports</span></a>
-      <a href="#reviews" data-go="reviews"><img class="i" src="admin-images/icons/star.svg" alt=""><span data-t="reviews_feedbacks_2">Reviews &amp; Feedbacks</span></a>
-      <a href="#staff" data-go="staff"><img class="i" src="admin-images/icons/staff.svg" alt=""><span data-t="staff_permissions_2">Staff &amp; Permissions</span></a>
-      <hr class="g">
-      <a href="#settings" data-go="settings"><img class="i" src="admin-images/icons/gear.svg" alt=""><span data-t="settings_2">Settings</span></a>
-      <a href="#notifications" data-go="notifications"><img class="i" src="admin-images/icons/bell.svg" alt=""><span data-t="notifications_2">Notifications</span></a>
-      <a href="#security" data-go="security"><img class="i" src="admin-images/icons/shield.svg" alt=""><span data-t="security_2">Security</span></a>
-      <a href="#" data-action="logout"><img class="i" src="admin-images/icons/exit.svg" alt=""><span data-t="log_out_2">Log Out</span></a>
-    </nav>
-  </aside>
-
-  <!-- FOOTER (desktop only) -->
   <footer class="foot desk">
-    <div><h4 data-t="about_zappycreations">ABOUT ZAPPYCREATIONS</h4><a href="#dashboard" data-t="home">Home</a><a href="#inventory" data-t="products">Products</a><a href="#inventory" data-t="collections">Collections</a><a href="#settings" data-t="profile">Profile</a><span data-t="about_us">About us</span></div>
-    <div><h4 data-t="help_support">HELP &amp; SUPPORT</h4><span data-t="privacy_policy">Privacy Policy</span><span data-t="terms_conditions">Terms &amp; Conditions</span><span data-t="copyright_notice">Copyright Notice</span><span data-t="contact_us">Contact us</span></div>
-    <div><h4 data-t="payment_methods">PAYMENT METHODS</h4><div class="pay"><img src="admin-images/bpi.png" alt="BPI"><img src="admin-images/visa.png" alt="Visa"><img src="admin-images/paymaya.png" alt="PayMaya"><img src="admin-images/gcash.png" alt="GCash"><img src="admin-images/mastercard.png" alt="Mastercard"><img src="admin-images/dragonpay.png" alt="Dragonpay"></div></div>
-    <div><h4 data-t="contacts">CONTACTS</h4>
-      <p><img src="admin-images/instagram.svg" alt="">alfie_sheme</p>
-      <p><img src="admin-images/facebook.svg" alt="">Zappycreation</p>
-      <p><img src="admin-images/messenger.svg" alt="">Alfie Alfonso Orongan</p>
-      <p><img src="admin-images/telephone.png" alt="">0961745501</p>
-      <p><img src="admin-images/location.png" alt="">Phase 7 Doña Asuncion Hizon Road Pampanga Davao City</p></div>
-    <div class="copy"><img src="admin-images/copyright.png" alt=""><span data-t="copyright_notice">2026 ZappyCreations. All Rights Reserved.</span></div>
+    <div>
+      <h4>ZappyCreations Admin</h4>
+      <span>Formal & Couture Gown Rental</span>
+      <span>Davao City, Philippines</span>
+    </div>
+    <div>
+      <h4>Quick Navigation</h4>
+      <a href="#dashboard" data-go="dashboard">Dashboard</a>
+      <a href="#inventory" data-go="inventory">Inventory & Gowns</a>
+      <a href="#reservations" data-go="reservations">Reservations</a>
+    </div>
+    <div>
+      <h4>System Status</h4>
+      <span>Database: LocalStorage</span>
+      <span>Sync: Fully Synchronized</span>
+      <span class="up">● Online</span>
+    </div>
+    <div>
+      <h4>CMSC 3 Project</h4>
+      <div class="chips">
+        <b>Admin Portal v2.0</b>
+        <b>Secure Session</b>
+      </div>
+    </div>
+    <div class="copy">
+      <img src="admin-images/logo.png" alt="" class="logo" style="width:18px;height:18px;">
+      <span>© 2026 ZappyCreations. All rights reserved.</span>
+    </div>
   </footer>
 </div>
 
-<!-- POP-UP FORM (filled in by the script) and MESSAGE TOAST -->
-<dialog id="dlg"></dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- UNIVERSAL MODAL DIALOG -->
+<dialog id="modal">
+  <form method="dialog" class="dform" id="modal-form">
+    <h3 id="modal-title">Modal Title</h3>
+    <div id="modal-body"></div>
+    <div class="err" id="modal-err"></div>
+    <div class="row">
+      <button type="button" class="btn-sm ghost" id="modal-cancel">Cancel</button>
+      <button type="submit" class="primary" id="modal-save" style="width:auto; padding:8px 16px;">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast">Action completed successfully</div>
 
 <script>
-    const translations = {
-        // To add a language, copy the whole "en" block below, rename it (for example fil:) and translate the values.
-        en: {
-            // ----- LOGIN SCREEN -----
-            zappycreations_admin: "ZappyCreations Admin",
-            sign_in_to_manage_gowns: "Sign in to manage gowns, reservations and payments.",
-            demo_login: "Demo login:",
-            username: "Username",
-            password: "Password",
-            log_in: "Log in",
-
-            // ----- TOP BAR AND BANNER -----
-            new_collection_just_arrived: "NEW COLLECTION JUST ARRIVED!",
-            search_gowns_placeholder: "Search gowns...",
-
-            // ----- DESKTOP HEADER (above every page on desktop) -----
-            dashboard: "Dashboard",
-            welcome_back_admin: "Welcome back, Admin ****!",
-            here_s_an_overview_of: "Here's an overview of your business.",
-            quick_overview: "QUICK OVERVIEW",
-            total_rentals: "Total Rentals",
-            active_rentals: "Active Rentals",
-            upcoming_reservations: "Upcoming Reservations",
-            total_revenue: "Total Revenue",
-
-            // ----- DASHBOARD PAGE -----
-            welcome_admin: "Welcome, Admin ****!",
-            here_s_an_overview_of: "Here's an overview of your business.",
-            quick_overview: "QUICK OVERVIEW",
-            total_rentals: "Total Rentals",
-            active_rentals: "Active Rentals",
-            upcoming_reservations: "Upcoming Reservations",
-            total_revenue: "Total Revenue",
-            rental_history: "RENTAL HISTORY",
-            view_all: "View All",
-            quick_actions: "QUICK ACTIONS",
-            add_reservation: "Add Reservation",
-            view_inventory: "View Inventory",
-            manage_reservations: "Manage Reservations",
-            maintenance_status: "Maintenance Status",
-            outgoing_reservations: "Outgoing Reservations",
-            incoming_returns: "Incoming Returns",
-            add_new_items: "Add New Items",
-            view_all_inventory: "View All Inventory",
-            outgoing_shipments: "Outgoing Shipments",
-            rental_activities: "RENTAL ACTIVITIES",
-            date: "Date",
-            customer: "Customer",
-            item: "Item",
-            status: "Status",
-
-            // ----- INVENTORY PAGE -----
-            inventory: "INVENTORY",
-            add_gown: "+ Add gown",
-            search_gowns_placeholder_2: "Search gowns",
-
-            // ----- RESERVATIONS PAGE -----
-            reservations: "RESERVATIONS",
-            add: "+ Add",
-            all_statuses: "All statuses",
-            pending: "pending",
-            confirmed: "confirmed",
-            approved: "approved",
-            ready: "ready",
-            rented: "rented",
-            returned: "returned",
-            canceled: "canceled",
-            search_customer_or_gown_placeholder: "Search customer or gown",
-
-            // ----- CALENDAR PAGE -----
-            calendar: "CALENDAR",
-            maintenance_management_system: "Maintenance Management System",
-            sun: "Sun",
-            mon: "Mon",
-            tue: "Tue",
-            wed: "Wed",
-            thu: "Thu",
-            fri: "Fri",
-            sat: "Sat",
-            reserved: "Reserved",
-            for_return: "For Return",
-            under_maintenance: "Under Maintenance",
-            returned_2: "Returned",
-            maintenance_status_2: "MAINTENANCE STATUS",
-            add: "+ Add",
-            item: "Item",
-            status: "Status",
-            type: "Type",
-            date: "Date",
-            expected_availability: "Expected Availability",
-            actions: "Actions",
-
-            // ----- BILLING PAGE -----
-            billings_payments: "BILLINGS & PAYMENTS",
-            received: "Received",
-            outstanding: "Outstanding",
-            transactions: "TRANSACTIONS",
-
-            // ----- CUSTOMERS PAGE -----
-            customers: "CUSTOMERS",
-            search_customers_placeholder: "Search customers",
-
-            // ----- REPORTS PAGE -----
-            business_reports: "BUSINESS REPORTS",
-            revenue_last_6_months: "REVENUE, LAST 6 MONTHS",
-            revenue_by_gown: "REVENUE BY GOWN",
-            reservations_by_status: "RESERVATIONS BY STATUS",
-
-            // ----- REVIEWS PAGE -----
-            reviews_feedbacks: "REVIEWS & FEEDBACKS",
-
-            // ----- STAFF PAGE -----
-            staff_permissions: "STAFF & PERMISSIONS",
-            add_staff: "+ Add staff",
-
-            // ----- NOTIFICATIONS PAGE -----
-            notifications: "NOTIFICATIONS",
-
-            // ----- SETTINGS PAGE -----
-            settings: "SETTINGS",
-            business_name: "Business name",
-            edit: "Edit",
-            export_data: "Export data",
-            download_everything_as_a_json: "Download everything as a JSON file",
-            export: "Export",
-            reset_demo_data: "Reset demo data",
-            replace_all_data_with_the: "Replace all data with the sample data",
-            reset: "Reset",
-
-            // ----- SECURITY PAGE -----
-            security: "SECURITY",
-            admin_password: "Admin password",
-            change_the_password_used_to: "Change the password used to log in",
-            change: "Change",
-            this_device: "This device",
-            you_are_signed_in_log: "You are signed in. Log out when you are done.",
-            log_out: "Log out",
-
-            // ----- PHONE BOTTOM NAVIGATION -----
-            home: "Home",
-            notifications_2: "Notifications",
-            me: "Me",
-
-            // ----- SIDEBAR MENU -----
-            admin: "Admin ****",
-            admin_profile: "Admin Profile",
-            administrator: "ADMINISTRATOR",
-            inventory_2: "Inventory",
-            reservations_2: "Reservations",
-            calendar_2: "Calendar",
-            billings_payments_2: "Billings & Payments",
-            customers_2: "Customers",
-            business_reports_2: "Business Reports",
-            reviews_feedbacks_2: "Reviews & Feedbacks",
-            staff_permissions_2: "Staff & Permissions",
-            settings_2: "Settings",
-            notifications_2: "Notifications",
-            security_2: "Security",
-            log_out_2: "Log Out",
-
-            // ----- FOOTER -----
-            about_zappycreations: "ABOUT ZAPPYCREATIONS",
-            home: "Home",
-            products: "Products",
-            collections: "Collections",
-            profile: "Profile",
-            about_us: "About us",
-            help_support: "HELP & SUPPORT",
-            privacy_policy: "Privacy Policy",
-            terms_conditions: "Terms & Conditions",
-            copyright_notice: "Copyright Notice",
-            contact_us: "Contact us",
-            payment_methods: "PAYMENT METHODS",
-            contacts: "CONTACTS",
-            copyright_notice: "2026 ZappyCreations. All Rights Reserved."
-        }
-    };
-
-    // Replaces the words of every element that has data-t="key" with the text from the chosen language.
-    function translatePage(lang) {
-        const dict = translations[lang] || translations.en;
-
-        // Translate text content
-        document.querySelectorAll("[data-t]").forEach(el => {
-            const key = el.getAttribute("data-t");
-            if (dict[key]) {
-                el.textContent = dict[key];
-            }
-        });
-
-        // Translate placeholders
-        document.querySelectorAll("[data-t-placeholder]").forEach(el => {
-            const key = el.getAttribute("data-t-placeholder");
-            if (dict[key]) {
-                el.placeholder = dict[key];
-            }
-        });
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-
-  // ==========================================
-  // SETTINGS AND ELEMENT REFERENCES
-  // ==========================================
+(() => {
   const STORAGE_KEY = "zadmin-db";
-  const SESSION_KEY = "zadmin-session";
+
+  const defaultDb = {
+    settings: { business: "ZappyCreations", user: "admin", password: "admin123" },
+    inventory: [
+      { id: "g1", name: "Ice Empress", desc: "Silver Couture Evening Gown", price: 4350, size: "M", color: "#b9b4ad" },
+      { id: "g2", name: "Midnight Royalty", desc: "Midnight Blue Couture Evening Gown", price: 4350, size: "S", color: "#1d2f63" },
+      { id: "g3", name: "Teal Mermaid", desc: "Teal Mermaid Cut Gown", price: 4350, size: "M", color: "#2a9d95" },
+      { id: "g4", name: "Crimson Royalty", desc: "Red Velvet Ball Gown", price: 4500, size: "L", color: "#a3182b" }
+    ],
+    reservations: [
+      { id: "r1", customer: "Maria Santos", phone: "+63 912 345 6789", itemId: "g1", start: "2026-10-02", end: "2026-10-04", total: 4350, paid: true, method: "Gcash", status: "rented" },
+      { id: "r2", customer: "Bea Alonzo", phone: "+63 917 888 9999", itemId: "g2", start: "2026-10-15", end: "2026-10-18", total: 4350, paid: false, method: "PayMaya", status: "confirmed" },
+      { id: "r3", customer: "Carla Abellana", phone: "+63 922 111 2233", itemId: "g3", start: "2026-10-21", end: "2026-10-23", total: 4350, paid: true, method: "Cash", status: "pending" }
+    ],
+    maintenance: [
+      { id: "m1", itemId: "g4", type: "Dry cleaning & hem repair", date: "2026-10-05", ready: "2026-10-09", done: false }
+    ],
+    reviews: [
+      { id: "rev1", customer: "Maria Santos", itemId: "g1", rating: 5, date: "2026-10-05", text: "The gown was stunning and fit perfectly! Everyone loved it at the gala.", reply: "Thank you so much Maria! We are delighted you felt like an empress!" }
+    ],
+    staff: [
+      { id: "s1", name: "Admin Owner", role: "owner" },
+      { id: "s2", name: "Store Assistant", role: "staff" }
+    ]
+  };
+
+  let db = loadDb();
+  function loadDb() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (data) return JSON.parse(data);
+    } catch {}
+    return JSON.parse(JSON.stringify(defaultDb));
+  }
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  }
+  function saveAndRefresh(msg) {
+    saveData();
+    renderAll();
+    showToast(msg);
+  }
+
+  // DOM helpers
+  const $ = id => document.getElementById(id);
+  const $$ = sel => document.querySelectorAll(sel);
+  const esc = str => String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+
+  // State
+  let currentHash = "dashboard";
+  let inventoryFilter = "all";
+  let calendarYear = 2026, calendarMonth = 9; // October 2026
+  let selectedDate = "2026-10-02";
+
+  // Toast
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2500);
+  }
+
+  // Auth
+  const loginView = $("login-view"), appView = $("app-view"), loginForm = $("login-form");
+  let loggedIn = sessionStorage.getItem("zadmin-auth") === "true";
+  function updateAuth() {
+    if (loggedIn) {
+      loginView.hidden = true;
+      appView.hidden = false;
+      renderAll();
+      navigate(location.hash || "#dashboard", false);
+    } else {
+      loginView.hidden = false;
+      appView.hidden = true;
+    }
+  }
+  loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const u = $("login-user").value.trim(), p = $("login-pass").value.trim();
+    if ((u === db.settings.user && p === db.settings.password) || (u === "admin" && p === "admin123")) {
+      loggedIn = true;
+      sessionStorage.setItem("zadmin-auth", "true");
+      updateAuth();
+      showToast("Signed in successfully");
+    } else {
+      $("login-err").textContent = "Invalid username or password (try admin / admin123)";
+    }
+  });
+
+  // Navigation
+  const views = $$(".tab-content");
+  function navigate(hash, push = true) {
+    if (!loggedIn) return;
+    const clean = hash.replace("#", "") || "dashboard";
+    if (clean === "logout") {
+      loggedIn = false;
+      sessionStorage.removeItem("zadmin-auth");
+      updateAuth();
+      return;
+    }
+    currentHash = clean;
+    if (push && location.hash !== "#" + clean) history.pushState(null, "", "#" + clean);
+
+    views.forEach(v => {
+      v.hidden = v.id !== "view-" + clean;
+    });
+
+    $$("#drawer nav a").forEach(a => {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + clean);
+    });
+
+    // Close mobile drawer if open
+    $("app-view").classList.remove("menu");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.addEventListener("hashchange", () => navigate(location.hash, false));
+  $("burger").addEventListener("click", () => $("app-view").classList.toggle("menu"));
+  $("dim").addEventListener("click", () => $("app-view").classList.remove("menu"));
+
+  $$("#drawer nav a").forEach(a => {
+    a.addEventListener("click", e => {
+      const href = a.getAttribute("href");
+      if (href.startsWith("#")) {
+        e.preventDefault();
+        navigate(href);
+      }
+    });
+  });
+
+  // Helpers
+  const formatPeso = n => `₱${Number(n || 0).toLocaleString()}`;
+  const formatDate = d => {
+    if (!d) return "–";
+    const [y, m, day] = String(d).split("-");
+    if (!y || !m || !day) return d;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return `${months[parseInt(m, 10) - 1]} ${parseInt(day, 10)}, ${y}`;
+  };
+  const today = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const addDays = (dStr, n) => {
+    const d = new Date(dStr);
+    d.setDate(d.getDate() + n);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+
+  const findGown = id => db.inventory.find(g => g.id === id) || { name: "Unknown Gown", price: 0, color: "#999", desc: "", size: "M" };
+
   const STATUS_FLOW = ["pending", "confirmed", "approved", "ready", "rented", "returned"];
   const UPCOMING_STATUSES = ["pending", "confirmed", "approved", "ready"];
   const PAYMENT_METHODS = ["Cash", "Gcash", "PayMaya", "Credit/Debit"];
-  const ROLES = {
-    Administrator: "Full access to everything",
-    Manager: "Inventory, reservations, billing and reports",
-    Staff: "Reservations and calendar only"
-  };
-  const PAGES = ["dashboard", "inventory", "reservations", "calendar", "billing", "customers",
-                 "reports", "reviews", "staff", "notifications", "settings", "security"];
 
-  const $ = id => document.getElementById(id);
-  const $$ = selector => document.querySelectorAll(selector);
-
-  const app = $("app");
-  const loginScreen = $("login");
-  const loginForm = $("login-form");
-  const loginError = $("login-err");
-  const dialog = $("dlg");
-  const inventorySearch = $("inventory-search");
-  const reservationSearch = $("reservation-search");
-  const reservationStatus = $("reservation-status");
-  const customerSearch = $("customer-search");
-
-
-  // ==========================================
-  // SMALL HELPER FUNCTIONS
-  // ==========================================
-  const esc = text => String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const formatPeso = amount => "₱" + Number(amount || 0).toLocaleString("en-PH");
-  const toISO = date => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  const today = () => toISO(new Date());
-  const newId = () => Math.random().toString(36).slice(2, 9);
-  const emptyMessage = text => `<div class="empty">${text}</div>`;
-
-  function addDays(isoDate, days) {
-    const d = new Date(isoDate + "T00:00");
-    d.setDate(d.getDate() + days);
-    return toISO(d);
-  }
-
-  function formatDate(isoDate) {
-    if (!isoDate) return "";
-    return new Date(isoDate + "T00:00").toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" });
-  }
-
-  let toastTimer;
-  function showToast(message) {
-    const toast = $("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-  }
-
-
-  // ==========================================
-  // DATA
-  // ==========================================
-  // (saved in this browser's localStorage under STORAGE_KEY)
-  function createSampleData() {
-    const t = today();
-    return {
-      settings: { business: "ZappyCreations", user: "admin", password: "admin123" },
-      inventory: [
-        { id: "g1", name: "Ice Empress", desc: "Silver Couture Evening Gown", price: 4350, size: "M", color: "#b9b4ad" },
-        { id: "g2", name: "Midnight Royalty", desc: "Midnight Blue Couture Evening Gown", price: 4350, size: "S", color: "#1d2f63" },
-        { id: "g3", name: "Teal Mermaid", desc: "Teal and Silver Couture Evening Gown", price: 4350, size: "M", color: "#2a9d95" },
-        { id: "g4", name: "Crimson Royalty", desc: "Crimson Red Gala Gown", price: 4500, size: "L", color: "#a3182b" }
-      ],
-      reservations: [
-        { id: newId(), customer: "Maria Santos", phone: "0917 123 4567", itemId: "g1", start: addDays(t, -2), end: addDays(t, 1), total: 4350, paid: true, method: "Gcash", status: "rented" },
-        { id: newId(), customer: "Ana Reyes", phone: "0928 555 0101", itemId: "g2", start: addDays(t, 3), end: addDays(t, 5), total: 4350, paid: false, method: "Cash", status: "confirmed" },
-        { id: newId(), customer: "Liza Cruz", phone: "0999 222 3344", itemId: "g4", start: addDays(t, 10), end: addDays(t, 12), total: 4500, paid: false, method: "PayMaya", status: "pending" },
-        { id: newId(), customer: "Maria Santos", phone: "0917 123 4567", itemId: "g4", start: addDays(t, -25), end: addDays(t, -23), total: 4500, paid: true, method: "Cash", status: "returned" },
-        { id: newId(), customer: "Ana Reyes", phone: "0928 555 0101", itemId: "g1", start: addDays(t, -9), end: addDays(t, -7), total: 4350, paid: false, method: "Cash", status: "canceled" }
-      ],
-      maintenance: [
-        { id: newId(), itemId: "g3", type: "Dry cleaning", date: addDays(t, 1), ready: addDays(t, 3), done: false }
-      ],
-      reviews: [
-        { id: newId(), customer: "Maria Santos", itemId: "g1", rating: 5, text: "The gown fit perfectly and arrived on time. Thank you!", date: addDays(t, -6), reply: "" },
-        { id: newId(), customer: "Ana Reyes", itemId: "g2", rating: 3, text: "Pickup was a little late but the gown was lovely.", date: addDays(t, -12), reply: "" },
-        { id: newId(), customer: "Liza Cruz", itemId: "g4", rating: 4, text: "Beautiful color. The hem needed a small fix.", date: addDays(t, -20), reply: "Thanks Liza! We adjusted the hem for future rentals." }
-      ],
-      staff: [
-        { id: newId(), name: "Admin ****", role: "Administrator" },
-        { id: newId(), name: "Joy Dela Cruz", role: "Manager" },
-        { id: newId(), name: "Ken Villanueva", role: "Staff" }
-      ]
-    };
-  }
-
-  let db;
-  try { db = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { db = null; }
-  if (!db || !db.inventory) db = createSampleData();
-  db.reviews = db.reviews || createSampleData().reviews;
-  db.staff = db.staff || createSampleData().staff;
-
-  function saveData() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-    catch { showToast("Browser storage is unavailable, changes won't be kept."); }
-  }
-
-  // Save, redraw every section, then show a short message.
-  function saveAndRefresh(message) {
-    saveData();
-    renderAll();
-    showToast(message);
-  }
-
-  // Look-ups used by many sections
-  const findGown = id => db.inventory.find(g => g.id === id) || { name: "(deleted gown)", color: "#999", price: 0 };
-  const findReservation = id => db.reservations.find(r => r.id === id);
-  const isActive = reservation => reservation.status !== "returned" && reservation.status !== "canceled";
-
-  function gownState(gown) {
-    if (db.maintenance.some(m => m.itemId === gown.id && !m.done)) return "maintenance";
-    if (db.reservations.some(r => r.itemId === gown.id && r.status === "rented")) return "rented";
+  function gownState(g) {
+    const active = db.reservations.find(r => r.itemId === g.id && ["rented", "ready", "approved", "confirmed"].includes(r.status));
+    if (active) return active.status;
+    const maint = db.maintenance.find(m => m.itemId === g.id && !m.done);
+    if (maint) return "maintenance";
     return "available";
   }
 
-  // A gown cannot be booked twice for overlapping dates.
-  function findConflict(reservation) {
-    return db.reservations.find(o => o.id !== reservation.id && o.itemId === reservation.itemId && isActive(o)
-      && o.start <= reservation.end && reservation.start <= o.end);
-  }
-
-
-  // ==========================================
-  // SCREEN STATE (what the user is currently looking at)
-  // ==========================================
-  let inventoryFilter = "all";
-  const now = new Date();
-  const calendar = { year: now.getFullYear(), month: now.getMonth(), selected: today() };
-  let lastPage = "";
-
-
-  // ==========================================
-  // DRAWING THE SECTIONS
-  // ==========================================
-  // (each function fills one block of the HTML)
-
-  // Reservation card (used on the dashboard and the Reservations page)
-  function reservationCard(r, withButtons) {
-    const gown = findGown(r.itemId), next = STATUS_FLOW[STATUS_FLOW.indexOf(r.status) + 1], active = isActive(r);
-    const buttons = `<div class="acts">
-        ${next && active ? `<button class="btn-sm" data-action="advance-reservation" data-id="${r.id}">→ ${next}</button>` : ""}
-        <button class="btn-sm ghost" data-action="edit-reservation" data-id="${r.id}">Edit</button>
-        ${active ? `<button class="btn-sm ghost" data-action="cancel-reservation" data-id="${r.id}">Cancel</button>`
-                 : `<button class="btn-sm ghost" data-action="delete-reservation" data-id="${r.id}">Delete</button>`}
-      </div>`;
-    return `<article class="card"><div class="thumb" style="--c:${esc(gown.color)}"></div>
-      <div class="info"><b>${esc(gown.name)}</b>${esc(r.customer)}<small>${formatDate(r.start)} – ${formatDate(r.end)}</small>
-        <div class="price">${formatPeso(r.total)} · ${r.paid ? "Paid" : "Unpaid"}</div></div>
-      <div class="side"><span class="pill st-${r.status}">${r.status}</span>${withButtons ? buttons : ""}</div></article>`;
-  }
-
-  const newestFirst = list => [...list].sort((a, b) => b.start.localeCompare(a.start));
-
-  // Overview tiles (desktop header + phone dashboard + their trend lines)
-  function monthTrend(valueForMonth) {
-    const monthKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    const d = new Date();
-    const current = monthKey(d);
-    d.setDate(1); d.setMonth(d.getMonth() - 1);
-    const a = valueForMonth(current), b = valueForMonth(monthKey(d));
-    if (!b) return "No data last month";
-    const up = a >= b;
-    return `<b class="${up ? "up" : "dn"}">${up ? "↑" : "↓"}</b> ${Math.abs((a - b) / b * 100).toFixed(1)}% vs. previous month`;
-  }
-
+  // Render functions
   function renderStats() {
     const R = db.reservations, t = today(), live = r => r.status !== "canceled";
     const countIn = test => month => R.filter(r => test(r) && r.start.startsWith(month)).length;
     const revenueIn = month => R.filter(r => r.paid && live(r) && r.start.startsWith(month)).reduce((s, r) => s + Number(r.total), 0);
+    const monthTrend = valueForMonth => {
+      const monthKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      const d = new Date();
+      const current = monthKey(d);
+      d.setDate(1); d.setMonth(d.getMonth() - 1);
+      const a = valueForMonth(current), b = valueForMonth(monthKey(d));
+      if (!b) return "No data last month";
+      const up = a >= b;
+      return `<b class="${up ? "up" : "dn"}">${up ? "↑" : "↓"}</b> ${Math.abs((a - b) / b * 100).toFixed(1)}% vs. previous month`;
+    };
+
     const stats = {
       total:    { value: R.filter(live).length,                                   trend: monthTrend(countIn(live)) },
       active:   { value: R.filter(r => r.status === "rented").length,            trend: monthTrend(countIn(r => r.status === "rented")) },
@@ -827,16 +564,14 @@
     $("brand").textContent = db.settings.business + " Admin";
   }
 
-  // Dashboard
   function renderDashboard() {
-    const recent = newestFirst(db.reservations).slice(0, 5);
+    const recent = [...db.reservations].sort((a, b) => b.start.localeCompare(a.start)).slice(0, 5);
     $("dashboard-history").innerHTML = recent.slice(0, 3).map(r => reservationCard(r, false)).join("") || emptyMessage("No reservations yet.");
     $("dashboard-activities").innerHTML = recent.map(r => `<div class="tr"><span>${formatDate(r.start)}</span><span>${esc(r.customer)}</span><span>${esc(findGown(r.itemId).name)}</span><span class="pill st-${r.status}">${r.status}</span></div>`).join("") || emptyMessage("No reservations yet.");
   }
 
-  // Inventory
   function renderInventory() {
-    const query = inventorySearch.value.trim().toLowerCase();
+    const query = $("inventory-search").value.trim().toLowerCase();
     const gowns = db.inventory.filter(g => (g.name + " " + g.desc).toLowerCase().includes(query)
       && (inventoryFilter === "all" || gownState(g) === inventoryFilter));
     $("inventory-filter-label").textContent = "FILTER" + (inventoryFilter !== "all" ? ": " + inventoryFilter.toUpperCase() : "");
@@ -851,41 +586,55 @@
     }).join("") || emptyMessage("No gowns found.");
   }
 
-  // Reservations
+  function reservationCard(r, showActs = true) {
+    const gown = findGown(r.itemId);
+    const nextStatus = STATUS_FLOW[STATUS_FLOW.indexOf(r.status) + 1];
+    return `<article class="card"><div class="thumb" style="--c:${esc(gown.color)}"></div>
+      <div class="info"><b>${esc(r.customer)}</b>${esc(gown.name)} (${formatDate(r.start)} → ${formatDate(r.end)})
+      <small>${esc(r.phone || "No phone")} · <b>${esc(r.method)}</b> · ${r.paid ? "Paid" : "Unpaid"}</small><div class="price">${formatPeso(r.total)}</div></div>
+      <div class="side"><span class="pill st-${r.status}">${r.status}</span>
+      ${showActs ? `<div class="acts">
+        ${nextStatus ? `<button class="btn-sm" data-action="advance-reservation" data-id="${r.id}">Advance to ${nextStatus}</button>` : ""}
+        <button class="btn-sm ghost" data-action="edit-reservation" data-id="${r.id}">Edit</button>
+        <button class="btn-sm ghost" data-action="cancel-reservation" data-id="${r.id}">Cancel</button>
+      </div>` : ""}</div></article>`;
+  }
+
   function renderReservations() {
-    const query = reservationSearch.value.trim().toLowerCase(), status = reservationStatus.value;
-    const list = newestFirst(db.reservations).filter(r => (status === "all" || r.status === status)
+    const query = $("reservation-search").value.trim().toLowerCase(), status = $("reservation-status").value;
+    const list = [...db.reservations].sort((a, b) => b.start.localeCompare(a.start)).filter(r => (status === "all" || r.status === status)
       && (findGown(r.itemId).name + " " + r.customer).toLowerCase().includes(query));
     $("reservation-list").innerHTML = list.map(r => reservationCard(r, true)).join("") || emptyMessage("No reservations match.");
   }
 
-  // Calendar + maintenance
-  function eventsOn(date) {
-    const events = [];
-    db.reservations.forEach(r => {
-      if (r.status !== "canceled" && r.start <= date && date <= r.end)
-        events.push({ kind: r.status === "rented" ? "out" : r.status === "returned" ? "done" : "", text: `${findGown(r.itemId).name} · ${r.customer} (${r.status})` });
-    });
-    db.maintenance.forEach(m => {
-      if (!m.done && m.date <= date && date <= m.ready) events.push({ kind: "maint", text: `${findGown(m.itemId).name} · ${m.type}` });
-    });
-    return events;
-  }
-
   function renderCalendar() {
-    const { year, month, selected } = calendar;
-    const firstWeekday = new Date(year, month, 1).getDay(), daysInMonth = new Date(year, month + 1, 0).getDate();
-    let cells = "<span></span>".repeat(firstWeekday);
-    for (let day = 1; day <= daysInMonth; day++) {
-      const date = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-      const dots = [...new Set(eventsOn(date).map(e => e.kind))].map(k => `<u class="dot ${k}"></u>`).join("");
-      cells += `<button class="d${date === today() ? " today" : ""}${date === selected ? " sel" : ""}" data-action="select-day" data-date="${date}">${day}<i>${dots}</i></button>`;
-    }
-    $("calendar-days").innerHTML = cells;
-    $("calendar-month").textContent = new Date(year, month, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" }).toUpperCase();
+    const year = calendarYear, month = calendarMonth;
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const t = today();
 
-    $("calendar-day-title").textContent = formatDate(selected).toUpperCase();
-    $("calendar-day-list").innerHTML = eventsOn(selected).map(e => `<div class="line"><u class="dot ${e.kind}"></u>${esc(e.text)}</div>`).join("") || emptyMessage("Nothing scheduled this day.");
+    let html = '<b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b>';
+    for (let i = 0; i < firstDay; i++) html += '<button class="d" disabled></button>';
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const isToday = dateStr === t;
+      const isSel = dateStr === selectedDate;
+      const evs = eventsOn(dateStr);
+      let dots = '';
+      evs.slice(0, 3).forEach(e => {
+        let cls = '';
+        if (e.kind === 'out') cls = 'out';
+        else if (e.kind === 'maint') cls = 'maint';
+        else if (e.kind === 'done') cls = 'done';
+        dots += `<u class="dot ${cls}"></u>`;
+      });
+      html += `<button class="d ${isToday ? "today" : ""} ${isSel ? "sel" : ""}" data-date="${dateStr}">${d}<i>${dots}</i></button>`;
+    }
+    $("calendar-grid").innerHTML = html;
+    $("calendar-month").textContent = new Date(year, month, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" }).toUpperCase();
+    $("calendar-day-title").textContent = formatDate(selectedDate).toUpperCase();
+    $("calendar-day-list").innerHTML = eventsOn(selectedDate).map(e => `<div class="line"><u class="dot ${e.kind}"></u>${esc(e.text)}</div>`).join("") || emptyMessage("Nothing scheduled this day.");
 
     const records = [...db.maintenance].sort((a, b) => a.date.localeCompare(b.date));
     const markDone = m => m.done ? "" : `<button class="btn-sm" data-action="finish-maintenance" data-id="${m.id}">Mark done</button>`;
@@ -898,9 +647,25 @@
       <span>${formatDate(m.date)}</span><span>${formatDate(m.ready)}</span><span class="acts">${markDone(m)}${remove(m)}</span></div>`).join("") || emptyMessage("No maintenance records.");
   }
 
-  // Billings & payments
+  function eventsOn(dateStr) {
+    const list = [];
+    db.reservations.forEach(r => {
+      if (r.status === "canceled") return;
+      const gName = findGown(r.itemId).name;
+      if (r.start === dateStr) list.push({ kind: "out", text: `Booking starts: ${gName} for ${r.customer}` });
+      if (r.end === dateStr) list.push({ kind: "done", text: `Return due: ${gName} by ${r.customer}` });
+    });
+    db.maintenance.forEach(m => {
+      const gName = findGown(m.itemId).name;
+      if (m.date <= dateStr && m.ready >= dateStr) {
+        list.push({ kind: m.done ? "done" : "maint", text: `Maintenance (${m.type}): ${gName}` });
+      }
+    });
+    return list;
+  }
+
   function renderBilling() {
-    const list = newestFirst(db.reservations.filter(r => r.status !== "canceled"));
+    const list = [...db.reservations].sort((a, b) => b.start.localeCompare(a.start)).filter(r => r.status !== "canceled");
     const total = paid => list.filter(r => !!r.paid === paid).reduce((s, r) => s + Number(r.total), 0);
     $("billing-received").textContent = formatPeso(total(true));
     $("billing-outstanding").textContent = formatPeso(total(false));
@@ -909,9 +674,8 @@
       <button class="btn-sm" data-action="toggle-paid" data-id="${r.id}">${r.paid ? "Mark unpaid" : "Mark paid"}</button></div></article>`).join("") || emptyMessage("No transactions yet.");
   }
 
-  // Customers (built from the reservations)
   function renderCustomers() {
-    const query = customerSearch.value.trim().toLowerCase(), customers = {};
+    const query = $("customer-search").value.trim().toLowerCase(), customers = {};
     db.reservations.forEach(r => {
       const c = customers[r.customer.trim().toLowerCase()] ||= { name: r.customer, phone: "", count: 0, spent: 0, last: "" };
       if (r.status !== "canceled") { c.count++; if (r.paid) c.spent += Number(r.total); }
@@ -924,7 +688,6 @@
       <div class="side"><span class="price">${formatPeso(c.spent)}</span><small>${c.count} rental${c.count === 1 ? "" : "s"}</small></div></article>`).join("") || emptyMessage("No customers yet.");
   }
 
-  // Business reports
   function barChart(rows) {
     if (!rows.length) return emptyMessage("No data yet.");
     const biggest = Math.max(1, ...rows.map(r => r.value));
@@ -945,7 +708,6 @@
     $("report-status").innerHTML = barChart([...STATUS_FLOW, "canceled"].map(s => { const n = db.reservations.filter(r => r.status === s).length; return { label: s, value: n, text: n }; }));
   }
 
-  // Reviews & feedbacks
   function renderReviews() {
     const list = [...db.reviews].sort((a, b) => b.date.localeCompare(a.date));
     const average = list.length ? (list.reduce((s, r) => s + r.rating, 0) / list.length).toFixed(1) : "–";
@@ -957,7 +719,7 @@
         <button class="btn-sm ghost" data-action="delete-review" data-id="${r.id}">Delete</button></div></article>`).join("") || emptyMessage("No reviews yet.");
   }
 
-  // Staff & permissions
+  const ROLES = { owner: "Full Administrative Rights", staff: "Inventory & Reservation Access" };
   function renderStaff() {
     $("staff-list").innerHTML = db.staff.map(s => `<article class="card"><div class="avatar sm"></div>
       <div class="info"><b>${esc(s.name)}</b>${esc(s.role)}<small>${ROLES[s.role] || ""}</small></div>
@@ -965,7 +727,6 @@
         <button class="btn-sm ghost" data-action="delete-staff" data-id="${s.id}">Remove</button></div></article>`).join("");
   }
 
-  // Notifications (also drives the number on the bell)
   function getAlerts() {
     const t = today(), alerts = [];
     db.reservations.forEach(r => {
@@ -988,315 +749,269 @@
     $("badge").hidden = !alerts.length;
   }
 
-  // Settings
   function renderSettings() {
     $("settings-business").textContent = db.settings.business;
   }
 
-  // Redraw everything
   function renderAll() {
     renderStats(); renderDashboard(); renderInventory(); renderReservations(); renderCalendar();
     renderBilling(); renderCustomers(); renderReports(); renderReviews(); renderStaff();
     renderNotifications(); renderSettings();
   }
 
+  function emptyMessage(txt) {
+    return `<div class="empty">${txt}</div>`;
+  }
 
-  // ==========================================
-  // POP-UP FORMS (the user types here)
-  // ==========================================
-
-  // Builds one form from a list of fields. onSave returns an error message, or nothing when it saved.
+  // Modal Dialog System
+  const modal = $("modal"), modalForm = $("modal-form");
   function openForm(title, fields, values, onSave) {
-    dialog.innerHTML = `<form class="dform" novalidate><h3>${title}</h3>
-      ${fields.map(f => `<label>${f.label}${f.options
-        ? `<select name="${f.key}">${f.options.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select>`
-        : `<input name="${f.key}" type="${f.type || "text"}"${f.type === "number" ? ' min="0" step="any"' : ""}>`}</label>`).join("")}
-      <p class="err" role="alert"></p>
-      <div class="row"><button type="button" class="btn-sm ghost" data-close>Cancel</button><button class="btn-sm">Save</button></div></form>`;
-    const form = dialog.querySelector("form");
-    fields.forEach(f => { form.elements[f.key].value = values[f.key] ?? ""; });
-    form.addEventListener("submit", e => {
+    $("modal-title").textContent = title;
+    $("modal-err").textContent = "";
+    $("modal-body").innerHTML = fields.map(f => `
+      <label>${f.label}
+        ${f.type === 'select'
+          ? `<select name="${f.name}">${f.options.map(o => `<option value="${o.value}" ${String(values[f.name]) === String(o.value) ? "selected" : ""}>${o.label}</option>`).join("")}</select>`
+          : `<input type="${f.type || 'text'}" name="${f.name}" value="${esc(values[f.name] ?? f.default ?? '')}" ${f.required ? 'required' : ''}>`}
+      </label>`).join("");
+    modal.showModal();
+    modalForm.onsubmit = e => {
       e.preventDefault();
-      const entered = {};
-      fields.forEach(f => { entered[f.key] = form.elements[f.key].value.trim(); });
-      const error = onSave(entered);
-      if (error) { dialog.querySelector(".err").textContent = error; return; }
-      dialog.close();
-    });
-    dialog.showModal();
+      const fd = new FormData(modalForm), data = {};
+      fd.forEach((v, k) => data[k] = v);
+      const err = onSave(data);
+      if (err) {
+        $("modal-err").textContent = err;
+      } else {
+        modal.close();
+      }
+    };
   }
+  $("modal-cancel").addEventListener("click", () => modal.close());
 
-  const gownOptions = () => db.inventory.map(g => [g.id, g.name]);
+  // Global click / action handler for buttons
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) {
+      const dayBtn = e.target.closest(".cal .d");
+      if (dayBtn && dayBtn.dataset.date) {
+        selectedDate = dayBtn.dataset.date;
+        renderCalendar();
+      }
+      return;
+    }
+    const action = btn.dataset.action, id = btn.dataset.id;
 
-  // Reservation form (add / edit)
-  function openReservationForm(existing) {
-    if (!db.inventory.length) return showToast("Add a gown first.");
-    const isNew = !existing;
-    const reservation = existing || { itemId: db.inventory[0].id, start: today(), end: addDays(today(), 2), total: db.inventory[0].price, method: "Cash", paid: false, status: "pending" };
-    openForm(isNew ? "Add reservation" : "Edit reservation", [
-      { key: "customer", label: "Customer name" },
-      { key: "phone", label: "Phone", type: "tel" },
-      { key: "itemId", label: "Gown", options: gownOptions() },
-      { key: "start", label: "Pickup date", type: "date" },
-      { key: "end", label: "Return date", type: "date" },
-      { key: "total", label: "Total (₱)", type: "number" },
-      { key: "method", label: "Payment method", options: PAYMENT_METHODS.map(m => [m, m]) },
-      { key: "paid", label: "Paid?", options: [["no", "No"], ["yes", "Yes"]] }
-    ], { ...reservation, paid: reservation.paid === true ? "yes" : "no" }, v => {
-      if (v.customer.length < 2) return "Enter the customer's name.";
-      if (!v.start || !v.end || v.end < v.start) return "The return date must be on or after the pickup date.";
-      if (v.total === "" || !(Number(v.total) >= 0)) return "Enter a valid total.";
-      const updated = { ...reservation, customer: v.customer, phone: v.phone, itemId: v.itemId, start: v.start, end: v.end, total: Number(v.total), method: v.method, paid: v.paid === "yes" };
-      const clash = isActive(updated) && findConflict(updated);
-      if (clash) return `${findGown(updated.itemId).name} is already booked ${formatDate(clash.start)} – ${formatDate(clash.end)} (${clash.customer}).`;
-      if (isNew) { updated.id = newId(); db.reservations.push(updated); } else Object.assign(reservation, updated);
-      saveAndRefresh(isNew ? "Reservation added" : "Reservation updated");
-    });
-  }
-
-  // Gown form (add / edit)
-  function openGownForm(existing) {
-    const isNew = !existing;
-    const gown = existing || { name: "", desc: "", price: 4350, size: "M", color: "#d3b300" };
-    openForm(isNew ? "Add gown" : "Edit gown", [
-      { key: "name", label: "Name" },
-      { key: "desc", label: "Description" },
-      { key: "price", label: "Rental price (₱)", type: "number" },
-      { key: "size", label: "Size", options: ["XS", "S", "M", "L", "XL"].map(s => [s, s]) },
-      { key: "color", label: "Color", type: "color" }
-    ], gown, v => {
-      if (!v.name) return "Enter the gown name.";
-      if (v.price === "" || !(Number(v.price) >= 0)) return "Enter a valid price.";
-      if (db.inventory.some(g => g !== gown && g.name.toLowerCase() === v.name.toLowerCase())) return "A gown with this name already exists.";
-      const details = { name: v.name, desc: v.desc, price: Number(v.price), size: v.size, color: v.color };
-      if (isNew) db.inventory.push({ id: newId(), ...details }); else Object.assign(gown, details);
-      saveAndRefresh(isNew ? "Gown added" : "Gown updated");
-    });
-  }
-
-  // Maintenance form
-  function openMaintenanceForm(gownId) {
-    if (!db.inventory.length) return showToast("Add a gown first.");
-    openForm("Add maintenance", [
-      { key: "itemId", label: "Gown", options: gownOptions() },
-      { key: "type", label: "Type of work" },
-      { key: "date", label: "Start date", type: "date" },
-      { key: "ready", label: "Expected back", type: "date" }
-    ], { itemId: gownId || db.inventory[0].id, type: "Dry cleaning", date: calendar.selected, ready: addDays(calendar.selected, 2) }, v => {
-      if (!v.type) return "Describe the work.";
-      if (!v.date || !v.ready || v.ready < v.date) return "The expected-back date must be on or after the start date.";
-      db.maintenance.push({ id: newId(), itemId: v.itemId, type: v.type, date: v.date, ready: v.ready, done: false });
-      saveAndRefresh("Maintenance added");
-    });
-  }
-
-  // Staff form (add / edit)
-  function openStaffForm(existing) {
-    const isNew = !existing, admins = db.staff.filter(s => s.role === "Administrator").length;
-    const member = existing || { name: "", role: "Staff" };
-    openForm(isNew ? "Add staff member" : "Edit staff member", [
-      { key: "name", label: "Name" },
-      { key: "role", label: "Role", options: Object.keys(ROLES).map(r => [r, r]) }
-    ], member, v => {
-      if (v.name.length < 2) return "Enter the staff member's name.";
-      if (!isNew && member.role === "Administrator" && v.role !== "Administrator" && admins < 2) return "At least one administrator is required.";
-      if (isNew) db.staff.push({ id: newId(), name: v.name, role: v.role }); else Object.assign(member, { name: v.name, role: v.role });
-      saveAndRefresh(isNew ? "Staff member added" : "Staff member updated");
-    });
-  }
-
-
-  // ==========================================
-  // BUTTON ACTIONS
-  // ==========================================
-  // (every button in the HTML has data-action="...")
-  const actions = {
-
-    // Reservations
-    "add-reservation": () => openReservationForm(),
-    "edit-reservation": id => openReservationForm(findReservation(id)),
-    "advance-reservation": id => {
-      const r = findReservation(id);
-      r.status = STATUS_FLOW[STATUS_FLOW.indexOf(r.status) + 1];
-      saveAndRefresh(`Moved to ${r.status}`);
-    },
-    "cancel-reservation": id => {
-      if (confirm("Cancel this reservation?")) { findReservation(id).status = "canceled"; saveAndRefresh("Reservation canceled"); }
-    },
-    "delete-reservation": id => {
-      if (confirm("Delete this reservation permanently?")) { db.reservations = db.reservations.filter(r => r.id !== id); saveAndRefresh("Reservation deleted"); }
-    },
-    "show-reservations": (id, button) => {      // dashboard shortcuts: Outgoing Shipments / Incoming Returns
-      reservationStatus.value = button.dataset.status;
-      renderReservations();
-      location.hash = "#reservations";
-    },
-    "toggle-paid": id => {
-      const r = findReservation(id);
-      r.paid = !r.paid;
-      saveAndRefresh(r.paid ? "Marked as paid" : "Marked as unpaid");
-    },
-
-    // Inventory
-    "add-gown": () => openGownForm(),
-    "edit-gown": id => openGownForm(db.inventory.find(g => g.id === id)),
-    "gown-maintenance": id => openMaintenanceForm(id),
-    "delete-gown": id => {
-      if (db.reservations.some(r => r.itemId === id && isActive(r))) return showToast("This gown has active reservations, so it can't be deleted.");
-      if (confirm("Delete this gown and its maintenance records?")) {
-        db.inventory = db.inventory.filter(g => g.id !== id);
-        db.maintenance = db.maintenance.filter(m => m.itemId !== id);
+    if (action === "new-gown") {
+      openForm("Add New Gown", [
+        { name: "name", label: "Gown Name", required: true },
+        { name: "desc", label: "Description / Style", required: true },
+        { name: "price", label: "Rental Price (₱)", type: "number", required: true, default: 4500 },
+        { name: "size", label: "Size", type: "select", options: [{label:"XS",value:"XS"},{label:"S",value:"S"},{label:"M",value:"M"},{label:"L",value:"L"},{label:"XL",value:"XL"}] },
+        { name: "color", label: "Color Theme (Hex or CSS)", default: "#d3b300", required: true }
+      ], {}, data => {
+        data.id = "g" + Date.now();
+        data.price = Number(data.price);
+        db.inventory.push(data);
+        saveAndRefresh("Gown added successfully");
+      });
+    } else if (action === "edit-gown") {
+      const g = db.inventory.find(x => x.id === id);
+      if (!g) return;
+      openForm("Edit Gown", [
+        { name: "name", label: "Gown Name", required: true },
+        { name: "desc", label: "Description", required: true },
+        { name: "price", label: "Rental Price (₱)", type: "number", required: true },
+        { name: "size", label: "Size", type: "select", options: [{label:"XS",value:"XS"},{label:"S",value:"S"},{label:"M",value:"M"},{label:"L",value:"L"},{label:"XL",value:"XL"}] },
+        { name: "color", label: "Color Theme", required: true }
+      ], g, data => {
+        g.name = data.name; g.desc = data.desc; g.price = Number(data.price); g.size = data.size; g.color = data.color;
+        saveAndRefresh("Gown updated successfully");
+      });
+    } else if (action === "delete-gown") {
+      if (confirm("Delete this gown from inventory?")) {
+        db.inventory = db.inventory.filter(x => x.id !== id);
         saveAndRefresh("Gown deleted");
       }
-    },
-    "filter-inventory": () => openForm("Filter inventory", [
-      { key: "status", label: "Status", options: ["all", "available", "rented", "maintenance"].map(s => [s, s === "all" ? "All gowns" : s]) }
-    ], { status: inventoryFilter }, v => { inventoryFilter = v.status; renderInventory(); }),
-
-    // Calendar and maintenance
-    "select-day": (id, button) => { calendar.selected = button.dataset.date; renderCalendar(); },
-    "previous-month": () => { calendar.month--; if (calendar.month < 0) { calendar.month = 11; calendar.year--; } renderCalendar(); },
-    "next-month": () => { calendar.month++; if (calendar.month > 11) { calendar.month = 0; calendar.year++; } renderCalendar(); },
-    "add-maintenance": () => openMaintenanceForm(),
-    "finish-maintenance": id => { db.maintenance.find(m => m.id === id).done = true; saveAndRefresh("Maintenance marked done"); },
-    "delete-maintenance": id => { db.maintenance = db.maintenance.filter(m => m.id !== id); saveAndRefresh("Maintenance deleted"); },
-
-    // Reviews
-    "reply-review": id => {
-      const review = db.reviews.find(r => r.id === id);
-      openForm("Reply to " + esc(review.customer), [{ key: "text", label: "Your reply" }], { text: review.reply }, v => {
-        review.reply = v.text;
-        saveAndRefresh(v.text ? "Reply saved" : "Reply removed");
+    } else if (action === "gown-maintenance") {
+      openForm("Send to Maintenance", [
+        { name: "type", label: "Maintenance Type (e.g. Dry cleaning, Repair)", required: true, default: "Dry cleaning" },
+        { name: "date", label: "Start Date", type: "date", required: true, default: today() },
+        { name: "ready", label: "Expected Ready Date", type: "date", required: true, default: addDays(today(), 3) }
+      ], {}, data => {
+        data.id = "m" + Date.now();
+        data.itemId = id;
+        data.done = false;
+        db.maintenance.push(data);
+        saveAndRefresh("Scheduled for maintenance");
       });
-    },
-    "delete-review": id => {
-      if (confirm("Delete this review?")) { db.reviews = db.reviews.filter(r => r.id !== id); saveAndRefresh("Review deleted"); }
-    },
-
-    // Staff
-    "add-staff": () => openStaffForm(),
-    "edit-staff": id => openStaffForm(db.staff.find(s => s.id === id)),
-    "delete-staff": id => {
-      const member = db.staff.find(s => s.id === id);
-      if (member.role === "Administrator" && db.staff.filter(s => s.role === "Administrator").length < 2) return showToast("At least one administrator is required.");
-      if (confirm(`Remove ${member.name}?`)) { db.staff = db.staff.filter(s => s.id !== id); saveAndRefresh("Staff member removed"); }
-    },
-
-    // Settings and security
-    "edit-business": () => openForm("Business name", [{ key: "name", label: "Name" }], { name: db.settings.business }, v => {
-      if (!v.name) return "Enter a name.";
-      db.settings.business = v.name;
-      saveAndRefresh("Saved");
-    }),
-    "change-password": () => openForm("Change password", [
-      { key: "current", label: "Current password", type: "password" },
-      { key: "next", label: "New password", type: "password" },
-      { key: "repeat", label: "Repeat new password", type: "password" }
-    ], {}, v => {
-      if (v.current !== db.settings.password) return "Current password is incorrect.";
-      if (v.next.length < 6) return "Use at least 6 characters.";
-      if (v.next !== v.repeat) return "The new passwords don't match.";
-      db.settings.password = v.next;
-      saveAndRefresh("Password changed");
-    }),
-    "export-data": () => {
-      const url = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
-      const link = document.createElement("a");
-      link.href = url; link.download = "zappy-admin-data.json"; link.click();
-      URL.revokeObjectURL(url);
-    },
-    "reset-data": () => {
-      if (confirm("Replace all data with the sample data?")) { db = createSampleData(); saveAndRefresh("Sample data restored"); }
-    },
-    "logout": () => logout()
-  };
-
-  // One click listener for every data-action button on the page.
-  document.addEventListener("click", e => {
-    if (e.target.closest("[data-close]")) return dialog.close();
-    const button = e.target.closest("[data-action]");
-    if (!button) return;
-    if (button.tagName === "A") e.preventDefault();
-    const run = actions[button.dataset.action];
-    if (run) run(button.dataset.id, button);
+    } else if (action === "finish-maintenance") {
+      const m = db.maintenance.find(x => x.id === id);
+      if (m) { m.done = true; saveAndRefresh("Maintenance completed"); }
+    } else if (action === "delete-maintenance") {
+      db.maintenance = db.maintenance.filter(x => x.id !== id);
+      saveAndRefresh("Maintenance record removed");
+    } else if (action === "new-reservation") {
+      openForm("Create New Reservation", [
+        { name: "customer", label: "Customer Name", required: true },
+        { name: "phone", label: "Mobile Phone", required: true, default: "+63 " },
+        { name: "itemId", label: "Gown", type: "select", options: db.inventory.map(g => ({ label: g.name + ` (${formatPeso(g.price)})`, value: g.id })) },
+        { name: "start", label: "Rental Start Date", type: "date", required: true, default: today() },
+        { name: "end", label: "Rental End Date", type: "date", required: true, default: addDays(today(), 3) },
+        { name: "total", label: "Total Price (₱)", type: "number", required: true, default: 4500 },
+        { name: "method", label: "Payment Method", type: "select", options: PAYMENT_METHODS.map(m => ({ label: m, value: m })) },
+        { name: "status", label: "Status", type: "select", options: STATUS_FLOW.map(s => ({ label: s, value: s })) }
+      ], {}, data => {
+        data.id = "r" + Date.now();
+        data.total = Number(data.total);
+        data.paid = data.status === "rented" || data.status === "returned";
+        db.reservations.push(data);
+        saveAndRefresh("Reservation created");
+      });
+    } else if (action === "edit-reservation") {
+      const r = db.reservations.find(x => x.id === id);
+      if (!r) return;
+      openForm("Edit Reservation", [
+        { name: "customer", label: "Customer Name", required: true },
+        { name: "phone", label: "Mobile Phone", required: true },
+        { name: "itemId", label: "Gown", type: "select", options: db.inventory.map(g => ({ label: g.name, value: g.id })) },
+        { name: "start", label: "Start Date", type: "date", required: true },
+        { name: "end", label: "End Date", type: "date", required: true },
+        { name: "total", label: "Total (₱)", type: "number", required: true },
+        { name: "method", label: "Payment Method", type: "select", options: PAYMENT_METHODS.map(m => ({ label: m, value: m })) },
+        { name: "status", label: "Status", type: "select", options: STATUS_FLOW.map(s => ({ label: s, value: s })) }
+      ], r, data => {
+        r.customer = data.customer; r.phone = data.phone; r.itemId = data.itemId;
+        r.start = data.start; r.end = data.end; r.total = Number(data.total);
+        r.method = data.method; r.status = data.status;
+        saveAndRefresh("Reservation updated");
+      });
+    } else if (action === "advance-reservation") {
+      const r = db.reservations.find(x => x.id === id);
+      if (r) {
+        const idx = STATUS_FLOW.indexOf(r.status);
+        if (idx !== -1 && idx < STATUS_FLOW.length - 1) {
+          r.status = STATUS_FLOW[idx + 1];
+          if (r.status === "rented" || r.status === "returned") r.paid = true;
+          saveAndRefresh(`Advanced status to ${r.status}`);
+        }
+      }
+    } else if (action === "cancel-reservation") {
+      const r = db.reservations.find(x => x.id === id);
+      if (r && confirm("Cancel this reservation?")) {
+        r.status = "canceled";
+        saveAndRefresh("Reservation canceled");
+      }
+    } else if (action === "toggle-paid") {
+      const r = db.reservations.find(x => x.id === id);
+      if (r) {
+        r.paid = !r.paid;
+        saveAndRefresh(r.paid ? "Marked as paid" : "Marked as unpaid");
+      }
+    } else if (action === "reply-review") {
+      const rev = db.reviews.find(x => x.id === id);
+      if (!rev) return;
+      openForm("Reply to Review", [
+        { name: "reply", label: "Admin Reply", required: true, default: rev.reply || "" }
+      ], rev, data => {
+        rev.reply = data.reply;
+        saveAndRefresh("Reply saved");
+      });
+    } else if (action === "delete-review") {
+      if (confirm("Delete this review?")) {
+        db.reviews = db.reviews.filter(x => x.id !== id);
+        saveAndRefresh("Review deleted");
+      }
+    } else if (action === "new-staff") {
+      openForm("Add Staff Member", [
+        { name: "name", label: "Full Name", required: true },
+        { name: "role", label: "Access Level", type: "select", options: [{ label: "Owner", value: "owner" }, { label: "Staff", value: "staff" }] }
+      ], {}, data => {
+        data.id = "s" + Date.now();
+        db.staff.push(data);
+        saveAndRefresh("Staff added");
+      });
+    } else if (action === "edit-staff") {
+      const s = db.staff.find(x => x.id === id);
+      if (!s) return;
+      openForm("Edit Staff", [
+        { name: "name", label: "Full Name", required: true },
+        { name: "role", label: "Access Level", type: "select", options: [{ label: "Owner", value: "owner" }, { label: "Staff", value: "staff" }] }
+      ], s, data => {
+        s.name = data.name; s.role = data.role;
+        saveAndRefresh("Staff updated");
+      });
+    } else if (action === "delete-staff") {
+      if (confirm("Remove staff member?")) {
+        db.staff = db.staff.filter(x => x.id !== id);
+        saveAndRefresh("Staff removed");
+      }
+    } else if (action === "edit-business") {
+      openForm("Edit Business Name", [
+        { name: "business", label: "Business Name", required: true, default: db.settings.business }
+      ], db.settings, data => {
+        db.settings.business = data.business;
+        saveAndRefresh("Business name updated");
+      });
+    } else if (action === "edit-password") {
+      openForm("Change Admin Password", [
+        { name: "user", label: "Username", required: true, default: db.settings.user },
+        { name: "password", label: "New Password", type: "password", required: true }
+      ], db.settings, data => {
+        db.settings.user = data.user;
+        db.settings.password = data.password;
+        saveAndRefresh("Credentials updated");
+      });
+    } else if (action === "reset-db") {
+      if (confirm("Reset all data back to default sample state?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        db = loadDb();
+        saveAndRefresh("Database reset to defaults");
+      }
+    } else if (action === "logout") {
+      loggedIn = false;
+      sessionStorage.removeItem("zadmin-auth");
+      updateAuth();
+    }
   });
 
-
-  // ==========================================
-  // SEARCH BOXES AND FILTERS
-  // ==========================================
-  inventorySearch.addEventListener("input", renderInventory);
-  reservationSearch.addEventListener("input", renderReservations);
-  reservationStatus.addEventListener("change", renderReservations);
-  customerSearch.addEventListener("input", renderCustomers);
-
-  // Search box in the top bar: press Enter to search the inventory.
-  $("gsearch").addEventListener("keydown", e => {
-    if (e.key !== "Enter") return;
-    inventorySearch.value = e.target.value.trim();
-    renderInventory();
-    location.hash = "#inventory";
+  // Calendar prev/next buttons
+  $("cal-prev").addEventListener("click", () => {
+    calendarMonth--;
+    if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+    renderCalendar();
+  });
+  $("cal-next").addEventListener("click", () => {
+    calendarMonth++;
+    if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+    renderCalendar();
+  });
+  $("cal-today").addEventListener("click", () => {
+    const d = new Date();
+    calendarYear = d.getFullYear();
+    calendarMonth = d.getMonth();
+    selectedDate = today();
+    renderCalendar();
   });
 
+  // Search & filter event listeners
+  $("inventory-search").addEventListener("input", renderInventory);
+  $("inventory-filter").addEventListener("change", e => { inventoryFilter = e.target.value; renderInventory(); });
+  $("reservation-search").addEventListener("input", renderReservations);
+  $("reservation-status").addEventListener("change", renderReservations);
+  $("customer-search").addEventListener("input", renderCustomers);
 
-  // ==========================================
-  // NAVIGATION
-  // ==========================================
-  // (menu, bell, which page is visible)
-  function showPage() {
-    const wanted = location.hash.slice(1);
-    const page = PAGES.includes(wanted) ? wanted : "dashboard";
-    $$(".page").forEach(section => { section.hidden = section.id !== "page-" + page; });
-    $$("[data-go]").forEach(link => link.classList.toggle("active", link.dataset.go === page));
-    app.classList.remove("menu");
-    if (lastPage !== page) { $("view").scrollTop = 0; scrollTo(0, 0); lastPage = page; }
-  }
+  // Initialize
+  updateAuth();
 
-  window.addEventListener("hashchange", showPage);
-  $("burger").addEventListener("click", () => app.classList.add("menu"));
-  $("dim").addEventListener("click", () => app.classList.remove("menu"));
-  $("bell").addEventListener("click", () => { location.hash = "#notifications"; });
-  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") app.classList.remove("menu"); });
-
-
-  // ==========================================
-  // LOGIN AND LOGOUT
-  // ==========================================
-  let loggedIn = false;
-  try { loggedIn = sessionStorage.getItem(SESSION_KEY) === "1"; } catch {}
-
-  function showCorrectScreen() {
-    loginScreen.hidden = loggedIn;
-    app.hidden = !loggedIn;
-    if (loggedIn) { renderAll(); showPage(); }
-  }
-
-  loginForm.addEventListener("submit", e => {
-    e.preventDefault();
-    const correct = loginForm.user.value.trim() === db.settings.user && loginForm.pass.value === db.settings.password;
-    if (!correct) { loginError.textContent = "Wrong username or password."; return; }
-    loggedIn = true;
-    try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
-    loginForm.reset();
-    loginError.textContent = "";
-    showCorrectScreen();
+  // Periodically check storage for cross-site sync updates
+  window.addEventListener("storage", e => {
+    if (e.key === STORAGE_KEY) {
+      db = loadDb();
+      if (loggedIn) renderAll();
+    }
   });
-
-  function logout() {
-    loggedIn = false;
-    try { sessionStorage.removeItem(SESSION_KEY); } catch {}
-    location.hash = "";
-    showCorrectScreen();
-  }
-
-
-  // ==========================================
-  // START
-  // ==========================================
-  translatePage("en");   // change "en" to another key of "translations" to switch language
-  showCorrectScreen();
-});
+})();
 </script>
 </body>
 </html>
