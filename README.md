@@ -53,6 +53,15 @@ This prototype uses plain HTML, CSS, and JavaScript and does not require a packa
 - **Chat:** Hard-coded replies; no real-time connection to support staff.
 - **Availability:** Sample date data; not connected to a live inventory system.
 
+## Cross-Interface Synchronization
+
+The customer storefront (`main.html`) and admin dashboard (`admin.html`) share data through a common `localStorage` namespace (`zadmin-db`), so actions taken by a customer appear immediately in the admin views:
+
+- **Rentals sync:** When a customer confirms a rental in the storefront, a reservation record is written to `zadmin-db` under the `reservations` array. It appears in the admin Dashboard stats, Reservations list, Calendar & Maintenance, Billings & Payments, Customers, and Notifications views.
+- **Cross-tab updates:** The admin listens for `storage` events, so opening both interfaces in separate tabs keeps them in sync automatically.
+- **Reservation lifecycle:** Admin-side reservations follow the status flow `pending → confirmed → approved → ready → rented → returned`, which drives inventory availability derived from reservations and maintenance records.
+- **Shared credentials:** Admin login is `admin` / `admin123` (demo authentication via `sessionStorage`).
+
 ## Built with
 
 - HTML5, CSS3, and JavaScript (ES6+)

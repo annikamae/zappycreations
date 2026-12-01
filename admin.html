@@ -62,39 +62,39 @@
     </header>
     <nav>
       <a href="#dashboard" class="active" data-go="dashboard">
-        <img src="admin-images/icons/dashboard.svg" alt="" class="i"> Dashboard
+        <img src="admin-images/icons/admin.svg" alt="" class="i"> Dashboard
       </a>
       <a href="#inventory" data-go="inventory">
-        <img src="admin-images/icons/inventory.svg" alt="" class="i"> Inventory & Gowns
+        <img src="admin-images/icons/hanger.svg" alt="" class="i"> Inventory & Gowns
       </a>
       <a href="#reservations" data-go="reservations">
-        <img src="admin-images/icons/reservations.svg" alt="" class="i"> Reservations
+        <img src="admin-images/icons/calcheck.svg" alt="" class="i"> Reservations
       </a>
       <a href="#calendar" data-go="calendar">
         <img src="admin-images/icons/calendar.svg" alt="" class="i"> Calendar & Maintenance
       </a>
       <a href="#billing" data-go="billing">
-        <img src="admin-images/icons/billing.svg" alt="" class="i"> Billings & Payments
+        <img src="admin-images/icons/card.svg" alt="" class="i"> Billings & Payments
       </a>
       <a href="#customers" data-go="customers">
-        <img src="admin-images/icons/customers.svg" alt="" class="i"> Customers
+        <img src="admin-images/icons/people.svg" alt="" class="i"> Customers
       </a>
       <a href="#reports" data-go="reports">
-        <img src="admin-images/icons/reports.svg" alt="" class="i"> Business Reports
+        <img src="admin-images/icons/report.svg" alt="" class="i"> Business Reports
       </a>
       <hr class="g">
       <a href="#reviews" data-go="reviews">
-        <img src="admin-images/icons/reviews.svg" alt="" class="i"> Customer Reviews
+        <img src="admin-images/icons/star.svg" alt="" class="i"> Customer Reviews
       </a>
       <a href="#staff" data-go="staff">
         <img src="admin-images/icons/staff.svg" alt="" class="i"> Staff & Access
       </a>
       <a href="#settings" data-go="settings">
-        <img src="admin-images/icons/settings.svg" alt="" class="i"> Store Settings
+        <img src="admin-images/icons/gear.svg" alt="" class="i"> Store Settings
       </a>
       <hr class="g">
       <a href="#logout" data-go="logout" style="color:var(--red);">
-        <img src="admin-images/icons/logout.svg" alt="" class="i" style="filter:none;"> Sign Out
+        <img src="admin-images/icons/exit.svg" alt="" class="i" style="filter:none;"> Sign Out
       </a>
     </nav>
   </aside>
@@ -116,22 +116,22 @@
       <div class="sec"><span>Overview & Key Metrics</span></div>
       <div class="tiles">
         <div class="tile">
-          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/reservations.svg#i"/></svg></span> Total Rentals</div>
+          <div class="th"><span class="ic"><img src="admin-images/icons/calcheck.svg" alt="" class="i"></span> Total Rentals</div>
           <div class="num" data-stat="total">0</div>
           <div class="tt" data-trend="total">--</div>
         </div>
         <div class="tile">
-          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/dashboard.svg#i"/></svg></span> Active Rentals</div>
+          <div class="th"><span class="ic"><img src="admin-images/icons/admin.svg" alt="" class="i"></span> Active Rentals</div>
           <div class="num" data-stat="active">0</div>
           <div class="tt" data-trend="active">--</div>
         </div>
         <div class="tile">
-          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/calendar.svg#i"/></svg></span> Upcoming Bookings</div>
+          <div class="th"><span class="ic"><img src="admin-images/icons/calendar.svg" alt="" class="i"></span> Upcoming Bookings</div>
           <div class="num" data-stat="upcoming">0</div>
           <div class="tt" data-trend="upcoming">--</div>
         </div>
         <div class="tile">
-          <div class="th"><span class="ic"><svg class="i"><use href="admin-images/icons/billing.svg#i"/></svg></span> Total Revenue</div>
+          <div class="th"><span class="ic"><img src="admin-images/icons/card.svg" alt="" class="i"></span> Total Revenue</div>
           <div class="num" data-stat="revenue">₱0</div>
           <div class="tt" data-trend="revenue">--</div>
         </div>
@@ -140,13 +140,13 @@
       <div class="sec"><span>Quick Actions</span><a href="#reservations" data-go="reservations">View all</a></div>
       <div class="qa d3">
         <button data-action="new-reservation">
-          <svg class="i"><use href="admin-images/icons/reservations.svg#i"/></svg> New Reservation
+          <img src="admin-images/icons/calcheck.svg" alt="" class="i"> New Reservation
         </button>
         <button data-action="new-gown">
-          <svg class="i"><use href="admin-images/icons/inventory.svg#i"/></svg> Add New Gown
+          <img src="admin-images/icons/hanger.svg" alt="" class="i"> Add New Gown
         </button>
         <button data-action="new-maintenance">
-          <svg class="i"><use href="admin-images/icons/calendar.svg#i"/></svg> Log Maintenance
+          <img src="admin-images/icons/calendar.svg" alt="" class="i"> Log Maintenance
         </button>
       </div>
 
@@ -162,7 +162,7 @@
 
     <!-- 2. INVENTORY -->
     <section id="view-inventory" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/inventory.svg#i"/></svg></span> Inventory & Gown Catalog</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/hanger.svg" alt="" class="i"></span> Inventory & Gown Catalog</div>
       <div class="sec"><span id="inventory-filter-label">Filter Inventory</span><button class="btn-sm" data-action="new-gown">+ Add Gown</button></div>
       <div class="bar-tools">
         <input type="search" id="inventory-search" placeholder="Search gowns by name, color, description...">
@@ -178,7 +178,7 @@
 
     <!-- 3. RESERVATIONS -->
     <section id="view-reservations" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/reservations.svg#i"/></svg></span> Reservation Management</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/calcheck.svg" alt="" class="i"></span> Reservation Management</div>
       <div class="sec"><span>Filter Bookings</span><button class="btn-sm" data-action="new-reservation">+ New Reservation</button></div>
       <div class="bar-tools">
         <input type="search" id="reservation-search" placeholder="Search by customer or gown...">
@@ -198,7 +198,7 @@
 
     <!-- 4. CALENDAR & MAINTENANCE -->
     <section id="view-calendar" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/calendar.svg#i"/></svg></span> Rental Schedule & Maintenance</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/calendar.svg" alt="" class="i"></span> Rental Schedule & Maintenance</div>
       <div class="sec"><span id="calendar-month">October 2026</span></div>
       <div class="panel">
         <div class="cal-head">
@@ -229,7 +229,7 @@
 
     <!-- 5. BILLING -->
     <section id="view-billing" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/billing.svg#i"/></svg></span> Billings & Payments</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/card.svg" alt="" class="i"></span> Billings & Payments</div>
       <div class="tiles" style="grid-template-columns:1fr 1fr; margin-bottom:14px;">
         <div class="tile">
           <div class="th"><span class="ic">💰</span> Total Payments Received</div>
@@ -248,7 +248,7 @@
 
     <!-- 6. CUSTOMERS -->
     <section id="view-customers" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/customers.svg#i"/></svg></span> Customer Directory</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/people.svg" alt="" class="i"></span> Customer Directory</div>
       <div class="sec"><span>Directory Search</span></div>
       <div class="bar-tools">
         <input type="search" id="customer-search" placeholder="Search customers by name..." style="width:100%;">
@@ -258,7 +258,7 @@
 
     <!-- 7. REPORTS -->
     <section id="view-reports" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/reports.svg#i"/></svg></span> Business Reports & Analytics</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/report.svg" alt="" class="i"></span> Business Reports & Analytics</div>
       <div class="sec"><span>Revenue by Month (Last 6 Months)</span></div>
       <div class="panel"><div id="report-months"></div></div>
       <div class="sec"><span>Top Performing Gowns</span></div>
@@ -269,21 +269,21 @@
 
     <!-- 8. REVIEWS -->
     <section id="view-reviews" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/reviews.svg#i"/></svg></span> Customer Reviews & Feedback</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/star.svg" alt="" class="i"></span> Customer Reviews & Feedback</div>
       <div class="sec"><span id="review-summary">5.0 ★ · 0 reviews</span></div>
       <div class="list" id="review-list"></div>
     </section>
 
     <!-- 9. STAFF -->
     <section id="view-staff" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/staff.svg#i"/></svg></span> Staff & Administrative Access</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/staff.svg" alt="" class="i"></span> Staff & Administrative Access</div>
       <div class="sec"><span>Authorized Staff Members</span><button class="btn-sm" data-action="new-staff">+ Add Staff</button></div>
       <div class="list" id="staff-list"></div>
     </section>
 
     <!-- 10. SETTINGS -->
     <section id="view-settings" class="tab-content" hidden>
-      <div class="mms"><span class="ic"><svg class="i"><use href="admin-images/icons/settings.svg#i"/></svg></span> Store Settings & Configuration</div>
+      <div class="mms"><span class="ic"><img src="admin-images/icons/gear.svg" alt="" class="i"></span> Store Settings & Configuration</div>
       <div class="settings-list">
         <div class="settings-group">
           <h3>Business Profile</h3>
