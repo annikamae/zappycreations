@@ -895,13 +895,13 @@ dialog::backdrop {
   justify-self: start;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 767px) {
   .desk {
     display: none !important;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   :root {
     --gut: max(24px, calc((100vw - 1200px) / 2));
   }
