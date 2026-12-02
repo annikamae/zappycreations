@@ -45,7 +45,7 @@
     </div>
     <div class="gsearch desk" id="global-search-label">Search or jump to...</div>
     <button id="nav-notifications" aria-label="Notifications" style="margin-left:auto;">
-      <span class="ico">🔔</span>
+      <img src="admin-images/notification-bell.png" alt="" class="ico">
       <span id="badge" class="badge" hidden>0</span>
     </button>
   </header>
@@ -523,6 +523,47 @@
   };
 
   const findGown = id => db.inventory.find(g => g.id === id) || { name: "Unknown Gown", price: 0, color: "#999", desc: "", size: "M" };
+  const gownImages = {
+    iceempress: "images/iceempress.png",
+    midnightroyalty: "images/midnightroyalty.png",
+    tealmermaid: "images/tealmermaid.png",
+    crimsonroyalty: "images/crimsonroyalty.png",
+    goldenqueen: "images/goldenqueen.jpg",
+    chocolatediamondqueen: "images/chocolatediamondqueen.jpg",
+    royalrubyempress: "images/royalrubyempress.jpg",
+    enchantedfairyqueen: "images/enchantedfairyqueen.jpg",
+    goldensunshineempress: "images/goldensunshineempress.jpg",
+    blackculturalbarong: "images/blackculturalbarong.jpg",
+    blackbarongtagalog: "images/blackculturalbarong.jpg",
+    redculturalbarong: "images/redculturalbarong.jpg",
+    redbarongtagalog: "images/redculturalbarong.jpg",
+    greenculturalbarong: "images/greenculturalbarong.jpg",
+    greenbarongtagalog: "images/greenculturalbarong.jpg",
+    yellowpatternedtuxedo: "images/yellowpatternedtuxedo.jpg",
+    yellowpatternedbarong: "images/yellowpatternedtuxedo.jpg",
+    darktuxedoprince: "images/darktuxedoprincce.jpg",
+    darkprince: "images/darktuxedoprincce.jpg",
+    darkprincetuxedo: "images/darktuxedoprincce.jpg",
+    emeraldgreentuxedo: "images/emeraldgreentuxedo.jpg",
+    emeraldprince: "images/emeraldgreentuxedo.jpg",
+    emeraldprincetuxedo: "images/emeraldgreentuxedo.jpg",
+    goldentuxedo: "images/goldentuxedo.jpg",
+    goldenprince: "images/goldentuxedo.jpg",
+    goldenprincetuxedo: "images/goldentuxedo.jpg",
+    snowwhiteprince: "images/snowwhiteprince.jpg",
+    pinkprince: "images/pinkprince.jpg",
+    pinkprincetuxedo: "images/pinkprince.jpg",
+    royalblueprince: "images/royalblueprince.jpg",
+    royalblueprincetuxedo: "images/royalblueprince.jpg",
+    royalelegantblueprince: "images/royalelegantblueprince.jpg",
+    royalelegantblueprincetuxedo: "images/royalelegantblueprince.jpg"
+  };
+  const gownThumbnail = gown => {
+    const key = gown.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const image = gownImages[key];
+    const imageClass = key === "tealmermaid" ? "teal-mermaid-thumb" : "";
+    return `<div class="thumb product-thumb" style="--c:${esc(gown.color)}">${image ? `<img class="${imageClass}" src="${image}" alt="${esc(gown.name)}">` : ""}</div>`;
+  };
 
   const STATUS_FLOW = ["pending", "confirmed", "approved", "ready", "rented", "returned"];
   const UPCOMING_STATUSES = ["pending", "confirmed", "approved", "ready"];
@@ -577,7 +618,7 @@
     $("inventory-filter-label").textContent = "FILTER" + (inventoryFilter !== "all" ? ": " + inventoryFilter.toUpperCase() : "");
     $("inventory-list").innerHTML = gowns.map(g => {
       const state = gownState(g);
-      return `<article class="card"><div class="thumb" style="--c:${esc(g.color)}"></div>
+      return `<article class="card">${gownThumbnail(g)}
         <div class="info"><b>${esc(g.name)}</b>${esc(g.desc)}<small>Size ${esc(g.size)}</small><div class="price">${formatPeso(g.price)} / rental</div></div>
         <div class="side"><span class="pill st-${state}">${state}</span><div class="acts">
           <button class="btn-sm" data-action="edit-gown" data-id="${g.id}">Edit</button>
@@ -589,7 +630,7 @@
   function reservationCard(r, showActs = true) {
     const gown = findGown(r.itemId);
     const nextStatus = STATUS_FLOW[STATUS_FLOW.indexOf(r.status) + 1];
-    return `<article class="card"><div class="thumb" style="--c:${esc(gown.color)}"></div>
+    return `<article class="card">${gownThumbnail(gown)}
       <div class="info"><b>${esc(r.customer)}</b>${esc(gown.name)} (${formatDate(r.start)} → ${formatDate(r.end)})
       <small>${esc(r.phone || "No phone")} · <b>${esc(r.method)}</b> · ${r.paid ? "Paid" : "Unpaid"}</small><div class="price">${formatPeso(r.total)}</div></div>
       <div class="side"><span class="pill st-${r.status}">${r.status}</span>
@@ -639,9 +680,12 @@
     const records = [...db.maintenance].sort((a, b) => a.date.localeCompare(b.date));
     const markDone = m => m.done ? "" : `<button class="btn-sm" data-action="finish-maintenance" data-id="${m.id}">Mark done</button>`;
     const remove = m => `<button class="btn-sm ghost" data-action="delete-maintenance" data-id="${m.id}">Delete</button>`;
-    $("maintenance-cards").innerHTML = records.map(m => `<article class="card"><div class="thumb" style="--c:${esc(findGown(m.itemId).color)}"></div>
-      <div class="info"><b>${esc(findGown(m.itemId).name)}</b>${esc(m.type)}<small>${formatDate(m.date)} → back ${formatDate(m.ready)}</small></div>
-      <div class="side"><span class="pill st-${m.done ? "done" : "open"}">${m.done ? "done" : "open"}</span><div class="acts">${markDone(m)}${remove(m)}</div></div></article>`).join("") || emptyMessage("No maintenance records.");
+    $("maintenance-cards").innerHTML = records.map(m => {
+      const gown = findGown(m.itemId);
+      return `<article class="card">${gownThumbnail(gown)}
+        <div class="info"><b>${esc(gown.name)}</b>${esc(m.type)}<small>${formatDate(m.date)} → back ${formatDate(m.ready)}</small></div>
+        <div class="side"><span class="pill st-${m.done ? "done" : "open"}">${m.done ? "done" : "open"}</span><div class="acts">${markDone(m)}${remove(m)}</div></div></article>`;
+    }).join("") || emptyMessage("No maintenance records.");
     $("maintenance-rows").innerHTML = records.map(m => `<div class="tr" style="--n:6"><span>${esc(findGown(m.itemId).name)}</span>
       <span class="pill st-${m.done ? "done" : "open"}">${m.done ? "Ready" : "Under maintenance"}</span><span>${esc(m.type)}</span>
       <span>${formatDate(m.date)}</span><span>${formatDate(m.ready)}</span><span class="acts">${markDone(m)}${remove(m)}</span></div>`).join("") || emptyMessage("No maintenance records.");
