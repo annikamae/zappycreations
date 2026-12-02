@@ -126,10 +126,11 @@ select {
   position: relative;
   display: flex;
   flex-direction: column;
-  max-width: 560px;
+  width: 100%;
+  max-width: none;
   height: 100vh;
   height: 100dvh;
-  margin: 0 auto;
+  margin: 0;
   overflow: hidden;
   background: var(--bg);
 }
@@ -439,12 +440,15 @@ select {
 
 .bar-tools {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 0 18px 12px;
 }
 
+.bar-tools input,
 .bar-tools select {
   width: 42%;
+  min-width: 140px;
   text-transform: capitalize;
 }
 
@@ -515,7 +519,7 @@ select {
 
 .tiles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   margin: 0 18px;
 }
@@ -557,7 +561,7 @@ select {
 
 .qa {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin: 0 18px;
 }
@@ -893,6 +897,12 @@ dialog::backdrop {
   font-size: 13px;
 }
 
+.tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 18px;
+}
+
 .tbl .tr {
   display: grid;
   grid-template-columns: repeat(var(--n, 4), 1fr);
@@ -901,6 +911,88 @@ dialog::backdrop {
   padding: 12px 14px;
   background: #fff;
   border-bottom: 1px solid #e4e4e4;
+}
+
+.tbl .tr.h span,
+.tbl .tr span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 767px) {
+  .tbl {
+    margin: 0;
+    min-width: max-content;
+  }
+
+  .tbl .tr {
+    gap: 8px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .tbl .tr span {
+    font-size: 11px;
+  }
+
+  .mms {
+    font-size: 16px;
+    padding: 14px 12px;
+  }
+
+  .mms .i {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hello,
+  .panel,
+  .sec,
+  .list,
+  .settings-list,
+  .tiles,
+  .qa,
+  .bar,
+  .bar-tools {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+
+  .hello,
+  .panel {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .danger {
+    width: 100%;
+    margin: 14px;
+    border-radius: 10px;
+  }
+
+  .bar span {
+    width: auto;
+    min-width: auto;
+  }
+
+  dialog {
+    width: min(94vw, 440px);
+    margin: auto;
+  }
+
+  .dform {
+    padding: 16px;
+  }
+
+  .bottom {
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .drawer {
+    width: 82%;
+    max-width: 300px;
+  }
 }
 
 .tbl .tr.h {
@@ -1323,7 +1415,7 @@ dialog::backdrop {
   height: 28px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .num {
     font-size: 36px;
   }
