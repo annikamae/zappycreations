@@ -44,7 +44,7 @@
       <span id="brand">ZappyCreations Admin</span>
     </div>
     <div class="gsearch desk" id="global-search-label">Search or jump to...</div>
-    <button id="nav-notifications" aria-label="Notifications" style="margin-left:auto;">
+    <button id="nav-notifications" aria-label="Notifications" class="nav-noti">
       <img src="admin-images/notification-bell.png" alt="" class="ico">
       <span id="badge" class="badge" hidden>0</span>
     </button>
@@ -93,8 +93,8 @@
         <img src="admin-images/icons/gear.svg" alt="" class="i"> Store Settings
       </a>
       <hr class="g">
-      <a href="#logout" data-go="logout" style="color:var(--red);">
-        <img src="admin-images/icons/exit.svg" alt="" class="i" style="filter:none;"> Sign Out
+      <a href="#logout" data-go="logout" class="nav-exit">
+        <img src="admin-images/icons/exit.svg" alt="" class="i"> Sign Out
       </a>
     </nav>
   </aside>
@@ -155,7 +155,7 @@
 
       <div class="sec"><span>Recent Activity Log</span></div>
       <div class="tbl">
-        <div class="tr h" style="--n:4"><span>Date</span><span>Customer</span><span>Gown</span><span>Status</span></div>
+        <div class="tr h tbl-n4"><span>Date</span><span>Customer</span><span>Gown</span><span>Status</span></div>
         <div id="dashboard-activities"></div>
       </div>
     </section>
@@ -223,7 +223,7 @@
       <div class="list desk" id="maintenance-cards"></div>
       <div class="tbl-wrap">
         <div class="tbl mob">
-          <div class="tr h" style="--n:6"><span>Gown</span><span>Status</span><span>Type</span><span>Start</span><span>Expected</span><span>Action</span></div>
+          <div class="tr h tbl-n6"><span>Gown</span><span>Status</span><span>Type</span><span>Start</span><span>Expected</span><span>Action</span></div>
           <div id="maintenance-rows"></div>
         </div>
       </div>
@@ -232,13 +232,13 @@
     <!-- 5. BILLING -->
     <section id="view-billing" class="tab-content" hidden>
       <div class="mms"><span class="ic"><img src="admin-images/icons/card.svg" alt="" class="i"></span> Billings & Payments</div>
-      <div class="tiles" style="grid-template-columns:1fr 1fr; margin-bottom:14px;">
-        <div class="tile">
+      <div class="tiles bills">
+        <div class="tile paid">
           <div class="th"><span class="ic">💰</span> Total Payments Received</div>
           <div class="num" id="billing-received">₱0</div>
           <div class="tt">Confirmed & Paid</div>
         </div>
-        <div class="tile" style="background:#8a7a28;">
+        <div class="tile outstanding">
           <div class="th"><span class="ic">⏳</span> Outstanding Balance</div>
           <div class="num" id="billing-outstanding">₱0</div>
           <div class="tt">Pending Collection</div>
@@ -253,7 +253,7 @@
       <div class="mms"><span class="ic"><img src="admin-images/icons/people.svg" alt="" class="i"></span> Customer Directory</div>
       <div class="sec"><span>Directory Search</span></div>
       <div class="bar-tools">
-        <input type="search" id="customer-search" placeholder="Search customers by name..." style="width:100%;">
+        <input type="search" id="customer-search" placeholder="Search customers by name..." class="search-full">
       </div>
       <div class="list" id="customer-list"></div>
     </section>
@@ -307,7 +307,7 @@
           <div class="settings-items">
             <div class="settings-item">
               <div><b>Reset Database</b><span>Restore default sample inventory and bookings</span></div>
-              <button class="btn-sm ghost" data-action="reset-db" style="color:var(--red); border-color:var(--red);">Reset Data</button>
+              <button class="btn-sm ghost reset-db" data-action="reset-db">Reset Data</button>
             </div>
           </div>
         </div>
@@ -332,25 +332,12 @@
     </div>
     <div>
       <h4>Quick Navigation</h4>
-      <a href="#dashboard" data-go="dashboard">Dashboard</a>
-      <a href="#inventory" data-go="inventory">Inventory & Gowns</a>
-      <a href="#reservations" data-go="reservations">Reservations</a>
-    </div>
-    <div>
-      <h4>System Status</h4>
-      <span>Database: LocalStorage</span>
-      <span>Sync: Fully Synchronized</span>
-      <span class="up">● Online</span>
-    </div>
-    <div>
-      <h4>CMSC 3 Project</h4>
-      <div class="chips">
-        <b>Admin Portal v2.0</b>
-        <b>Secure Session</b>
-      </div>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#inventory">Inventory & Gowns</a>
+      <a href="#reservations">Reservations</a>
     </div>
     <div class="copy">
-      <img src="admin-images/logo.png" alt="" class="logo" style="width:18px;height:18px;">
+      <img src="admin-images/logo.png" alt="" class="logo flogo">
       <span>© 2026 ZappyCreations. All rights reserved.</span>
     </div>
   </footer>
@@ -364,7 +351,7 @@
     <div class="err" id="modal-err"></div>
     <div class="row">
       <button type="button" class="btn-sm ghost" id="modal-cancel">Cancel</button>
-      <button type="submit" class="primary" id="modal-save" style="width:auto; padding:8px 16px;">Save</button>
+      <button type="submit" class="primary modal-save" id="modal-save">Save</button>
     </div>
   </form>
 </dialog>
@@ -485,6 +472,15 @@
     $$("#drawer nav a").forEach(a => {
       a.classList.toggle("active", a.getAttribute("href") === "#" + clean);
     });
+
+    // Render the active view when navigation changes
+    if (clean === "inventory") {
+      renderInventory();
+    } else if (clean === "reservations") {
+      renderReservations();
+    } else if (clean === "customers") {
+      renderCustomers();
+    }
 
     // Close mobile drawer if open
     $("app-view").classList.remove("menu");
@@ -626,7 +622,7 @@
           <button class="btn-sm" data-action="edit-gown" data-id="${g.id}">Edit</button>
           <button class="btn-sm ghost" data-action="gown-maintenance" data-id="${g.id}" aria-label="Send to maintenance">🛠</button>
           <button class="btn-sm ghost" data-action="delete-gown" data-id="${g.id}">Delete</button></div></div></article>`;
-    }).join("") || emptyMessage("No gowns found.");
+    }).join("") || emptyMessage("Sorry, we don't have that yet!");
   }
 
   function reservationCard(r, showActs = true) {
@@ -688,7 +684,7 @@
         <div class="info"><b>${esc(gown.name)}</b>${esc(m.type)}<small>${formatDate(m.date)} → back ${formatDate(m.ready)}</small></div>
         <div class="side"><span class="pill st-${m.done ? "done" : "open"}">${m.done ? "done" : "open"}</span><div class="acts">${markDone(m)}${remove(m)}</div></div></article>`;
     }).join("") || emptyMessage("No maintenance records.");
-    $("maintenance-rows").innerHTML = records.map(m => `<div class="tr" style="--n:6"><span>${esc(findGown(m.itemId).name)}</span>
+    $("maintenance-rows").innerHTML = records.map(m => `<div class="tr tbl-n6"><span>${esc(findGown(m.itemId).name)}</span>
       <span class="pill st-${m.done ? "done" : "open"}">${m.done ? "Ready" : "Under maintenance"}</span><span>${esc(m.type)}</span>
       <span>${formatDate(m.date)}</span><span>${formatDate(m.ready)}</span><span class="acts">${markDone(m)}${remove(m)}</span></div>`).join("") || emptyMessage("No maintenance records.");
   }
@@ -737,7 +733,7 @@
   function barChart(rows) {
     if (!rows.length) return emptyMessage("No data yet.");
     const biggest = Math.max(1, ...rows.map(r => r.value));
-    return rows.map(r => `<div class="bar"><span>${esc(r.label)}</span><i style="width:${Math.round(r.value / biggest * 55)}%"></i><b>${r.text}</b></div>`).join("");
+    return rows.map(r => `<div class="bar"><span>${esc(r.label)}</span><i style="--w:${Math.round(r.value / biggest * 55)}%"></i><b>${r.text}</b></div>`).join("");
   }
 
   function renderReports() {
@@ -1041,11 +1037,25 @@
   });
 
   // Search & filter event listeners
-  $("inventory-search").addEventListener("input", renderInventory);
+  let inventorySearchTimeout;
+  $("inventory-search").addEventListener("input", () => {
+    clearTimeout(inventorySearchTimeout);
+    inventorySearchTimeout = setTimeout(renderInventory, 150);
+  });
   $("inventory-filter").addEventListener("change", e => { inventoryFilter = e.target.value; renderInventory(); });
-  $("reservation-search").addEventListener("input", renderReservations);
+
+  let reservationSearchTimeout;
+  $("reservation-search").addEventListener("input", () => {
+    clearTimeout(reservationSearchTimeout);
+    reservationSearchTimeout = setTimeout(renderReservations, 150);
+  });
   $("reservation-status").addEventListener("change", renderReservations);
-  $("customer-search").addEventListener("input", renderCustomers);
+
+  let customerSearchTimeout;
+  $("customer-search").addEventListener("input", () => {
+    clearTimeout(customerSearchTimeout);
+    customerSearchTimeout = setTimeout(renderCustomers, 150);
+  });
 
   // Initialize
   updateAuth();

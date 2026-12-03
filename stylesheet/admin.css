@@ -684,6 +684,7 @@ select {
   display: block;
   height: 10px;
   min-width: 2px;
+  width: var(--w, 10px);
   background: var(--gold);
   border-radius: 5px;
 }
@@ -976,6 +977,35 @@ dialog::backdrop {
     min-width: auto;
   }
 
+  /* Improve search input responsiveness on mobile */
+  .bar-tools input,
+  .bar-tools select {
+    width: 100%;
+    min-width: 180px;
+  }
+
+  /* Improve inventory list card width on mobile */
+  .list .card {
+    padding: 8px;
+  }
+
+  .thumb {
+    width: 40px;
+    height: 50px;
+  }
+
+  .info {
+    font-size: 11px;
+  }
+
+  .info b {
+    font-size: 13px;
+  }
+
+  .price {
+    font-size: 12px;
+  }
+
   dialog {
     width: min(94vw, 440px);
     margin: auto;
@@ -1158,46 +1188,39 @@ dialog::backdrop {
     display: grid;
     grid-area: foot;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    padding: 28px var(--gut);
+    gap: 12px;
+    padding: 24px var(--gut);
     background: var(--ink);
     color: #fff;
     font-size: 12px;
+    align-items: start;
   }
 
-  .foot h4 {
-    margin-bottom: 10px;
-    font-size: 12px;
-  }
-
-  .foot a,
-  .foot > div > span {
-    display: block;
-    margin-bottom: 6px;
-    opacity: .85;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .chips b {
-    padding: 4px 8px;
-    background: #fff;
-    border-radius: 4px;
-    color: var(--ink);
-    font-size: 11px;
+  .foot > * {
+    margin: 0;
+    padding: 0;
   }
 
   .foot .copy {
     grid-column: 1 / -1;
-    opacity: .7;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 11px;
+    opacity: 0.85;
   }
 }
 
-/* ===== icons, logo and new pages ===== */
+.nav-noti { margin-left: auto; }
+.nav-exit { color: var(--red); }
+.tbl-n4 { --n: 4; }
+.tbl-n6 { --n: 6; }
+.bills { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
+.paid { background: #e4f6e6; }
+.outstanding { background: #8a7a28; }
+.search-full { width: 100%; }
+.reset-db { color: var(--red); border-color: var(--red); }
+.flogo { width: 18px; height: 18px; }
+.modal-save { padding: 12px 24px; }
 
 .i {
   flex: none;

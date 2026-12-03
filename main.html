@@ -43,7 +43,7 @@
 
     <!-- Info Modal (About / Privacy / Terms / Copyright) -->
     <div id="info-modal" class="utility-modal utility-modal-hidden" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="utility-panel" style="max-width: 600px;">
+        <div class="utility-panel">
             <div class="utility-header">
                 <div>
                     <p class="utility-eyebrow">INFORMATION</p>
@@ -62,13 +62,13 @@
         </aside>
 
         <div class="nav-container">
-            <div class="brand-container" id="brand-home-trigger" style="cursor: pointer;">
+            <div class="brand-container" id="brand-home-trigger">
                 <img id="logo" src="./images/logo.png" alt="ZappyCreations Logo">
                 <h4 data-t="brand_name">ZappyCreations</h4>
             </div>
 
             <div role="search" aria-label="Product Search" id="search-bar">
-                <button type="submit" aria-label="Submit Search">
+                <button type="button" aria-label="Submit Search">
                     <img src="./images/search-logo.png" alt="Search Icon">
                 </button>
                 <input type="text" aria-label="Search for red evening gowns" placeholder="Red evening gowns..." data-t-placeholder="search_placeholder">
@@ -180,14 +180,14 @@
         <div id="filter-backdrop" class="filter-backdrop-hidden"></div>
 
         <!-- Cross-tab filter notification (shown when results exist in the non-active section) -->
-        <p id="filter-cross-tab-notice" class="filter-cross-tab-notice hidden" style="text-align:center;padding:10px 0;color:#666;font-style:italic;">
+        <p id="filter-cross-tab-notice" class="filter-cross-tab-notice hidden">
             Results found in <span id="filter-cross-tab-section-name"></span>. Switch tabs to view them.
         </p>
 
         <!-- Featured Product Catalog -->
         <section aria-label="Featured Product Catalog" id="products-wrapper">
             <div class="products-carousel-container">
-                <p id="filter-empty-featured" class="filter-empty-message hidden" style="text-align:center;padding:40px 0;color:#666;">No featured products match your filters.</p>
+                <p id="filter-empty-featured" class="filter-empty-message hidden">No featured products match your filters.</p>
                 <div id="products">
                     <article class="product-card"
                         data-title="Ice Empress"
@@ -566,7 +566,7 @@
 
         <!-- Collections Product Catalog -->
         <section id="collections-wrapper" class="tab-content-hidden" aria-label="Collections Catalog">
-            <p id="filter-empty-collections" class="filter-empty-message hidden" style="text-align:center;padding:40px 0;color:#666;">No collection products match your filters.</p>
+            <p id="filter-empty-collections" class="filter-empty-message hidden">No collection products match your filters.</p>
             <div id="collections-catalog">
                 
                 <!-- October Collection Row -->
@@ -1885,11 +1885,43 @@
                     <div class="profile-section">
                         <h4 data-t="membership_status">Badges</h4>
                         <div class="membership-badge">
-                            <span class="badge-icon" aria-hidden="true">★</span>
+                            <span class="badge-image" data-tooltip="First Rental of Gown">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2l2.9 6.5 7.1.6-5.4 4.7 1.6 6.9L12 17l-6.2 3.7 1.6-6.9L2 9.1l7.1-.6L12 2z"/>
+                                </svg>
+                            </span>
                             <span class="badge-text">First Rental of Gown</span>
+                        </div>
+                        <div class="membership-badge">
+                            <span class="badge-image" data-tooltip="First Rental of Tuxedo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2l2.9 6.5 7.1.6-5.4 4.7 1.6 6.9L12 17l-6.2 3.7 1.6-6.9L2 9.1l7.1-.6L12 2z"/>
+                                </svg>
+                            </span>
                             <span class="badge-text">First Rental of Tuxedo</span>
+                        </div>
+                        <div class="membership-badge">
+                            <span class="badge-image" data-tooltip="Rented 5 Items">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2l2.9 6.5 7.1.6-5.4 4.7 1.6 6.9L12 17l-6.2 3.7 1.6-6.9L2 9.1l7.1-.6L12 2z"/>
+                                </svg>
+                            </span>
                             <span class="badge-text">Rented 5 Items</span>
+                        </div>
+                        <div class="membership-badge">
+                            <span class="badge-image" data-tooltip="Rented 10 Items">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2l2.9 6.5 7.1.6-5.4 4.7 1.6 6.9L12 17l-6.2 3.7 1.6-6.9L2 9.1l7.1-.6L12 2z"/>
+                                </svg>
+                            </span>
                             <span class="badge-text">Rented 10 Items</span>
+                        </div>
+                        <div class="membership-badge">
+                            <span class="badge-image" data-tooltip="Rented 50 items">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2l2.9 6.5 7.1.6-5.4 4.7 1.6 6.9L12 17l-6.2 3.7 1.6-6.9L2 9.1l7.1-.6L12 2z"/>
+                                </svg>
+                            </span>
                             <span class="badge-text">Rented 50 items</span>
                         </div>
                     </div>
@@ -2190,6 +2222,7 @@
             hero_desc: "Explore the newest additions designed to make you the star of the spotlight for your event!",
             hero_btn: "View more",
             filter: "FILTER",
+            search_no_results: "Sorry, we don't have that yet!",
             featured: "FEATURED",
             collections: "Collections",
             preferences: "PREFERENCES",
@@ -2323,6 +2356,7 @@
             hero_desc: "Galugarin ang mga pinakabagong disenyo na gagawin kang bida sa iyong kaganapan!",
             hero_btn: "Tingnan pa",
             filter: "PILTRA",
+            search_no_results: "Pasensya na, wala pa kaming ganyan!",
             featured: "ITINAMPO",
             collections: "MGA KOLEKSYON",
             preferences: "MGA KAGUSTUHAN",
@@ -2851,9 +2885,7 @@
             }
         }
 
-        // Refresh cart and calendar
-        renderCart();
-        renderCalendar(currentYear, currentMonth);
+        // Render cart and calendar are called by callers inside DOMContentLoaded scope
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -2870,7 +2902,7 @@
             if (collectionsWrapper) {
                 collectionsWrapper.classList.add("tab-content-hidden");
             }
-            applyFilters();
+            updateProductDisplay();
         });
 
         collectionsTab.addEventListener("click", () => {
@@ -2881,7 +2913,7 @@
             if (collectionsWrapper) {
                 collectionsWrapper.classList.remove("tab-content-hidden");
             }
-            applyFilters();
+            updateProductDisplay();
         });
 
         // Chat Box Toggling Logic
@@ -3024,6 +3056,8 @@
                 // Apply translation — still runs even if persistence fails
                 try {
                     translatePage(input.value);
+                    renderCart();
+                    renderCalendar(currentYear, currentMonth);
                     languageStatus.textContent = translations[input.value].lang_status || "Language updated.";
                 } catch (error) {
                     console.error("Translation error:", error);
@@ -4281,6 +4315,8 @@
             // If language changed, apply it
             if (profile.language !== (loadUserProfile().language || "en")) {
                 translatePage(profile.language);
+                renderCart();
+                renderCalendar(currentYear, currentMonth);
             }
         });
 
@@ -4470,6 +4506,8 @@
         // Apply translation on load — after all view variables and functions are initialized
         try {
             translatePage(savedLanguage);
+            renderCart();
+            renderCalendar(currentYear, currentMonth);
         } catch (error) {
             console.error("Initial translation error:", error);
         }
@@ -4553,7 +4591,7 @@
                 filterState.type = [];
                 filterState.color = [];
                 filterState.price = [];
-                applyFilters();
+                updateProductDisplay();
                 closeFilterPanel();
             });
         }
@@ -4603,14 +4641,22 @@
             return true;
         }
 
-        function applyFilters() {
+        // Current active search query (shared between search input and filter evaluation)
+        let currentSearchQuery = "";
+
+        // Unified product display: applies both active filters AND active search query
+        // to every product card. Called by tab switches, filter changes, and search input.
+        function updateProductDisplay() {
             // Read filter state directly from persistent filterState (synced from checkboxes)
             const collections = [...filterState.collection];
             const types = [...filterState.type];
             const colors = [...filterState.color];
             const prices = [...filterState.price];
 
-            const hasActive = collections.length || types.length || colors.length || prices.length;
+            const hasActiveFilters = collections.length || types.length || colors.length || prices.length;
+
+            // Read active search query
+            const query = currentSearchQuery.trim().toLowerCase();
 
             // Select all product cards in both featured carousel and collections catalog
             const featuredCards = document.querySelectorAll("#products .product-card");
@@ -4621,10 +4667,14 @@
                 const subtitle = card.getAttribute("data-subtitle") || "";
                 const colorVal = card.getAttribute("data-color") || "";
                 const priceVal = card.getAttribute("data-price") || "";
+                const title = (card.dataset.title || "").toLowerCase();
+                const extra = (card.dataset.extra || "").toLowerCase();
+                const material = (card.dataset.material || "").toLowerCase();
 
                 let show = true;
 
-                if (hasActive) {
+                // 1. Filter evaluation (checkbox filters)
+                if (hasActiveFilters) {
                     // Collection filter (OR within group, match by sub-key prefix)
                     if (show && collections.length) {
                         const match = collections.some(val => {
@@ -4642,7 +4692,7 @@
                     }
                     // Color filter (OR within group)
                     if (show && colors.length) {
-                        const match = colors.some(c => colorVal.includes(c));
+                        const match = colors.some(c => colorVal.toLowerCase().includes(c));
                         if (!match) show = false;
                     }
                     // Price filter (OR within group)
@@ -4650,6 +4700,17 @@
                         const match = prices.some(val => matchesPriceRange(priceVal, val));
                         if (!match) show = false;
                     }
+                }
+
+                // 2. Search evaluation (ignore non-matches when searching)
+                if (show && query) {
+                    const matchesSearch = title.includes(query) ||
+                        subtitle.toLowerCase().includes(query) ||
+                        colorVal.toLowerCase().includes(query) ||
+                        material.toLowerCase().includes(query) ||
+                        extra.includes(query) ||
+                        subKey.toLowerCase().includes(query);
+                    if (!matchesSearch) show = false;
                 }
 
                 if (show) {
@@ -4662,45 +4723,146 @@
             featuredCards.forEach(evaluateCard);
             catalogCards.forEach(evaluateCard);
 
+            // Hide collection groups when ALL their cards are hidden (so group titles don't show alone)
+            document.querySelectorAll(".collection-group").forEach(group => {
+                const groupCards = group.querySelectorAll(".product-card");
+                const hasVisibleInGroup = Array.from(groupCards).some(c => !c.classList.contains("filter-hidden"));
+                group.classList.toggle("filter-hidden", !hasVisibleInGroup);
+            });
+
             // Count visible cards per section
             const featuredVisible = Array.from(featuredCards).filter(c => !c.classList.contains("filter-hidden")).length;
             const catalogVisible = Array.from(catalogCards).filter(c => !c.classList.contains("filter-hidden")).length;
 
-            // Show/hide empty-state messages
-            const emptyFeatured = document.getElementById("filter-empty-featured");
-            const emptyCollections = document.getElementById("filter-empty-collections");
-            if (emptyFeatured) emptyFeatured.classList.toggle("hidden", featuredVisible > 0 || !hasActive);
-            if (emptyCollections) emptyCollections.classList.toggle("hidden", catalogVisible > 0 || !hasActive);
-
-            // Cross-tab filter notification: when the active tab's section has no visible
-            // results but the other section does, notify the user instead of auto-switching tabs.
             const featuredTab = document.getElementById("featured");
             const collectionsTab = document.getElementById("collections");
-            const crossTabNotice = document.getElementById("filter-cross-tab-notice");
-            const crossTabSectionName = document.getElementById("filter-cross-tab-section-name");
-
             const featuredActive = featuredTab && featuredTab.classList.contains("active-tab");
             const collectionsActive = collectionsTab && collectionsTab.classList.contains("active-tab");
 
-            if (hasActive && crossTabNotice && crossTabSectionName) {
-                if (featuredActive && featuredVisible === 0 && catalogVisible > 0) {
-                    crossTabSectionName.textContent = "the Collections catalog";
-                    crossTabNotice.classList.remove("hidden");
-                } else if (collectionsActive && catalogVisible === 0 && featuredVisible > 0) {
-                    crossTabSectionName.textContent = "the Featured catalog";
-                    crossTabNotice.classList.remove("hidden");
-                } else {
+            // Show/hide section wrappers
+            if (query) {
+                // Searching: show both wrappers, hide those without matches, clear tab indicators
+                if (featuredWrapper) featuredWrapper.classList.toggle("tab-content-hidden", featuredVisible === 0);
+                if (collectionsWrapper) collectionsWrapper.classList.toggle("tab-content-hidden", catalogVisible === 0);
+                if (featuredTab) featuredTab.classList.remove("active-tab");
+                if (collectionsTab) collectionsTab.classList.remove("active-tab");
+                const crossTabNotice = document.getElementById("filter-cross-tab-notice");
+                if (crossTabNotice) crossTabNotice.classList.add("hidden");
+            } else {
+                // Not searching: respect the active tab
+                if (featuredTab && collectionsTab && featuredWrapper && collectionsWrapper) {
+                    if (featuredActive) {
+                        featuredWrapper.classList.remove("tab-content-hidden");
+                        collectionsWrapper.classList.add("tab-content-hidden");
+                    } else if (collectionsActive) {
+                        featuredWrapper.classList.add("tab-content-hidden");
+                        collectionsWrapper.classList.remove("tab-content-hidden");
+                    }
+                }
+                const crossTabNotice = document.getElementById("filter-cross-tab-notice");
+                const crossTabSectionName = document.getElementById("filter-cross-tab-section-name");
+                if (hasActiveFilters && crossTabNotice && crossTabSectionName) {
+                    if (featuredActive && featuredVisible === 0 && catalogVisible > 0) {
+                        crossTabSectionName.textContent = "the Collections catalog";
+                        crossTabNotice.classList.remove("hidden");
+                    } else if (collectionsActive && catalogVisible === 0 && featuredVisible > 0) {
+                        crossTabSectionName.textContent = "the Featured catalog";
+                        crossTabNotice.classList.remove("hidden");
+                    } else {
+                        crossTabNotice.classList.add("hidden");
+                    }
+                } else if (crossTabNotice) {
                     crossTabNotice.classList.add("hidden");
                 }
-            } else if (crossTabNotice) {
-                crossTabNotice.classList.add("hidden");
+            }
+
+            // Empty state messages
+            const emptyFeatured = document.getElementById("filter-empty-featured");
+            const emptyCollections = document.getElementById("filter-empty-collections");
+            const searchEmptyMessage = document.getElementById("search-empty-message");
+
+            if (query) {
+                if (emptyFeatured) emptyFeatured.classList.add("hidden");
+                if (emptyCollections) emptyCollections.classList.add("hidden");
+                if (searchEmptyMessage) {
+                    searchEmptyMessage.classList.toggle("hidden", featuredVisible + catalogVisible > 0);
+                }
+            } else {
+                if (searchEmptyMessage) searchEmptyMessage.classList.add("hidden");
+                if (emptyFeatured) emptyFeatured.classList.toggle("hidden", featuredVisible > 0 || !hasActiveFilters);
+                if (emptyCollections) emptyCollections.classList.toggle("hidden", catalogVisible > 0 || !hasActiveFilters);
             }
 
             closeFilterPanel();
         }
 
         if (filterApply) {
-            filterApply.addEventListener("click", applyFilters);
+            filterApply.addEventListener("click", updateProductDisplay);
+        }
+
+        // ==========================================
+        // SEARCH FUNCTIONALITY
+        // ==========================================
+        const searchInput = document.querySelector("#search-bar input");
+        const searchButton = document.querySelector("#search-bar button");
+        const featuredEmpty = document.getElementById("filter-empty-featured");
+        const collectionsEmpty = document.getElementById("filter-empty-collections");
+
+        // Create a "no search results" message element for the search
+        const searchEmptyMessage = document.createElement("p");
+        searchEmptyMessage.id = "search-empty-message";
+        searchEmptyMessage.className = "filter-empty-message hidden";
+        searchEmptyMessage.setAttribute("data-t", "search_no_results");
+        // Set default text (also translated via translatePage when language changes)
+        searchEmptyMessage.textContent = (translations.en && translations.en.search_no_results) || "Sorry, we don't have that yet!";
+        // Add translation key to all dicts
+        Object.values(translations).forEach(dict => {
+            if (dict) dict.search_no_results = dict.search_no_results || "Sorry, we don't have that yet!";
+        });
+        // Insert after the filter-empty-featured element
+        if (featuredEmpty && featuredEmpty.parentNode) {
+            featuredEmpty.parentNode.insertBefore(searchEmptyMessage, featuredEmpty.nextSibling);
+        }
+
+        function performSearch(query) {
+            currentSearchQuery = query;
+            updateProductDisplay();
+
+            if (!query.trim()) {
+                returnToCatalog();
+                return;
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Search on input (debounced)
+        let searchDebounceTimer;
+        if (searchInput) {
+            searchInput.addEventListener("input", (e) => {
+                clearTimeout(searchDebounceTimer);
+                searchDebounceTimer = setTimeout(() => {
+                    performSearch(e.target.value);
+                }, 150);
+            });
+
+            // Also trigger search on Enter key
+            searchInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    clearTimeout(searchDebounceTimer);
+                    performSearch(e.target.value);
+                }
+            });
+        }
+
+        // Search button click
+        if (searchButton) {
+            searchButton.addEventListener("click", () => {
+                if (searchInput) {
+                    clearTimeout(searchDebounceTimer);
+                    performSearch(searchInput.value);
+                }
+            });
         }
     </script>
 </body>
