@@ -114,7 +114,7 @@
                     <div class="active-indicator"></div>
                 </div>
                 <div id="collections" class="tab-item">
-                    <button aria-label="Switch to Collections category" data-t="collections">COLLECTIONS</button>
+                    <button aria-label="Switch to COLLECTIONS category" data-t="collections">COLLECTIONS</button>
                     <div class="active-indicator"></div>
                 </div>
             </div>
@@ -128,7 +128,7 @@
             </div>
 
             <div class="filter-group">
-                <h4>Collections</h4>
+                <h4>COLLECTIONS</h4>
                 <label class="filter-checkbox"><input type="checkbox" name="collection" value="oct"> October Collection</label>
                 <label class="filter-checkbox"><input type="checkbox" name="collection" value="win"> Winter Collection</label>
                 <label class="filter-checkbox"><input type="checkbox" name="collection" value="sep"> September Collection</label>
@@ -564,7 +564,7 @@
             </div>
         </section>
 
-        <!-- Collections Product Catalog -->
+        <!-- COLLECTIONS Product Catalog -->
         <section id="collections-wrapper" class="tab-content-hidden" aria-label="Collections Catalog">
             <p id="filter-empty-collections" class="filter-empty-message hidden">No collection products match your filters.</p>
             <div id="collections-catalog">
@@ -2151,7 +2151,7 @@
                 <ul>
                     <li><a href="#" data-t="home" id="footer-home">Home</a></li>
                     <li><a href="#" data-t="products" id="footer-products">Products</a></li>
-                    <li><a href="#" data-t="collections" id="footer-collections">Collections</a></li>
+                    <li><a href="#" data-t="collections" id="footer-collections">COLLECTIONS</a></li>
                     <li><a href="#" data-t="profile" id="footer-profile">Profile</a></li>
                     <li><a href="#" id="footer-about-us" data-t="about_us">About us</a></li>
                 </ul>
@@ -2224,7 +2224,7 @@
             filter: "FILTER",
             search_no_results: "Sorry, we don't have that yet!",
             featured: "FEATURED",
-            collections: "Collections",
+            collections: "COLLECTIONS",
             preferences: "PREFERENCES",
             language: "Language",
             language_desc: "Choose your preferred language for this prototype.",
@@ -4767,7 +4767,7 @@
                 const crossTabSectionName = document.getElementById("filter-cross-tab-section-name");
                 if (hasActiveFilters && crossTabNotice && crossTabSectionName) {
                     if (featuredActive && featuredVisible === 0 && catalogVisible > 0) {
-                        crossTabSectionName.textContent = "the Collections catalog";
+                        crossTabSectionName.textContent = "the COLLECTIONS catalog";
                         crossTabNotice.classList.remove("hidden");
                     } else if (collectionsActive && catalogVisible === 0 && featuredVisible > 0) {
                         crossTabSectionName.textContent = "the Featured catalog";
@@ -4782,19 +4782,19 @@
 
             // Empty state messages
             const emptyFeatured = document.getElementById("filter-empty-featured");
-            const emptyCollections = document.getElementById("filter-empty-collections");
+            const emptyCOLLECTIONS = document.getElementById("filter-empty-collections");
             const searchEmptyMessage = document.getElementById("search-empty-message");
 
             if (query) {
                 if (emptyFeatured) emptyFeatured.classList.add("hidden");
-                if (emptyCollections) emptyCollections.classList.add("hidden");
+                if (emptyCOLLECTIONS) emptyCOLLECTIONS.classList.add("hidden");
                 if (searchEmptyMessage) {
                     searchEmptyMessage.classList.toggle("hidden", featuredVisible + catalogVisible > 0);
                 }
             } else {
                 if (searchEmptyMessage) searchEmptyMessage.classList.add("hidden");
                 if (emptyFeatured) emptyFeatured.classList.toggle("hidden", featuredVisible > 0 || !hasActiveFilters);
-                if (emptyCollections) emptyCollections.classList.toggle("hidden", catalogVisible > 0 || !hasActiveFilters);
+                if (emptyCOLLECTIONS) emptyCOLLECTIONS.classList.toggle("hidden", catalogVisible > 0 || !hasActiveFilters);
             }
 
             closeFilterPanel();
