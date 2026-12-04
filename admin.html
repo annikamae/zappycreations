@@ -43,8 +43,8 @@
       <img src="admin-images/logo.png" alt="Logo" class="logo">
       <span id="brand">ZappyCreations Admin</span>
     </div>
-    <div class="gsearch desk" id="global-search-label">Search or jump to...</div>
-    <button id="nav-notifications" aria-label="Notifications" class="nav-noti">
+    <input type="search" class="gsearch desk" id="global-search" aria-label="Search or jump to" placeholder="Search or jump to..." autocomplete="off">
+    <button id="nav-notifications" aria-label="Notifications" aria-controls="view-notifications" class="nav-noti">
       <img src="admin-images/notification-bell.png" alt="" class="ico">
       <span id="badge" class="badge" hidden>0</span>
     </button>
@@ -317,7 +317,7 @@
 
     <!-- 11. NOTIFICATIONS -->
     <section id="view-notifications" class="tab-content" hidden>
-      <div class="mms"><span class="ic">🔔</span> System Notifications & Alerts</div>
+      <div class="mms"><img src="admin-images/notification-bell.png" alt="" class="notification-heading-icon"> System Notifications & Alerts</div>
       <div class="sec"><span>Actionable Alerts</span></div>
       <div class="list" id="notification-list"></div>
     </section>
@@ -490,6 +490,71 @@
   window.addEventListener("hashchange", () => navigate(location.hash, false));
   $("burger").addEventListener("click", () => $("app-view").classList.toggle("menu"));
   $("dim").addEventListener("click", () => $("app-view").classList.remove("menu"));
+  $("nav-notifications").addEventListener("click", () => navigate("#notifications"));
+
+  const globalSearch = $("global-search");
+  const searchViews = [
+    { view: "dashboard", terms: ["dashboard", "home", "overview"] },
+    { view: "inventory", terms: ["inventory and gowns", "inventory", "gown", "gowns"] },
+    { view: "reservations", terms: ["reservations", "reservation", "bookings", "booking", "rentals", "rental"] },
+    { view: "calendar", terms: ["calendar and maintenance", "calendar", "maintenance", "schedule"] },
+    { view: "billing", terms: ["billing and payments", "billing", "payments", "payment", "bills"] },
+    { view: "customers", terms: ["customers", "customer", "clients", "client"] },
+    { view: "reports", terms: ["reports", "report", "analytics"] },
+    { view: "reviews", terms: ["reviews", "review", "feedback"] },
+    { view: "staff", terms: ["staff", "team", "employees"] },
+    { view: "settings", terms: ["settings", "setting", "configuration"] },
+    { view: "notifications", terms: ["notifications", "notification", "alerts", "alert"] }
+  ];
+  const normalizeSearch = value => value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+
+  globalSearch.addEventListener("input", () => globalSearch.setCustomValidity(""));
+  globalSearch.addEventListener("keydown", event => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    const query = normalizeSearch(globalSearch.value);
+    if (!query) return;
+
+    const exactView = searchViews.find(target => target.terms.includes(query));
+    const partialViews = searchViews.filter(target => target.terms.some(term => term.startsWith(query)));
+    const viewTarget = exactView || (partialViews.length === 1 ? partialViews[0] : null);
+    if (viewTarget) {
+      navigate("#" + viewTarget.view);
+      globalSearch.value = "";
+      return;
+    }
+
+    const customerMatch = db.reservations.some(r => normalizeSearch(r.customer).includes(query));
+    if (customerMatch) {
+      navigate("#customers");
+      $("customer-search").value = globalSearch.value.trim();
+      renderCustomers();
+      globalSearch.value = "";
+      return;
+    }
+
+    const reservationMatch = db.reservations.some(r =>
+      normalizeSearch(`${r.customer} ${findGown(r.itemId).name}`).includes(query));
+    if (reservationMatch) {
+      navigate("#reservations");
+      $("reservation-search").value = globalSearch.value.trim();
+      renderReservations();
+      globalSearch.value = "";
+      return;
+    }
+
+    const inventoryMatch = db.inventory.some(g => normalizeSearch(`${g.name} ${g.desc}`).includes(query));
+    if (inventoryMatch) {
+      navigate("#inventory");
+      $("inventory-search").value = globalSearch.value.trim();
+      renderInventory();
+      globalSearch.value = "";
+      return;
+    }
+
+    globalSearch.setCustomValidity("No matching page or record found.");
+    globalSearch.reportValidity();
+  });
 
   $$("#drawer nav a").forEach(a => {
     a.addEventListener("click", e => {
@@ -875,6 +940,20 @@
         db.inventory = db.inventory.filter(x => x.id !== id);
         saveAndRefresh("Gown deleted");
       }
+    } else if (action === "new-maintenance") {
+      openForm("Schedule Maintenance", [
+        { name: "itemId", label: "Gown", type: "select", required: true, options: db.inventory.map(g => ({ label: g.name, value: g.id })) },
+        { name: "type", label: "Maintenance Type (e.g. Dry cleaning, Repair)", required: true, default: "Dry cleaning" },
+        { name: "date", label: "Start Date", type: "date", required: true, default: selectedDate },
+        { name: "ready", label: "Expected Ready Date", type: "date", required: true, default: addDays(selectedDate, 3) }
+      ], {}, data => {
+        if (!data.itemId) return "Add a gown to inventory before scheduling maintenance.";
+        if (data.ready < data.date) return "Expected ready date must be on or after the start date.";
+        data.id = "m" + Date.now();
+        data.done = false;
+        db.maintenance.push(data);
+        saveAndRefresh("Maintenance scheduled");
+      });
     } else if (action === "gown-maintenance") {
       openForm("Send to Maintenance", [
         { name: "type", label: "Maintenance Type (e.g. Dry cleaning, Repair)", required: true, default: "Dry cleaning" },
