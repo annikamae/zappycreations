@@ -2149,10 +2149,10 @@
             <nav aria-label="Footer About Navigation" class="about-zappy">
                 <h6 data-t="about_zappy">ABOUT ZAPPYCREATIONS</h6>
                 <ul>
-                    <li><a href="#" data-t="home">Home</a></li>
-                    <li><a href="#" data-t="products">Products</a></li>
-                    <li><a href="#" data-t="collections">Collections</a></li>
-                    <li><a href="#" data-t="profile">Profile</a></li>
+                    <li><a href="#" data-t="home" id="footer-home">Home</a></li>
+                    <li><a href="#" data-t="products" id="footer-products">Products</a></li>
+                    <li><a href="#" data-t="collections" id="footer-collections">Collections</a></li>
+                    <li><a href="#" data-t="profile" id="footer-profile">Profile</a></li>
                     <li><a href="#" id="footer-about-us" data-t="about_us">About us</a></li>
                 </ul>
             </nav>
@@ -3026,6 +3026,10 @@
         document.getElementById("footer-privacy")?.addEventListener("click", (e) => { e.preventDefault(); openInfo("privacy"); });
         document.getElementById("footer-terms")?.addEventListener("click", (e) => { e.preventDefault(); openInfo("terms"); });
         document.getElementById("footer-copyright")?.addEventListener("click", (e) => { e.preventDefault(); openInfo("copyright"); });
+        document.getElementById("footer-home")?.addEventListener("click", (e) => { e.preventDefault(); hideAllMainViews(); homeCatalogView.classList.remove("tab-content-hidden"); document.getElementById("featured")?.click(); });
+        document.getElementById("footer-products")?.addEventListener("click", (e) => { e.preventDefault(); hideAllMainViews(); homeCatalogView.classList.remove("tab-content-hidden"); document.getElementById("featured")?.click(); });
+        document.getElementById("footer-collections")?.addEventListener("click", (e) => { e.preventDefault(); hideAllMainViews(); homeCatalogView.classList.remove("tab-content-hidden"); document.getElementById("collections")?.click(); });
+        document.getElementById("footer-profile")?.addEventListener("click", (e) => { e.preventDefault(); const profileTrigger = document.getElementById("profile-trigger"); if (profileTrigger) profileTrigger.click(); });
 
         const languageStatus = document.getElementById("language-status");
         const languageInputs = document.querySelectorAll('input[name="site-language"]');
